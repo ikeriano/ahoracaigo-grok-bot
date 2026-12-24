@@ -175,13 +175,14 @@
 
   function hablar(texto) {
     const quien = nombreHost();
-    mostrarBanner(texto, quien);
+    let dicho = false;
     try {
-      const hud = W.__hud;
-      if (hud && hud.say) hud.say(texto, 2400, null, quien, { tts: true });
-      else if (W.__voice && W.__voice.say) W.__voice.say([texto], { tts: true });
-      else if (W.__presentador162 && W.__presentador162.habla) W.__presentador162.habla(texto, quien);
+      const hud = W.__hud || (W.__ac159 && W.__ac159() && W.__ac159().St);
+      if (hud && hud.say) { hud.say(texto, 2400, null, quien, { tts: true }); dicho = true; }
+      else if (W.__voice && W.__voice.say) { W.__voice.say([texto], { tts: true }); dicho = true; }
+      else if (W.__presentador162 && W.__presentador162.habla) { W.__presentador162.habla(texto, quien); dicho = true; }
     } catch (e) { }
+    if (!dicho) mostrarBanner(texto, quien);
     try {
       if (W.__publico188 && W.__publico188.risa) W.__publico188.risa(3.2);
       else if (W.__fiel161 && W.__fiel161.publico) W.__fiel161.publico('risas', 3.2);

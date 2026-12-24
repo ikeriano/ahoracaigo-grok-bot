@@ -433,6 +433,24 @@
     metal(txt, 512, 300, txt.length > 10 ? 64 : 92);
   }
 
+  function taparPanelesAzules(ocultar) {
+    const e = eng();
+    if (!e || !e.scene) return;
+    e.scene.traverse((o) => {
+      if (!o.isMesh || !o.material || !o.geometry || o.geometry.type !== 'PlaneGeometry') return;
+      const matsL = Array.isArray(o.material) ? o.material : [o.material];
+      const azul = matsL.some((m) => m && m.color && !m.map && m.color.getHex() === 0x2a6aff);
+      if (!azul) return;
+      if (ocultar) {
+        if (o.userData.visAntes188 == null) o.userData.visAntes188 = o.visible;
+        o.visible = false;
+      } else if (o.userData.visAntes188 != null) {
+        o.visible = o.userData.visAntes188;
+        o.userData.visAntes188 = null;
+      }
+    });
+  }
+
   function dibujaLogoFinal() {
     const grd = g.createLinearGradient(0, 0, 0, 640);
     grd.addColorStop(0, '#b4141c');
@@ -466,10 +484,11 @@
   }
 
   function pinta() {
+    const plano = modo === 'bote' || modo === 'piramide' || modo === 'ronda' || modo === 'transicion';
     try {
-      const plano = modo === 'bote' || modo === 'piramide' || modo === 'ronda' || modo === 'transicion';
       document.body.classList.toggle('plano-central188', plano);
     } catch (e) { }
+    taparPanelesAzules(plano || rojoFinal);
     if (rojoFinal) dibujaLogoFinal();
     else if (modo === 'piramide') dibujaPiramide();
     else if (modo === 'ronda') dibujaRonda(pinta.quedan || 8);
