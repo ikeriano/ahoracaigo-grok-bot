@@ -494,7 +494,8 @@
     try {
       document.body.classList.toggle('plano-central188', plano);
     } catch (e) { }
-    taparPanelesAzules(plano || rojoFinal);
+    // Los planos azules de la coreografía quedan delante del videowall y tapan el logo.
+    taparPanelesAzules(plano || rojoFinal || modo === 'logoCierre' || modo === 'duelo');
     if (rojoFinal) dibujaLogoFinal();
     else if (modo === 'logoCierre') dibujaLogoCierre();
     else if (modo === 'piramide') dibujaPiramide();
@@ -1175,7 +1176,13 @@
 
   // El plató vuelve a pintar el logo en el videowall; hay que reenganchar cada frame.
   function reenganche() {
-    try { engancha(); vuelca(); } catch (e) { }
+    try {
+      engancha();
+      vuelca();
+      if (rojoFinal || modo === 'logoCierre' || modo === 'duelo' || modo === 'bote' || modo === 'piramide' || modo === 'ronda' || modo === 'transicion') {
+        taparPanelesAzules(true);
+      }
+    } catch (e) { }
     requestAnimationFrame(reenganche);
   }
   requestAnimationFrame(reenganche);
