@@ -1,13 +1,17 @@
-/* v1.62 · Pedestales 3D numerados (1-10) delante de cada trampilla.
+/* v1.62 / v1.88 · Pedestales 3D numerados (1-10) delante de cada trampilla.
    Clásica (2011–feb 2021): cilindro blanco, cúpula transparente iluminada en azul,
    moneda amarilla con el número; volteo de 180° sobre el eje horizontal (~0,5 s)
    hasta la cara naranja con el premio.
-   2021: se abre primero la huella elegida y después la otra, con lo que había detrás. */
+   2021: parquímetro circular con lamas; izquierda huella negra, derecha huella blanca.
+   Cada tapa bascula ~52° hacia fuera desde la bisagra inferior
+   y deja ver una moneda circular (~42 % del diámetro) del mismo color que la pirámide:
+   dorado para importes y 1 €, verde para comodín y × 2, rojo para ÷ 2 y LO PIERDES TODO.
+   El disco mide ~1/3 del ancho de la trampilla y queda a la altura de la cadera. */
 (function () {
   const W = window;
   const stands = [];
   let THREE = null, mountedKey = '', raf = 0, anim = null;
-  let ultimoRival = 1, ladoElegido = 'blanca';
+  let ultimoRival = 1, ladoElegido = 'negra';
 
   const api = () => { try { return W.__ac159 ? W.__ac159() : null; } catch (e) { return null; } };
   const eng = () => { const a = api(); return (a && a.Oe) || W.Xe || null; };
@@ -25,39 +29,64 @@
     return tex;
   }
 
-  function foot(g, x, y, s, fill, stroke) {
+  // Suela de zapato nítida: planta ovalada, arco estrecho, corte fino y tacón en D.
+  function suela(g, cx, cy, s, fill, stroke) {
     g.save();
-    g.translate(x, y);
-    g.scale(s, -s);
+    g.translate(cx, cy);
+    g.scale(s, s);
     g.fillStyle = fill;
-    g.strokeStyle = stroke;
-    g.lineWidth = 1.6;
-    g.beginPath(); g.ellipse(0, -7, 7.4, 11.2, 0, 0, Math.PI * 2); g.fill(); g.stroke();
-    g.beginPath(); g.ellipse(-5.2, -16.5, 2.1, 2.6, -0.4, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.ellipse(-1.6, -18.4, 2.1, 2.7, -0.15, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.ellipse(2.2, -18.2, 2.1, 2.7, 0.15, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.ellipse(5.6, -15.8, 2.0, 2.5, 0.4, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.ellipse(0, 10.5, 5.2, 6.4, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.strokeStyle = stroke || fill;
+    // La huella blanca lleva un borde gris más marcado para leerse de lejos.
+    g.lineWidth = stroke && stroke !== fill ? 2.35 : 1.15;
+    g.lineJoin = 'round';
+    g.lineCap = 'round';
+    // Planta / puntera
+    g.beginPath();
+    g.moveTo(0, -52);
+    g.bezierCurveTo(17, -52, 25, -40, 24, -24);
+    g.bezierCurveTo(23, -12, 13, -4, 11, 4);
+    g.bezierCurveTo(10, 8, 11, 11, 11, 13);
+    g.lineTo(-11, 13);
+    g.bezierCurveTo(-11, 11, -10, 8, -11, 4);
+    g.bezierCurveTo(-13, -4, -23, -12, -24, -24);
+    g.bezierCurveTo(-25, -40, -17, -52, 0, -52);
+    g.closePath();
+    g.fill();
+    if (stroke) g.stroke();
+    // Tacón en D, con un corte fino respecto a la planta
+    g.beginPath();
+    g.moveTo(-13, 18);
+    g.lineTo(13, 18);
+    g.bezierCurveTo(15.5, 18, 16.5, 22, 16.5, 29);
+    g.bezierCurveTo(16.5, 43, 9, 52, 0, 52);
+    g.bezierCurveTo(-9, 52, -16.5, 43, -16.5, 29);
+    g.bezierCurveTo(-16.5, 22, -15.5, 18, -13, 18);
+    g.closePath();
+    g.fill();
+    if (stroke) g.stroke();
     g.restore();
   }
 
   // CircleGeometry UV usa la caja del círculo entero: cada mitad solo muestrea su lado del lienzo.
+  // v1.88: lamas grises; izquierda suela negra, derecha suela blanca con borde gris.
   function halfTex(lado) {
-    return canvasTex(256, 256, (g) => {
-      const left = lado === 'blanca';
-      g.fillStyle = '#f4f7fc';
-      g.fillRect(0, 0, 256, 256);
-      for (let y = 18; y < 246; y += 16) {
-        g.fillStyle = '#ffffff';
-        g.fillRect(8, y, 240, 8);
-        g.fillStyle = 'rgba(150,175,210,0.55)';
-        g.fillRect(8, y + 8, 240, 3);
+    return canvasTex(512, 512, (g) => {
+      const left = lado === 'negra';
+      g.fillStyle = '#d5d8de';
+      g.fillRect(0, 0, 512, 512);
+      for (let y = 16; y < 500; y += 22) {
+        g.fillStyle = '#eceef2';
+        g.fillRect(10, y, 492, 10);
+        g.fillStyle = 'rgba(120,126,138,0.45)';
+        g.fillRect(10, y + 10, 492, 4);
       }
-      const cx = left ? 78 : 178;
-      if (left) foot(g, cx, 138, 3.15, '#ffffff', '#7d8798');
-      else foot(g, cx, 138, 3.15, '#141820', '#141820');
-      g.fillStyle = '#d5dbe6';
-      g.fillRect(left ? 248 : 0, 0, 8, 256);
+      const cx = left ? 156 : 356;
+      if (left) suela(g, cx, 268, 2.15, '#080808', '#080808');
+      else suela(g, cx, 268, 2.15, '#F2F4F7', '#66707C');
+      g.fillStyle = '#c5c9d2';
+      g.fillRect(left ? 500 : 0, 0, 12, 512);
+      // Muesca superior central para encajar el bloque trapecial del número.
+      g.clearRect(left ? 214 : 256, 0, 42, 36);
     });
   }
 
@@ -77,10 +106,125 @@
     return t.length > 12 ? t.slice(0, 12) : t;
   }
 
-  function prizeTex() {
+  function tonoMoneda(texto) {
+    const t = String(texto || '');
+    if (/pierdes todo|mitad|÷\s*2/i.test(t)) return 'rojo';
+    if (/comodín|vida extra|doble comod|×\s*2|\bx2\b|doble de tus|el doble/i.test(t)) return 'verde';
+    return 'oro';
+  }
+
+  function lineasMoneda(texto) {
+    const t = String(texto || '').replace(/\s+/g, ' ').trim();
+    if (!t) return [];
+    if (/pierdes todo/i.test(t)) return ['LO', 'PIERDES', 'TODO'];
+    if (/doble comod/i.test(t)) return ['DOBLE', 'COMODÍN'];
+    if (/comodín|vida extra/i.test(t)) return ['COMODÍN', 'EXTRA'];
+    if (/mitad|÷\s*2/i.test(t)) return ['÷ 2'];
+    if (/quíntuple|×\s*5|x5/i.test(t)) return ['× 5'];
+    if (/doble|\bx2\b|×\s*2/i.test(t)) return ['× 2'];
+    if (/huella de oro/i.test(t)) return ['HUELLA', 'DE ORO'];
+    if (/15 segundos|\+15/i.test(t)) return ['+15 s'];
+    if (/^1\s*€?$|1 euro|\+1$/i.test(t)) return ['1 €'];
+    const n = t.match(/\d{1,3}(?:\.\d{3})+|\d+/);
+    if (n) return [n[0]];
+    return [t];
+  }
+
+  function pintaDivision2(g, cx, cy, size, fill, stroke) {
+    const barW = size * 0.78;
+    const barH = Math.max(4, size * 0.13);
+    const dotR = Math.max(3.2, size * 0.12);
+    const sep = size * 0.30;
+    const hueco = size * 0.22;
+    g.font = '900 ' + Math.round(size) + 'px Arial Black, Arial, sans-serif';
+    const dosW = g.measureText('2').width;
+    const total = barW + hueco + dosW;
+    const sx = cx - total / 2 + barW / 2;
+    const tx = cx + total / 2 - dosW / 2;
+    const marca = (color, crece) => {
+      g.fillStyle = color;
+      g.fillRect(sx - barW / 2 - crece, cy - barH / 2 - crece * 0.4, barW + crece * 2, barH + crece * 0.8);
+      g.beginPath(); g.arc(sx, cy - sep, dotR + crece * 0.45, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(sx, cy + sep, dotR + crece * 0.45, 0, Math.PI * 2); g.fill();
+    };
+    if (stroke) marca(stroke, 2.2);
+    marca(fill, 0);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    if (stroke) {
+      g.lineWidth = 5;
+      g.strokeStyle = stroke;
+      g.lineJoin = 'round';
+      g.strokeText('2', tx, cy + 1);
+    }
+    g.fillStyle = fill;
+    g.fillText('2', tx, cy + 1);
+  }
+
+  // Moneda circular 1:1. El color coincide con la pirámide del videowall.
+  function monedaTex(texto) {
     return canvasTex(256, 256, (g) => {
-      g.fillStyle = '#102048';
-      g.fillRect(0, 0, 256, 256);
+      g.clearRect(0, 0, 256, 256);
+      const lines = lineasMoneda(texto);
+      if (!lines.length) return;
+      const tono = tonoMoneda(texto);
+      const cx = 128, cy = 128, r = 118;
+      const grd = g.createRadialGradient(cx - 28, cy - 32, 10, cx, cy, r);
+      if (tono === 'verde') {
+        grd.addColorStop(0, '#9dff78');
+        grd.addColorStop(0.55, '#2fbf3a');
+        grd.addColorStop(1, '#0d7a22');
+      } else if (tono === 'rojo') {
+        grd.addColorStop(0, '#ff6a62');
+        grd.addColorStop(0.55, '#e1262c');
+        grd.addColorStop(1, '#9a1018');
+      } else {
+        grd.addColorStop(0, '#fff3b0');
+        grd.addColorStop(0.5, '#ffc21a');
+        grd.addColorStop(1, '#d08900');
+      }
+      g.fillStyle = grd;
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+      g.lineWidth = 8;
+      g.strokeStyle = tono === 'verde' ? '#085816' : (tono === 'rojo' ? '#7a0c12' : '#8a5600');
+      g.stroke();
+      g.beginPath(); g.arc(cx, cy, r - 10, 0, Math.PI * 2);
+      g.lineWidth = 3;
+      g.strokeStyle = tono === 'oro' ? 'rgba(255,248,210,.85)' : 'rgba(255,255,255,.35)';
+      g.stroke();
+      const oscuro = tono === 'oro';
+      g.fillStyle = oscuro ? '#1a0e00' : '#ffffff';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const largo = Math.max.apply(null, lines.map((ln) => ln.length));
+      let size = lines.length >= 3 ? 34 : (lines.length === 2 ? 36 : (largo > 5 ? 40 : 52));
+      g.font = '900 ' + size + 'px Arial Black, Arial, sans-serif';
+      while (size > 18 && lines.some((ln) => g.measureText(ln).width > 168)) {
+        size -= 2;
+        g.font = '900 ' + size + 'px Arial Black, Arial, sans-serif';
+      }
+      const paso = lines.length >= 3 ? size + 4 : size + 8;
+      if (!oscuro) {
+        g.lineWidth = 5;
+        g.strokeStyle = tono === 'rojo' ? '#5a080c' : '#064010';
+        g.lineJoin = 'round';
+      }
+      lines.forEach((ln, i) => {
+        const yy = cy + (i - (lines.length - 1) / 2) * paso;
+        if (/^÷\s*2$/.test(ln)) {
+          pintaDivision2(g, cx, yy, Math.max(size, 64), '#ffffff', tono === 'rojo' ? '#5a080c' : '#064010');
+          return;
+        }
+        if (!oscuro) g.strokeText(ln, cx, yy);
+        g.fillText(ln, cx, yy);
+      });
+    });
+  }
+
+  function prizeTex(lado, texto) {
+    return canvasTex(512, 512, (g) => {
+      g.fillStyle = lado === 'derecha' ? '#d8dce4' : '#14161c';
+      g.fillRect(0, 0, 512, 512);
     });
   }
 
@@ -106,7 +250,7 @@
       g.moveTo(22, 8); g.lineTo(138, 8); g.lineTo(154, 100); g.lineTo(6, 100); g.closePath();
       g.fill();
       g.strokeStyle = '#c5ceda'; g.lineWidth = 5; g.stroke();
-      g.fillStyle = '#0a2a8a';
+      g.fillStyle = '#1a4fd8';
       g.font = '900 68px Arial Black, Arial, sans-serif';
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(String(n), 80, 58);
@@ -155,9 +299,12 @@
     const mat = chromeMat();
     const pole = mark(new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.04, h, 12), mat));
     pole.position.y = h / 2;
+    // El poste queda detrás del borde inferior del disco, como en el plató real.
+    pole.position.z = -0.028;
     g.add(pole);
     const base = mark(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.045, 14), mat));
     base.position.y = 0.022;
+    base.position.z = -0.028;
     g.add(base);
   }
 
@@ -167,87 +314,132 @@
     g.userData.huella162 = true;
     g.userData.era = '2021';
     g.userData.n = n;
-    addPole(g, 1.08);
+    // Disco a la altura de la cadera/raíl: el oponente se ve entero de cintura para arriba.
+    const DY = 1.02, DR = 0.205, BIS = DY - DR;
+    addPole(g, DY - DR + 0.04);
 
     const rim = mark(new THREE.Mesh(
-      new THREE.TorusGeometry(0.37, 0.02, 8, 32),
+      new THREE.TorusGeometry(DR + 0.012, 0.012, 8, 32),
       new THREE.MeshPhongMaterial({ color: 0xf4f7fb, specular: 0xffffff, shininess: 120, emissive: 0xaab2c0 })
     ));
-    rim.position.set(0, 1.22, 0);
+    rim.position.set(0, DY, 0);
     g.add(rim);
 
-    const back = mark(new THREE.Mesh(
-      new THREE.CircleGeometry(0.345, 28),
-      new THREE.MeshBasicMaterial({ color: 0x102048, side: THREE.DoubleSide })
+    const backL = mark(new THREE.Mesh(
+      new THREE.CircleGeometry(DR - 0.012, 28, Math.PI / 2, Math.PI),
+      new THREE.MeshBasicMaterial({ color: 0x14161c, side: THREE.DoubleSide })
     ));
-    back.position.set(0, 1.22, -0.02);
-    g.add(back);
+    backL.position.set(0, DY, -0.02);
+    const backR = mark(new THREE.Mesh(
+      new THREE.CircleGeometry(DR - 0.012, 28, -Math.PI / 2, Math.PI),
+      new THREE.MeshBasicMaterial({ color: 0xd8dce4, side: THREE.DoubleSide })
+    ));
+    backR.position.set(0, DY, -0.02);
+    g.add(backL);
+    g.add(backR);
 
     const leftPrize = mark(new THREE.Mesh(
-      new THREE.CircleGeometry(0.34, 22, Math.PI / 2, Math.PI),
-      new THREE.MeshBasicMaterial({ map: prizeTex(), side: THREE.DoubleSide })
+      new THREE.CircleGeometry(DR - 0.014, 22, Math.PI / 2, Math.PI),
+      new THREE.MeshBasicMaterial({ map: prizeTex('izquierda', ''), side: THREE.DoubleSide })
     ));
-    leftPrize.position.set(0, 1.22, -0.008);
+    leftPrize.position.set(0, DY, -0.008);
     const rightPrize = mark(new THREE.Mesh(
-      new THREE.CircleGeometry(0.34, 22, -Math.PI / 2, Math.PI),
-      new THREE.MeshBasicMaterial({ map: prizeTex(), side: THREE.DoubleSide })
+      new THREE.CircleGeometry(DR - 0.014, 22, -Math.PI / 2, Math.PI),
+      new THREE.MeshBasicMaterial({ map: prizeTex('derecha', ''), side: THREE.DoubleSide })
     ));
-    rightPrize.position.set(0, 1.22, -0.008);
+    rightPrize.position.set(0, DY, -0.008);
     g.add(leftPrize);
     g.add(rightPrize);
 
-    // Rótulos propios, fuera del poste central, para que la cifra no quede cortada.
+    // Monedas circulares independientes: no se recortan contra el semicírculo.
+    const coinR = DR * 0.42;
+    const leftCoin = mark(new THREE.Mesh(
+      new THREE.CircleGeometry(coinR, 36),
+      new THREE.MeshBasicMaterial({ map: monedaTex(''), transparent: true, side: THREE.DoubleSide, depthWrite: false })
+    ));
+    leftCoin.position.set(-DR * 0.46, DY + DR * 0.16, -0.002);
+    leftCoin.visible = false;
+    const rightCoin = mark(new THREE.Mesh(
+      new THREE.CircleGeometry(coinR, 36),
+      new THREE.MeshBasicMaterial({ map: monedaTex(''), transparent: true, side: THREE.DoubleSide, depthWrite: false })
+    ));
+    rightCoin.position.set(DR * 0.46, DY + DR * 0.16, -0.002);
+    rightCoin.visible = false;
+    g.add(leftCoin);
+    g.add(rightCoin);
+
+    // La cifra va dentro de la moneda compacta; estos rótulos quedan ocultos.
     const leftLabel = mark(new THREE.Mesh(
-      new THREE.PlaneGeometry(0.17, 0.07),
+      new THREE.PlaneGeometry(0.10, 0.04),
       new THREE.MeshBasicMaterial({ map: labelTex(''), transparent: true, side: THREE.DoubleSide, depthWrite: false })
     ));
-    leftLabel.position.set(-0.205, 1.22, 0.006);
+    leftLabel.position.set(-0.12, DY, 0.006);
+    leftLabel.visible = false;
     const rightLabel = mark(new THREE.Mesh(
-      new THREE.PlaneGeometry(0.17, 0.07),
+      new THREE.PlaneGeometry(0.10, 0.04),
       new THREE.MeshBasicMaterial({ map: labelTex(''), transparent: true, side: THREE.DoubleSide, depthWrite: false })
     ));
-    rightLabel.position.set(0.205, 1.22, 0.006);
+    rightLabel.position.set(0.12, DY, 0.006);
+    rightLabel.visible = false;
     g.add(leftLabel);
     g.add(rightLabel);
 
+    // Bisagra inferior central: la tapa bascula hacia abajo y hacia fuera.
     const left = new THREE.Group();
     const right = new THREE.Group();
-    left.position.set(0, 1.22, 0.012);
-    right.position.set(0, 1.22, 0.012);
+    left.position.set(0, BIS, 0.012);
+    right.position.set(0, BIS, 0.012);
     const leftDoor = mark(new THREE.Mesh(
-      new THREE.CircleGeometry(0.34, 22, Math.PI / 2, Math.PI),
-      new THREE.MeshBasicMaterial({ map: halfTex('blanca'), side: THREE.DoubleSide })
+      new THREE.CircleGeometry(DR - 0.014, 22, Math.PI / 2, Math.PI),
+      new THREE.MeshBasicMaterial({ map: halfTex('negra'), side: THREE.DoubleSide, transparent: true })
     ));
+    leftDoor.position.y = DR;
     const rightDoor = mark(new THREE.Mesh(
-      new THREE.CircleGeometry(0.34, 22, -Math.PI / 2, Math.PI),
-      new THREE.MeshBasicMaterial({ map: halfTex('negra'), side: THREE.DoubleSide })
+      new THREE.CircleGeometry(DR - 0.014, 22, -Math.PI / 2, Math.PI),
+      new THREE.MeshBasicMaterial({ map: halfTex('blanca'), side: THREE.DoubleSide, transparent: true })
     ));
+    rightDoor.position.y = DR;
     left.add(leftDoor);
     right.add(rightDoor);
     g.add(left);
     g.add(right);
 
+    const tapa = mark(new THREE.Mesh(
+      new THREE.BoxGeometry(0.09, 0.045, 0.03),
+      new THREE.MeshPhongMaterial({ color: 0x9aa0aa, specular: 0xffffff, shininess: 80 })
+    ));
+    tapa.position.set(0, DY + DR + 0.028, 0.02);
+    g.add(tapa);
+
     const divider = mark(new THREE.Mesh(
-      new THREE.BoxGeometry(0.018, 0.66, 0.03),
+      new THREE.BoxGeometry(0.012, DR * 2 - 0.02, 0.02),
       new THREE.MeshPhongMaterial({ color: 0xe8eef6, specular: 0xffffff, shininess: 80 })
     ));
-    divider.position.set(0, 1.22, 0.02);
+    divider.position.set(0, DY, 0.02);
     g.add(divider);
     g.userData.divider = divider;
 
     const cap = mark(new THREE.Mesh(
-      new THREE.PlaneGeometry(0.30, 0.18),
+      new THREE.PlaneGeometry(0.16, 0.10),
       new THREE.MeshBasicMaterial({ map: capTex(n), transparent: true, side: THREE.DoubleSide })
     ));
-    cap.position.set(0, 1.66, 0.03);
+    cap.position.set(0, DY + DR + 0.078, 0.03);
     g.add(cap);
+    g.userData.discoY = DY;
+    g.userData.discoR = DR;
+    g.userData.bisagra = BIS;
 
     g.userData.left = left;
     g.userData.right = right;
+    leftPrize.userData.ladoPremio = 'izquierda';
+    rightPrize.userData.ladoPremio = 'derecha';
     g.userData.leftPrize = leftPrize;
     g.userData.rightPrize = rightPrize;
+    g.userData.leftCoin = leftCoin;
+    g.userData.rightCoin = rightCoin;
     g.userData.leftLabel = leftLabel;
     g.userData.rightLabel = rightLabel;
+    g.userData.baseScale = 1;
     return g;
   }
 
@@ -379,8 +571,15 @@
       const stand = clasica ? buildClasica(n) : build2021(n);
       const dist = (hole.r || 0.6) + 0.55;
       stand.position.set(pos.x + inward.x * dist, pos.y, pos.z + inward.z * dist);
-      stand.lookAt(new THREE.Vector3(0, pos.y + 1.2, 0));
-      stand.scale.setScalar(1.28);
+      stand.lookAt(new THREE.Vector3(0, pos.y + (clasica ? 1.2 : 0.9), 0));
+      // El parquímetro queda vertical: la apertura de 52° se mide desde la vertical real.
+      if (!clasica) { stand.rotation.x = 0; stand.rotation.z = 0; }
+      if (clasica) stand.scale.setScalar(1.28);
+      else {
+        const diamTrap = (hole.r || 0.62) * 2;
+        const diamDisco = (stand.userData.discoR || 0.205) * 2;
+        stand.scale.setScalar((diamTrap * 0.33) / diamDisco);
+      }
       stand.userData.baseY = stand.rotation.y;
       root.add(stand);
       stands.push(stand);
@@ -407,9 +606,15 @@
     mat.needsUpdate = true;
   }
 
-  function setPrize(mesh, label, texto) {
-    if (mesh) setMap(mesh, prizeTex());
-    if (label) setMap(label, labelTex(texto));
+  function setPrize(mesh, label, texto, coin) {
+    const lado = mesh && mesh.userData && mesh.userData.ladoPremio;
+    if (mesh) setMap(mesh, prizeTex(lado || 'izquierda', texto));
+    if (coin) {
+      const hay = !!String(texto || '').trim();
+      coin.visible = hay;
+      if (hay) setMap(coin, monedaTex(texto));
+    }
+    if (label) { label.visible = false; setMap(label, labelTex(texto)); }
   }
 
   function setEuros(n, texto) {
@@ -427,9 +632,10 @@
     const len = Math.hypot(p.x, p.z) || 1;
     const ix = -p.x / len, iz = -p.z / len;
     try {
-      const alto = s.userData.era === 'clasica' ? 1.15 : 1.38;
+      const alto = s.userData.era === 'clasica' ? 1.15 : 0.92;
+      const dist = s.userData.era === 'clasica' ? 1.85 : 1.15;
       e.cut(
-        new a.T.Vector3(p.x + ix * 1.85, p.y + alto + 0.35, p.z + iz * 1.85),
+        new a.T.Vector3(p.x + ix * dist, p.y + alto + 0.22, p.z + iz * dist),
         new a.T.Vector3(p.x, p.y + alto, p.z)
       );
     } catch (x) { }
@@ -446,6 +652,112 @@
     return false;
   }
 
+  function audioCtx() {
+    try {
+      const a = api();
+      const k = (a && a.K) || W.__sintK;
+      if (k && k.ctx) return k.ctx;
+    } catch (e) { }
+    return null;
+  }
+
+  function tono(freq, dur, tipo, vol) {
+    const ctx = audioCtx();
+    if (!ctx) return;
+    try {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = tipo || 'sine';
+      o.frequency.value = freq;
+      g.gain.value = vol || 0.08;
+      o.connect(g); g.connect(ctx.destination);
+      const t = ctx.currentTime;
+      g.gain.setValueAtTime(vol || 0.08, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.start(t); o.stop(t + dur);
+    } catch (e) { }
+  }
+
+  function clackMetal() {
+    const ctx = audioCtx();
+    if (!ctx) { tono(920, 0.06, 'square', 0.05); return; }
+    try {
+      const t = ctx.currentTime;
+      const o = ctx.createOscillator();
+      o.type = 'square';
+      o.frequency.setValueAtTime(1480, t);
+      o.frequency.exponentialRampToValueAtTime(420, t + 0.05);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.09, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.08);
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.04), ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const f = ctx.createBiquadFilter();
+      f.type = 'highpass'; f.frequency.value = 1800;
+      const ng = ctx.createGain(); ng.gain.value = 0.07;
+      src.connect(f); f.connect(ng); ng.connect(ctx.destination);
+      src.start(t);
+    } catch (e) { tono(920, 0.06, 'square', 0.05); }
+  }
+
+  function fanfarriaPremio() {
+    [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tono(f, 0.16, 'triangle', 0.07), i * 70));
+    try { W.__fiel161 && W.__fiel161.publico && W.__fiel161.publico('aplauso', 2.2); } catch (e) { }
+  }
+
+  function acordeCastigo() {
+    [392, 311, 247, 185].forEach((f, i) => setTimeout(() => tono(f, 0.28, 'sawtooth', 0.045), i * 90));
+    try { W.__fiel161 && W.__fiel161.publico && W.__fiel161.publico('ooh', 1.1); } catch (e) { }
+  }
+
+  function sonidoTapa(txt) {
+    clackMetal();
+    const t = String(txt || '');
+    setTimeout(() => {
+      if (/pierdes todo|mitad|÷\s*2|\b1\s*€|1 euro/i.test(t)) acordeCastigo();
+      else if (t) fanfarriaPremio();
+    }, 80);
+  }
+
+  function swooshDing() {
+    clackMetal();
+  }
+
+  function pulsoTension(stand) {
+    // Suspense rítmico antes de abrir.
+    tono(90, 0.22, 'sine', 0.045);
+    setTimeout(() => tono(118, 0.16, 'sine', 0.04), 160);
+    setTimeout(() => tono(90, 0.22, 'sine', 0.045), 320);
+    setTimeout(() => tono(132, 0.16, 'sine', 0.04), 480);
+    setTimeout(() => tono(86, 0.24, 'sine', 0.05), 640);
+    if (!stand) return;
+    const s0 = stand.scale.x || 1;
+    stand.scale.setScalar(s0 * 1.04);
+    setTimeout(() => { try { stand.scale.setScalar(s0); } catch (e) { } }, 220);
+  }
+
+  function aplausoGrande(txt) {
+    const t = String(txt || '');
+    if (!/50\.000|25\.000|15\.000|100\.000|doble|×\s*2|x2|×\s*5/i.test(t)) return;
+    try { W.__fiel161 && W.__fiel161.publico && W.__fiel161.publico('aplauso', 2.4); } catch (e) { }
+  }
+
+  function valorDeTexto(txt) {
+    const t = String(txt || '');
+    if (/pierdes todo/i.test(t)) return 'cero';
+    if (/mitad|÷\s*2/i.test(t)) return 'mitad';
+    if (/doble|\bx2\b|×\s*2/i.test(t)) return 'doble';
+    if (/comodín|vida extra/i.test(t)) return 'vida';
+    if (/1\s*€|1 euro|1 punto/i.test(t)) return '+1';
+    const n = t.replace(/[^\d]/g, '');
+    return n ? ('+' + n) : t;
+  }
+
   function revelar(n, lado, elegidoTxt, otroTxt) {
     if (!place()) return;
     const s = stands[(n || 1) - 1];
@@ -455,19 +767,36 @@
       if (s.userData.flip) s.userData.flip.rotation.x = 0;
       if (elegidoTxt) setEuros(n, elegidoTxt);
       anim = { stand: s, t0: performance.now(), kind: 'voltea', dur: 500 };
-    } else {
-      const blanca = (lado || ladoElegido) !== 'negra';
-      if (s.userData.left) s.userData.left.rotation.y = 0;
-      if (s.userData.right) s.userData.right.rotation.y = 0;
-      if (s.userData.divider) s.userData.divider.visible = true;
-      setPrize(s.userData.leftPrize, s.userData.leftLabel, blanca ? (elegidoTxt || '') : (otroTxt || ''));
-      setPrize(s.userData.rightPrize, s.userData.rightLabel, blanca ? (otroTxt || '') : (elegidoTxt || ''));
-      anim = {
-        stand: s, t0: performance.now(), kind: 'abre', dur: 2600,
-        first: blanca ? 'left' : 'right',
-        second: blanca ? 'right' : 'left'
-      };
+      tick();
+      return;
     }
+    // izquierda = negra, derecha = blanca
+    const elegidaIzq = (lado || ladoElegido) === 'negra' || lado === 'izquierda';
+    const bis = s.userData.bisagra || 0.635;
+    if (s.userData.left) { s.userData.left.rotation.x = 0; s.userData.left.rotation.z = 0; s.userData.left.position.x = 0; s.userData.left.position.y = bis; }
+    if (s.userData.right) { s.userData.right.rotation.x = 0; s.userData.right.rotation.z = 0; s.userData.right.position.x = 0; s.userData.right.position.y = bis; }
+    if (s.userData.divider) s.userData.divider.visible = true;
+    const izqTxt = elegidaIzq ? (elegidoTxt || '') : (otroTxt || '');
+    const derTxt = elegidaIzq ? (otroTxt || '') : (elegidoTxt || '');
+    setPrize(s.userData.leftPrize, s.userData.leftLabel, izqTxt, s.userData.leftCoin);
+    setPrize(s.userData.rightPrize, s.userData.rightLabel, derTxt, s.userData.rightCoin);
+    try {
+      if (W.__mec188) {
+        W.__mec188.marcar(n, 'izquierda');
+        W.__mec188.marcar(n, 'derecha');
+        const v = valorDeTexto(elegidoTxt);
+        W.__pantalla188 && W.__pantalla188.especial && W.__pantalla188.especial(v);
+        W.__pantalla188 && W.__pantalla188.sync && W.__pantalla188.sync();
+      }
+    } catch (e) { }
+    pulsoTension(s);
+    anim = {
+      stand: s, t0: performance.now() + 760, kind: 'abre', dur: 2800,
+      first: elegidaIzq ? 'left' : 'right',
+      second: elegidaIzq ? 'right' : 'left',
+      son1: false, son2: false,
+      txt1: elegidoTxt, txt2: otroTxt
+    };
     tick();
   }
 
@@ -485,14 +814,29 @@
         const k = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
         s.userData.flip.rotation.x = -k * Math.PI;
       } else if (anim.kind === 'abre') {
-        const open = 1.25;
+        if (performance.now() < anim.t0) { raf = requestAnimationFrame(step); return; }
+        // ~52° hacia fuera desde la vertical: derecha ~1:45, izquierda ~10:15.
+        const open = 52 * Math.PI / 180;
         const a = u < 0.32 ? ease(u / 0.32) : 1;
         const b = u < 0.58 ? 0 : ease(Math.min(1, (u - 0.58) / 0.32));
         const first = s.userData[anim.first];
         const second = s.userData[anim.second];
-        if (first) first.rotation.y = (anim.first === 'left' ? 1 : -1) * a * open;
-        if (second) second.rotation.y = (anim.second === 'left' ? 1 : -1) * b * open;
-        if (s.userData.divider) s.userData.divider.visible = a < 0.15;
+        const baseY = s.userData.bisagra || 0.635;
+        if (first) {
+          first.rotation.x = 0;
+          first.rotation.z = (anim.first === 'left' ? 1 : -1) * a * open;
+          first.position.x = 0;
+          first.position.y = baseY;
+        }
+        if (second) {
+          second.rotation.x = 0;
+          second.rotation.z = (anim.second === 'left' ? 1 : -1) * b * open;
+          second.position.x = 0;
+          second.position.y = baseY;
+        }
+        if (s.userData.divider) s.userData.divider.visible = a < 0.12;
+        if (a > 0.08 && !anim.son1) { anim.son1 = true; sonidoTapa(anim.txt1); }
+        if (b > 0.08 && !anim.son2) { anim.son2 = true; sonidoTapa(anim.txt2); }
       }
       if (u < 1) raf = requestAnimationFrame(step);
       else anim = null;
@@ -564,7 +908,7 @@
     const hint = (document.getElementById('hint') || {}).textContent || '';
     if (!/lado de la moneda|Elige un lado|huella/i.test(hint)) return;
     if (esClasica()) return;
-    ladoElegido = ev.clientX < innerWidth / 2 ? 'blanca' : 'negra';
+    ladoElegido = ev.clientX < innerWidth / 2 ? 'negra' : 'blanca';
     const nM = /trampilla\s*(\d+)/i.exec(hint);
     if (nM) ultimoRival = +nM[1];
   }, true);
@@ -572,12 +916,27 @@
   addEventListener('keydown', (ev) => {
     const hint = (document.getElementById('hint') || {}).textContent || '';
     if (!/lado de la moneda|Elige un lado/i.test(hint) || esClasica()) return;
-    if (ev.key === 'ArrowLeft') ladoElegido = 'blanca';
-    if (ev.key === 'ArrowRight') ladoElegido = 'negra';
+    if (ev.key === 'ArrowLeft') ladoElegido = 'negra';
+    if (ev.key === 'ArrowRight') ladoElegido = 'blanca';
   });
 
   W.__huellas162 = {
     place, revelar, setEuros, stands,
+    enfocar,
+    cerrar: (n) => {
+      const s = stands[(n || 1) - 1];
+      if (!s) return;
+      const bis = s.userData.bisagra || 0.635;
+      ['left', 'right'].forEach((k) => {
+        if (!s.userData[k]) return;
+        s.userData[k].rotation.x = 0;
+        s.userData[k].rotation.z = 0;
+        s.userData[k].position.x = 0;
+        s.userData[k].position.y = bis;
+      });
+      if (s.userData.leftCoin) s.userData.leftCoin.visible = false;
+      if (s.userData.rightCoin) s.userData.rightCoin.visible = false;
+    },
     count: () => stands.length,
     era: esClasica() ? 'clasica' : '2021',
     version: '1.62',
@@ -589,8 +948,8 @@
       return {
         era: s.userData.era,
         flip: s.userData.flip ? s.userData.flip.rotation.x : null,
-        left: s.userData.left ? s.userData.left.rotation.y : null,
-        right: s.userData.right ? s.userData.right.rotation.y : null
+        left: s.userData.left ? s.userData.left.rotation.z : null,
+        right: s.userData.right ? s.userData.right.rotation.z : null
       };
     }
   };
