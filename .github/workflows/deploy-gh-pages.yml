@@ -1,0 +1,147 @@
+name: Publicar web 1.88 en GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-gh-pages.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+          fetch-depth: 1
+
+      - name: Clonar gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+          fetch-depth: 1
+
+      - name: Copiar la web de main sobre gh-pages
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          WEB_PATHS=(
+            index.html
+            js
+            assets
+            audio
+            cabecera
+            clasico
+            online
+            sb3
+            voz
+            icon-192.png
+            icon-512.png
+            logo.png
+            logo_acierta_o_abismo.png
+            logo_showtime_tv.jpg
+            manifest.webmanifest
+            sw.js
+            version.json
+          )
+
+          if [ ! -d gh-pages/preview ]; then
+            echo "Falta preview/ en gh-pages; se aborta para no perder esa carpeta."
+            exit 1
+          fi
+          if [ ! -d gh-pages/videos ]; then
+            echo "Falta videos/ en gh-pages; se aborta para no perder esa carpeta."
+            exit 1
+          fi
+
+          PREVIEW_BEFORE=$(find gh-pages/preview -type f | wc -l)
+          VIDEOS_BEFORE=$(find gh-pages/videos -type f | wc -l)
+          echo "Archivos en preview/ antes: ${PREVIEW_BEFORE}"
+          echo "Archivos en videos/ antes: ${VIDEOS_BEFORE}"
+
+          for path in "${WEB_PATHS[@]}"; do
+            if [ ! -e "main/${path}" ]; then
+              echo "Falta ${path} en main."
+              exit 1
+            fi
+            rm -rf "gh-pages/${path}"
+            cp -a "main/${path}" "gh-pages/${path}"
+          done
+
+          if [ ! -f gh-pages/.nojekyll ]; then
+            echo "No estaba .nojekyll; se crea para GitHub Pages."
+            touch gh-pages/.nojekyll
+          fi
+
+          for forbidden in codigo v1.59 v1.60 v1.61; do
+            if [ -e "gh-pages/${forbidden}" ]; then
+              echo "Se coló ${forbidden}/ en el árbol publicado."
+              exit 1
+            fi
+          done
+
+          if find gh-pages -name .git ! -path 'gh-pages/.git' ! -path 'gh-pages/.git/*' | grep -q .; then
+            echo "Se coló un .git extra en el árbol publicado."
+            exit 1
+          fi
+
+          test -f gh-pages/index.html
+          test -f gh-pages/version.json
+          test -f gh-pages/js/app.js
+          test -f gh-pages/audio/sintonias/ultimos_10s.mp3
+          test -d gh-pages/preview
+          test -d gh-pages/videos
+          test -f gh-pages/.nojekyll
+
+          python3 -c 'import json; v=json.load(open("gh-pages/version.json", encoding="utf-8")); assert v.get("version") == "1.88", v; print("version.json:", v)'
+
+          PREVIEW_AFTER=$(find gh-pages/preview -type f | wc -l)
+          VIDEOS_AFTER=$(find gh-pages/videos -type f | wc -l)
+          if [ "${PREVIEW_AFTER}" -ne "${PREVIEW_BEFORE}" ]; then
+            echo "preview/ cambió de ${PREVIEW_BEFORE} a ${PREVIEW_AFTER} archivos."
+            exit 1
+          fi
+          if [ "${VIDEOS_AFTER}" -ne "${VIDEOS_BEFORE}" ]; then
+            echo "videos/ cambió de ${VIDEOS_BEFORE} a ${VIDEOS_AFTER} archivos."
+            exit 1
+          fi
+
+          echo "Tamaños del árbol publicado (sin .git):"
+          du -sh gh-pages/index.html gh-pages/js gh-pages/assets gh-pages/audio \
+            gh-pages/cabecera gh-pages/clasico gh-pages/online gh-pages/sb3 gh-pages/voz \
+            gh-pages/preview gh-pages/videos gh-pages/.nojekyll
+
+          SIZE_BYTES=$(du -sb --exclude=.git gh-pages | awk '{print $1}')
+          LIMIT_BYTES=950000000
+          echo "Tamaño total: ${SIZE_BYTES} bytes"
+          echo "Límite de seguridad: ${LIMIT_BYTES} bytes (950 MB)"
+          if [ "${SIZE_BYTES}" -gt "${LIMIT_BYTES}" ]; then
+            echo "El sitio publicado supera 950 MB. No se borra preview/ ni videos/."
+            echo "Revisa cabecera/, clasico/, voz/, online/ y videos/ antes de publicar."
+            du -sh gh-pages/* gh-pages/.nojekyll
+            exit 1
+          fi
+
+      - name: Commit y push a gh-pages
+        shell: bash
+        working-directory: gh-pages
+        run: |
+          set -euo pipefail
+          git checkout -B gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No hay cambios que publicar en gh-pages."
+            exit 0
+          fi
+          git commit -m "Publica la web 1.88 desde main y conserva preview/ y videos/"
+          git push origin gh-pages
