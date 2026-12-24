@@ -1,7 +1,7 @@
 // ===================================================================================================
 // v1.13 · PRESENTADOR SORPRESA: al empezar el «Programa completo» aparece un copresentador elegido al azar
 // entre personajes que YA existen en el juego (equipo del plató y público de EX_DATOS) y acompaña a
-// Adrián Vega TODO el programa: presentación, cada duelo, cada caída, la moneda, la decisión, el juego
+// Arturo Valls TODO el programa: presentación, cada duelo, cada caída, la moneda, la decisión, el juego
 // final y la despedida. Voces Piper pregeneradas si existen (voz/st); si no, bocadillo con su nombre.
 // Opciones › «Presentador sorpresa» (Sí/No). Forzar en pruebas: window.__coproForce = 'toni' | false.
 // ===================================================================================================
@@ -9,7 +9,7 @@ const coproOn = () => { try { return localStorage.getItem('ac_copro') !== '0'; }
 const COPRO_DATOS = [
   { id: 'toni', quien: 'reg', nombre: 'Toni · regidor', voz: 'carlfm', shirt: 0x1a1a1a,
     adrian: '¡Sorpresa! Hoy no presento solo: desde detrás de las cámaras... ¡nuestro regidor, Toni!',
-    intro: ['¡Hola a todos! Normalmente soy el que os pide aplausos con un cartel. Hoy los pido con la boca.', 'Adrián, tú pregunta, que yo controlo las trampillas con la mirada.'],
+    intro: ['¡Hola a todos! Normalmente soy el que os pide aplausos con un cartel. Hoy los pido con la boca.', 'Arturo, tú pregunta, que yo controlo las trampillas con la mirada.'],
     duelo: ['¡Atención, que vamos con el duelo número {n}! ¡Todo el mundo en silencio!', '{rival}, sube los hombros, mira a la cámara y... ¡a por todas!', 'Este duelo lo he ensayado yo antes. Bueno, sin concursantes. Pero sale genial.'],
     caida: ['¡Lo sabía! Esa trampilla tenía ganas de abrirse desde por la mañana.', '¡Fiuuu! ¡Otro para los colchones! ¡Aplausos!', 'Apunto la caída en mi carpeta. Ya llevamos {n}.'],
     moneda: ['¡La moneda! Yo la he pulido esta mañana. Brilla más que la calva del técnico.', 'Cara, cruz... ¡o canto! Bueno, de canto no ha caído nunca. Todavía.'],
@@ -19,14 +19,14 @@ const COPRO_DATOS = [
     adios: ['¡Gracias por dejarme presentar! Vuelvo detrás de la cámara, que es donde se está fresquito.'] },
   { id: 'lola', quien: 'dir', nombre: 'Lola · directora', voz: 'daniela', shirt: 0x8a2ad0,
     adrian: '¡Hoy tenemos copresentadora sorpresa! Sale de la sala de control... ¡Lola, nuestra directora!',
-    intro: ['¡Buenas tardes! Por una vez me veis la cara. Normalmente solo me oís gritar «¡corten!».', 'Adrián, hoy te dirijo de cerca. Así que nada de improvisar... demasiado.'],
+    intro: ['¡Buenas tardes! Por una vez me veis la cara. Normalmente solo me oís gritar «¡corten!».', 'Arturo, hoy te dirijo de cerca. Así que nada de improvisar... demasiado.'],
     duelo: ['Duelo número {n}. Cámara uno al concursante, cámara dos a {rival}. ¡Acción!', '{rival}, mira a la cámara con la luz roja. Esa. Perfecto.', 'Quiero un duelo intenso, sin pausas y con mucho suspense. ¡Vamos!'],
     caida: ['¡Plano cenital de la trampilla! Qué bonito ha quedado.', '¡Perfecto! Esa caída la repetimos a cámara lenta en el resumen.', '¡Ahora cae! Y sin tener que repetir la toma. ¡Así da gusto!'],
     moneda: ['La moneda, en primer plano. Que se vea bien cómo gira.', 'Atención: aquí puede pasar de todo. Yo ya he cruzado los dedos.'],
     decision: ['Desde la sala de control te lo digo: piénsalo con calma.', 'Es tu decisión. Yo solo pongo música de suspense.'],
     final: ['¡Juego final! Reloj en pantalla grande y música de tensión. ¡Que empiece!', 'Diez preguntas, dos minutos. Esto en la sala de control se vive con las uñas.'],
     gana: ['¡Toma buena a la primera! ¡Has ganado!'], pierde: ['No pasa nada. Hasta las mejores tomas salen mal alguna vez.'], planta: ['Decisión de experta. Te llevas el premio y nos quedamos con la intriga.'],
-    adios: ['¡Y estamos fuera! Gracias, Adrián. Ha sido un placer dirigirte cara a cara.'] },
+    adios: ['¡Y estamos fuera! Gracias, Arturo. Ha sido un placer dirigirte cara a cara.'] },
   { id: 'rober', quien: 'tec', nombre: 'Rober · sonido', voz: 'mls_10246', shirt: 0x2a6a3a,
     adrian: '¡Hoy presento con un invitado muy especial! Deja los cascos un momento... ¡Rober, de sonido!',
     intro: ['Probando, probando... ¡Hola! ¿Se me oye bien? Pues claro, si el micro lo he puesto yo.', 'Hoy los efectos de sonido los hago en directo. Y alguno con la boca.'],
@@ -39,14 +39,14 @@ const COPRO_DATOS = [
     adios: ['Apago los micros. Último aviso: ¡hasta mañana! Clic.'] },
   { id: 'nuria', quien: 'maq', nombre: 'Nuria · maquillaje', voz: 'sharvard_f', shirt: 0xff5aa0,
     adrian: '¡Sorpresa! Hoy presenta conmigo la persona que me pone guapo cada tarde: ¡Nuria, de maquillaje!',
-    intro: ['¡Hola! Vengo con la brocha preparada. Al primero que le brille la frente, ¡le doy un toque!', 'Adrián, estás perfecto. Bueno, casi. Luego te retoco.'],
+    intro: ['¡Hola! Vengo con la brocha preparada. Al primero que le brille la frente, ¡le doy un toque!', 'Arturo, estás perfecto. Bueno, casi. Luego te retoco.'],
     duelo: ['¡Duelo {n}! {rival}, qué bien te queda ese color. Muy de concursante ganador.', 'Un poco de polvos antes del duelo, que los focos aprietan.', 'Este duelo va a sudar. Y yo preparada con los pañuelos.'],
     caida: ['¡Ay! ¡Con lo bien peinado que iba! Bueno, en los colchones se arregla.', '¡Ha caído! Espero que el maquillaje sea resistente a trampillas.', 'Esa caída ha sido muy elegante. Ni se le ha movido el flequillo.'],
     moneda: ['La moneda brilla tanto que voy a tener que maquillarla.', '¡Qué nervios! Me tiembla hasta el pintalabios.'],
     decision: ['Yo me plantaría. Pero yo también me pinto los labios de dorado.', 'Piénsalo con calma. Mientras, te retoco un poquito.'],
     final: ['¡Juego final! Que nadie llore, que se corre el rímel.', '¡A por el bote! Yo te espero con la brocha para las fotos.'],
     gana: ['¡Has ganado! ¡Venga, retoque rápido que vienen las fotos!'], pierde: ['No pasa nada, cariño. Lo importante es que has salido guapísimo en la tele.'], planta: ['Muy inteligente. Y además te vas sin despeinarte.'],
-    adios: ['¡Adiós a todos! Adrián, vente luego, que te desmaquillo.'] },
+    adios: ['¡Adiós a todos! Arturo, vente luego, que te desmaquillo.'] },
   { id: 'luis', quien: 'luis', nombre: 'Luis · catering', voz: 'ald', shirt: 0xffffff,
     adrian: '¡Hoy presento con alguien que nos alimenta a todos! ¡Luis, el del catering!',
     intro: ['¡Buenas tardes! Venía a traer los bocadillos y me he quedado. ¡Esto es mejor que la cocina!', 'Al que gane, le guardo el de jamón. Al que caiga, el de queso. Que también está bueno.'],
@@ -66,7 +66,7 @@ const COPRO_DATOS = [
     decision: ['¡Yo me plantaría! Bueno, no... ¡Sigue! Ay, no sé, ¡lo que diga tu corazón!', 'Desde el sofá siempre lo tengo clarísimo. ¡Aquí arriba no!'],
     final: ['¡Juego final! ¡Que no se me oiga gritar mucho!', '¡Diez preguntas! ¡En casa me las sé todas!'],
     gana: ['¡Has ganado! ¡Ay, que lloro! ¡Un abrazo!'], pierde: ['¡Qué pena! ¡Pero lo has hecho de maravilla, hijo!'], planta: ['¡Muy bien hecho! ¡Mejor un pájaro en mano!'],
-    adios: ['¡Gracias, Adrián! ¡Ha sido el mejor día de mi vida! ¡Saludos a todos!'] },
+    adios: ['¡Gracias, Arturo! ¡Ha sido el mejor día de mi vida! ¡Saludos a todos!'] },
   { id: 'manolo', quien: 'pub', nombre: 'Manolo · público', voz: 'claude', shirt: 0x2a6aff,
     adrian: '¡Sorpresa! Hoy me acompaña un señor de la tercera fila que no paraba de aplaudir: ¡Manolo!',
     intro: ['¡Hola a todos! Mi mujer no se lo va a creer: ¡estoy en la tele y además presento!', 'Yo vengo todas las semanas. Ya me conozco a las trampillas por su nombre.'],
@@ -79,14 +79,14 @@ const COPRO_DATOS = [
     adios: ['¡Ha sido un honor! ¡Saludos a mi barrio! ¡Y a mi mujer, que no se lo cree!'] },
   { id: 'jefe', quien: 'jefe', nombre: '«El jefe»', voz: 'sharvard_m', shirt: 0x3a2a1a,
     adrian: '¡Atención, atención! Hoy baja al plató... ¡el mismísimo jefe de la cadena! ¡A presentar conmigo!',
-    intro: ['Buenas tardes. He venido a comprobar personalmente que las trampillas funcionan. Y que Adrián trabaja.', 'Hoy me quedo todo el programa. Así veo en qué nos gastamos el dinero.'],
+    intro: ['Buenas tardes. He venido a comprobar personalmente que las trampillas funcionan. Y que Arturo trabaja.', 'Hoy me quedo todo el programa. Así veo en qué nos gastamos el dinero.'],
     duelo: ['Duelo número {n}. Que sea rápido, que el minuto de publicidad es muy caro.', '{rival}, si ganas, te hago un contrato. Si pierdes, también, pero más pequeño.', 'Este duelo tiene que subir la audiencia dos puntos. Por lo menos.'],
     caida: ['Excelente caída. Eso sube la audiencia. Apuntadlo.', 'Muy bien. Esa trampilla vale cada euro que costó.', '¡Fantástico! Esto lo ponemos en las promos de mañana.'],
     moneda: ['La moneda la pago yo. Así que... que salga algo barato.', 'Cara, cruz... A mí me da igual. Bueno, no me da igual.'],
     decision: ['Como jefe, te recomiendo que sigas. Como persona, que te plantes.', 'Piénsalo. Pero rápido, que el tiempo en televisión es oro.'],
     final: ['Juego final. Que conste que el bote lo pago yo. Con mucho cariño. Y algo de dolor.', 'Dos minutos. Lo que tardo yo en firmar un contrato. ¡Adelante!'],
     gana: ['Enhorabuena. Te firmo el cheque yo mismo. Con la mano temblando.'], pierde: ['Lo siento mucho. Pero el bote se queda en casa. Digo, en la cadena.'], planta: ['Muy sensato. Me recuerdas a mí de joven.'],
-    adios: ['Buen programa. Adrián, mañana a la misma hora. Y sin tropezarse. O tropezándose, que sube la audiencia.'] },
+    adios: ['Buen programa. Arturo, mañana a la misma hora. Y sin tropezarse. O tropezándose, que sube la audiencia.'] },
 ];
 const COPRO = { g: null, fig: null, iv: null, dicho: {} };
 const coproActivo = () => !!COPRO.fig;
@@ -103,7 +103,7 @@ async function coproHabla(c, txt, gesto = 'habla') {
   try { await stHabla(g.voz, txt, s); } finally { i.hideBubble(); }
   await s.w(200);
 }
-/** al empezar el programa: elige personaje, sale y se coloca junto a Adrián */
+/** al empezar el programa: elige personaje, sale y se coloca junto a Arturo */
 async function coproEntra(c) {
   coproQuita();
   if (window.__coproForce === false || (!window.__coproForce && !coproOn())) return false;
@@ -117,7 +117,7 @@ async function coproEntra(c) {
   const dest = h.root.position.clone().add(off); await Promise.race([e.walkTo(fig, dest, 2.2), s.w(7000)]);
   fig.root.position.copy(dest); e.face(fig, new P(dest.x, 0, dest.z + 6));
   const mid = h.root.position.clone().add(dest).multiplyScalar(0.5); e.cut(new P(mid.x + 0.2, mid.y + 1.65, mid.z + 3.6), new P(mid.x, mid.y + 1.3, mid.z));
-  // le sigue a Adrián durante todo el programa; se quita solo si se sale al menú
+  // le sigue a Arturo durante todo el programa; se quita solo si se sale al menú
   COPRO.iv = setInterval(() => {
     if (!s.alive || !COPRO.fig) return coproQuita();
     const p = h.root.position; if (fig.root.position.distanceTo(p) > 0.3) fig.root.position.set(p.x + off.x, p.y, p.z + off.z);

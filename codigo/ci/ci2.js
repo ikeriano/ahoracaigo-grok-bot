@@ -1,12 +1,12 @@
 /* Cabecera de inicio 2 (cabecera_inicio_2.mp4, 35,7 s, estilo 2014) recreada en 3D.
    0-2 trampilla metálica que se abre · 2-4,3 túnel rojo con bloques plateados y destello · 4,3-8,4 plató virtual: el logo cae y rebota, el centro se abre y caemos
    8,3-9,5 barrido diagonal del logo · 8,9-17 grúa por el plató · 17-18,2 público · 18,2-23,2 concursantes · 23-24,2 barrido
-   23,6-28 Adrián baja corriendo la escalera · 28-30 en el centro con los brazos abiertos · 30-33 grúa · 33-35,7 plano general. */
+   23,6-28 Arturo baja corriendo la escalera · 28-30 en el centro con los brazos abiertos · 30-33 grúa · 33-35,7 plano general. */
 (function () {
   var CI = window.CI, P = CI.p23, K = CI.k23;
   CI.def[2] = {
     dur: 35.7, estiloCred: 'v2',
-    creditos: [[18.2, 'Presenta', 'Adrián Vega'], [19.9, 'Dirección', 'Lucía Marín Toledo'], [21.6, 'Realización', 'Óscar Benavides Ruiz'],
+    creditos: [[18.2, 'Presenta', 'Arturo Valls'], [19.9, 'Dirección', 'Lucía Marín Toledo'], [21.6, 'Realización', 'Óscar Benavides Ruiz'],
       [24.4, 'Producción ejecutiva', 'Nerea Castell Ibáñez'], [26.2, 'Guion', 'Marcos Lledó y Ana Prieto'], [28.2, 'Dirección de fotografía', 'Iván Salcedo'], [30.2, 'Música', 'Estudio Trampilla']],
     velos: [[-.7, .7, '#000'], [3.95, 4.75, '#fff']],
     barridos: [[8.3, 9.5], [23.0, 24.2]],

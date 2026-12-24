@@ -1,6 +1,6 @@
 // ===================================================================================================
 // v1.26 · PRESENTADORES NUEVOS + MOMENTOS DE CÁMARA + EFECTOS DE ESPECIALES
-// · Opciones › «🎤 Presentador del programa»: Adrián Vega (de siempre) o Marga Solano, Bruno Velarde, Rita Montes,
+// · Opciones › «🎤 Presentador del programa»: Arturo Valls (de siempre) o Marga Solano, Bruno Velarde, Rita Montes,
 //   Quique Robledo (personas inventadas, voces Piper es_ES con ajustes distintos). El modo Argentina sigue con Tano.
 // · Opciones › «🎬 Momentos de cámara»: entrada del concursante, reacción del público, detrás de las cámaras
 //   y celebración del bote.  · «❄️ Efectos de especiales»: nieve en Navidad/Nochebuena, fantasmas en Halloween.
@@ -142,8 +142,8 @@ function filaPresentador() {
   const lb = document.createElement('div'); lb.className = 'olabel'; lb.textContent = '🎤 Presentador del programa'; box.appendChild(lb);
   const row = document.createElement('div'); row.className = 'orow obtns'; row.style.flexWrap = 'wrap';
   const nota = document.createElement('p'); nota.className = 'onote small';
-  const pinta = () => { const p = PRES_DATOS.find(x => x.id === presId()); nota.textContent = p ? `${p.nombre} · ${p.estilo}. Persona inventada, voz sintética Piper. En el modo Argentina presenta Tano Ferreyra.` : 'Adrián Vega, el presentador de siempre (voz Piper davefx).'; };
-  for (const [id, nom] of [['adrian', 'Adrián Vega'], ...PRES_DATOS.map(x => [x.id, x.nombre])]) {
+  const pinta = () => { const p = PRES_DATOS.find(x => x.id === presId()); nota.textContent = p ? `${p.nombre} · ${p.estilo}. Persona inventada, voz sintética Piper. En el modo Argentina presenta Tano Ferreyra.` : 'Arturo Valls, el presentador de siempre (voz Piper davefx).'; };
+  for (const [id, nom] of [['adrian', 'Arturo Valls'], ...PRES_DATOS.map(x => [x.id, x.nombre])]) {
     const b = document.createElement('button'); b.className = 'tbtn' + (presId() === id ? ' sel' : ''); b.textContent = nom; b.dataset.pres = id;
     b.onclick = ev => { ev.stopPropagation(); F.play('Tecla'); localStorage.setItem('ac_pres', id); presAplicar(); row.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); pinta(); try { Xe.setTheme(Xe.theme); } catch (x) { } };
     row.appendChild(b);

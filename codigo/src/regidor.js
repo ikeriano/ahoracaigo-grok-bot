@@ -1,6 +1,6 @@
 // ===================================================================================================
 // v1.14 · TONI, EL REGIDOR, HABLA DURANTE TODO EL «PROGRAMA COMPLETO»: cuenta atrás para entrar en
-// directo, «¡silencio en plató!», pide aplausos, da paso a Adrián, avisa de la publicidad y bromea con el
+// directo, «¡silencio en plató!», pide aplausos, da paso a Arturo, avisa de la publicidad y bromea con el
 // equipo. Aparece junto a la cámara 1 (o habla como copresentador si hoy el sorpresa es él).
 // Voz Piper pregenerada (carlfm, la misma de Toni en las escenas) -> voz/st/<fnv('carlfm|'+texto)>.mp3
 // Opciones › «Toni, el regidor, habla» (Sí/No). Forzar en pruebas: window.__regidorForce = true | false.
@@ -9,8 +9,8 @@ const regidorOn = () => { try { return localStorage.getItem('ac_regidor') !== '0
 const REGIDOR_LINEAS = {
   aire: [
     '¡Atención, plató! Entramos en directo en cinco, cuatro, tres... —y los dos últimos con los dedos—.',
-    '¡Silencio, que vamos al aire! Treinta segundos. Adrián, la corbata, que la llevas torcida.',
-    '¡A sus puestos! Directo en diez segundos. Público, sonrisas; cámaras, quietas; Adrián, respira.',
+    '¡Silencio, que vamos al aire! Treinta segundos. Arturo, la corbata, que la llevas torcida.',
+    '¡A sus puestos! Directo en diez segundos. Público, sonrisas; cámaras, quietas; Arturo, respira.',
     'Lola dice que entramos ya. ¡Cinco, cuatro, tres...! ¡Dentro!',
   ],
   aplausos: [
@@ -23,7 +23,7 @@ const REGIDOR_LINEAS = {
     'Shhh... ¡silencio! Que el concursante necesita concentrarse.',
     '¡Silencio, por favor! Rober, baja la música, que no oigo ni mis pensamientos.',
     'Ojo, plató: empieza otro duelo. Calladitos todos, que esto se pone serio.',
-    'Adrián, cuando quieras: tienes plató. ¡Silencio!',
+    'Arturo, cuando quieras: tienes plató. ¡Silencio!',
   ],
   caida: [
     '¡Aplausos para nuestro rival, que ha caído con mucha dignidad!',
@@ -32,7 +32,7 @@ const REGIDOR_LINEAS = {
     '¡Aplausos! Que caer en ¡Ahora caigo! también tiene su mérito.',
   ],
   pub: [
-    '¡Nos vamos a publicidad en diez segundos! Adrián, despídete, que no llegamos.',
+    '¡Nos vamos a publicidad en diez segundos! Arturo, despídete, que no llegamos.',
     'Ojo, que nos vamos a pausa. ¡Corremos a por un café y volvemos!',
   ],
   vuelta: [
@@ -40,10 +40,10 @@ const REGIDOR_LINEAS = {
     '¡Atentos, que volvemos! Señora de la primera fila, ese bocadillo, guárdelo.',
   ],
   entre: [
-    'Rober, ¿ese micro de Adrián va bien? Es que ha sonado como un pato.',
+    'Rober, ¿ese micro de Arturo va bien? Es que ha sonado como un pato.',
     'Lola me dice por el pinganillo que vamos muy bien de tiempo. Eso no ha pasado nunca.',
-    'Público, ¡sin flash, por favor! Que Adrián se queda ciego y luego pisa la trampilla equivocada.',
-    'Adrián, te queda un minuto para el siguiente duelo. Y una pelusa en la chaqueta.',
+    'Público, ¡sin flash, por favor! Que Arturo se queda ciego y luego pisa la trampilla equivocada.',
+    'Arturo, te queda un minuto para el siguiente duelo. Y una pelusa en la chaqueta.',
     'Rober dice que el foco siete parpadea. Yo digo que está emocionado.',
   ],
   decision: [
@@ -104,8 +104,8 @@ EX_DATOS.fuera.push(
   ['dir', 'Toni, el de «SILENCIO» está al revés.', 'wide', '', 'risas'],
   ['reg', 'Por eso nadie se callaba ayer. ¡Misterio resuelto!', 'wide', '', 'risas']]},
  { id: 'toni-pausa', titulo: 'Toni en la pausa de publicidad', lugar: 'plato', pasos: [
-  ['reg', '¡Estamos en pausa! Tres minutos. Nuria, retoque a Adrián. Rober, agua para el público.', 'wide', '', ''],
-  ['maq', 'Adrián, no te muevas, que te quito el brillo de la frente.', 'host', '', ''],
+  ['reg', '¡Estamos en pausa! Tres minutos. Nuria, retoque a Arturo. Rober, agua para el público.', 'wide', '', ''],
+  ['maq', 'Arturo, no te muevas, que te quito el brillo de la frente.', 'host', '', ''],
   ['adrian', 'Toni, ¿cómo lo llevamos?', 'host', 'habla', ''],
   ['reg', 'Muy bien. Quedan dos minutos y medio, siete concursantes y un bocadillo de tortilla en mi camerino.', 'wide', '', 'risas'],
   ['reg', '¡Treinta segundos! ¡Todos a sus puestos! ¡Volvemos en cinco, cuatro, tres...!', 'wide', '', '']]},

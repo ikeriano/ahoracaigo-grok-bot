@@ -2,7 +2,7 @@
    req: rasgos que el modo tiene que ofrecer (a|b = vale cualquiera). Las normas sin req (fiesta y presentador) valen en todos los modos.
    Las aplica ns/ac.js, enganchado al juego en js/app.js con inyecciones mínimas (todas comprueban window.NSAC). */
 NS.catalogo({
-  juego: '¡Ahora caigo!', presentador: 'Adrián Vega', min: 10, max: 10, maxCat: 3,
+  juego: '¡Ahora caigo!', presentador: 'Arturo Valls', min: 10, max: 10, maxCat: 3,
   intro: '¡Atención! Esta noche hay normas sorpresa en Ahora caigo. Estas son las normas de hoy.',
   outro: '¡Ya lo sabes todo! Mucha suerte, y a por el bote.',
   cats: [
@@ -68,7 +68,7 @@ NS.catalogo({
     { id: 'e_arcoiris', c: 'fiesta', n: 'Marco arcoíris', d: 'La pantalla se pone un marco de colores del arcoíris.', fx: { fiesta: 'arcoiris' } },
     { id: 'e_vitores', c: 'fiesta', n: 'Ovación', d: 'El público se pone en pie con tus aciertos.', fx: { fiesta: 'vitores' } },
     { id: 'e_chispas', c: 'fiesta', n: 'Chispas', d: 'Cada acierto hace saltar chispas por la pantalla.', fx: { fiesta: 'chispas' } },
-    // 🎤 Adrián
+    // 🎤 Arturo
     { id: 'v_bien', c: 'voz', n: 'Presentador animado', d: 'Te felicito en voz alta cuando aciertas.', fx: { vozBien: true } },
     { id: 'v_animo', c: 'voz', n: 'Presentador que anima', d: 'Te animo en voz alta cuando fallas.', fx: { vozAnimo: true } },
     { id: 'v_todo', c: 'voz', n: 'Presentador charlatán', d: 'Te felicito cuando aciertas y te animo cuando fallas.', fx: { vozBien: true, vozAnimo: true } }

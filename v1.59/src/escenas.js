@@ -27,7 +27,7 @@ const OCULTA = [
  ["adrian", "Buenas tardes y bienvenidos a ¡Ahora caigo! Primera pregunta, para el número cuatro.", "host", "saluda", ""],
  ["adrian", "¿Cuál es el animal que dice cuac? Un momento... ¿qué es ese ruido?", "host", "habla", "pato"],
  ["adrian", "Hay un pato de goma paseándose por mi plató. ¿Alguien lo ha invitado?", "grua", "senala", ""],
- ["reg", "Adrián, el pato viene por la puerta de atrás. Dice que es el nuevo regidor.", "wide", "", "risas"],
+ ["reg", "Arturo, el pato viene por la puerta de atrás. Dice que es el nuevo regidor.", "wide", "", "risas"],
  ["adrian", "Pues que fiche por la mañana, que a mí el cuac me desconcentra.", "host", "encoge", ""],
  ["conc", "Yo le preguntaba a él, que seguro que sabe más que yo de animales.", "opp4", "", "risas"],
  ["lola", "¡Inocente, inocente! El patito lo manejaba Rober con un mando a distancia.", "wide", "", "inocente"],
@@ -37,15 +37,15 @@ const OCULTA = [
  ["adrian", "Y ahora, la pregunta de los diez mil euros. Atención, número seis.", "host", "senala", ""],
  ["adrian", "¿Cuál es el río más largo de España? Y de pronto... ¡se ha ido la luz!", "host", "lamenta", "apagon"],
  ["adrian", "No pasa nada, mantengan la calma. Yo sigo leyendo la pregunta de memoria.", "host", "habla", ""],
- ["conc", "Adrián, que estás hablando con la pared. Yo estoy a tu derecha.", "opp6", "", "risas"],
+ ["conc", "Arturo, que estás hablando con la pared. Yo estoy a tu derecha.", "opp6", "", "risas"],
  ["adrian", "Ah, perdona. Es que con tanta oscuridad me parecías una columna muy simpática.", "host", "encoge", "risas"],
- ["rober", "Perdón, Adrián. He tropezado con el interruptor general. Y con tu cable. Y con mi vergüenza.", "wide", "", "luces"],
+ ["rober", "Perdón, Arturo. He tropezado con el interruptor general. Y con tu cable. Y con mi vergüenza.", "wide", "", "luces"],
  ["lola", "¡Inocente, inocente! Era un apagón de broma. Y Rober, de verdad, tropieza siempre.", "wide", "", "inocente"],
  ["adrian", "¡Me habéis dejado a oscuras de verdad! Pero me encanta no ver mi cara de susto.", "host", "aplaude", "risas"]
 ]},
 { id: "n_robot", titulo: "El robot de la limpieza", pasos: [
  ["adrian", "Siguiente pregunta para el nueve: ¿cuántos lados tiene un hexágono?", "host", "senala", "robot"],
- ["conc", "Seis, Adrián. Y creo que algo me ha tocado el pie.", "opp9", "", ""],
+ ["conc", "Seis, Arturo. Y creo que algo me ha tocado el pie.", "opp9", "", ""],
  ["adrian", "Correcto. Pero hay un disco negro dando vueltas por el plató. ¿Eso es del programa?", "grua", "lamenta", ""],
  ["reg", "Es el robot aspirador. Lo hemos puesto a limpiar el confeti de ayer.", "wide", "", "risas"],
  ["adrian", "¿En directo? ¡Si se traga una trampilla me quedo sin concursantes!", "host", "habla", "ooh"],
@@ -58,14 +58,14 @@ const OCULTA = [
  ["adrian", "Un momento. Me dicen por el pinganillo que ha aterrizado un platillo volante.", "host", "lamenta", "ovni"],
  ["conc", "Júpiter. Y por favor, que el platillo no se lleve mi trampilla.", "opp2", "", "risas"],
  ["adrian", "Correcto. Y aquí hay un visitante que quiere participar. ¿Cómo te llamas, marciano?", "grua", "habla", ""],
- ["rober", "Adrián, no habla, pero su luz parpadea en morse. Dice que quiere el bote.", "wide", "", "risas"],
+ ["rober", "Arturo, no habla, pero su luz parpadea en morse. Dice que quiere el bote.", "wide", "", "risas"],
  ["adrian", "Pues tendrá que acertar diez preguntas seguidas, como todos. Sin trucos de otro planeta.", "host", "senala", "ooh"],
  ["lola", "¡Inocente, inocente! Es un dron con forma de platillo. Se lo hemos pedido al sobrino de Toni.", "wide", "", "inocente"],
  ["adrian", "Un dron. Menos mal. Ya me veía cediendo mi sillón a un extraterrestre.", "host", "aplaude", "risas"]
 ]},
 { id: "n_futuro", titulo: "El concursante del futuro", pasos: [
  ["adrian", "Vamos con el número ocho. Cuéntenos, ¿a qué se dedica?", "host", "habla", ""],
- ["conc", "Vengo del año dos mil ochenta y siete, Adrián. Es mi primera vez en el pasado.", "opp8", "", "risas"],
+ ["conc", "Vengo del año dos mil ochenta y siete, Arturo. Es mi primera vez en el pasado.", "opp8", "", "risas"],
  ["adrian", "Qué bien. ¿Y qué tal por allí? ¿Siguen las trampillas?", "host", "encoge", ""],
  ["conc", "Sí, pero ahora te caes con una piscina de bolas. Mucho más seguro, y más divertido.", "opp8", "", "ooh"],
  ["adrian", "Pregunta: ¿cuántos continentes hay? Aunque supongo que ya habrán fundado alguno más.", "host", "senala", ""],
@@ -75,7 +75,7 @@ const OCULTA = [
 ]},
 { id: "n_cumple", titulo: "El cumpleaños que no era", pasos: [
  ["adrian", "Antes de seguir, quiero agradecer al equipo que haya venido hoy tan puntual.", "host", "gracias", ""],
- ["pub", "¡Feliz cumpleaños, Adrián! ¡Feliz cumpleaños!", "wide", "", "confeti"],
+ ["pub", "¡Feliz cumpleaños, Arturo! ¡Feliz cumpleaños!", "wide", "", "confeti"],
  ["adrian", "¿Cumpleaños? Pero si yo nací en febrero. ¿Hoy es febrero?", "host", "lamenta", "ooh"],
  ["lola", "Hoy es la fiesta de aniversario del programa. Y la tarta es para ti.", "wide", "", "aplauso"],
  ["adrian", "¡Qué detalle! Me emociono. ¿Dónde está la tarta? ¿Me la traéis a la mesa?", "host", "senala", "tarta"],
@@ -85,7 +85,7 @@ const OCULTA = [
 ]},
 { id: "n_cartel", titulo: "El cartel de los aplausos", pasos: [
  ["adrian", "Público, hoy quiero que nos animéis mucho. Rober, el cartel de aplausos, por favor.", "host", "senala", "cartel:APLAUSOS"],
- ["pub", "¡Bravo! ¡Bravo! ¡Viva Adrián!", "publico", "", "aplauso"],
+ ["pub", "¡Bravo! ¡Bravo! ¡Viva Arturo!", "publico", "", "aplauso"],
  ["adrian", "Gracias, gracias. Pero cambia el cartel, que se está poniendo raro.", "host", "habla", "cartel:LLORAD"],
  ["pub", "Buaaa... Buaaa... ¡Qué triste está el programa hoy!", "publico", "", "ooh"],
  ["adrian", "Rober, ¡no! Que me estáis arruinando la entrevista. Pon el de silencio, por favor.", "host", "lamenta", "cartel:SILENCIO"],
@@ -95,7 +95,7 @@ const OCULTA = [
 ]},
 { id: "n_dron", titulo: "El dron que no se va", pasos: [
  ["adrian", "Pregunta para el número tres: ¿cuál es la capital de Portugal?", "host", "senala", "dron"],
- ["conc", "Lisboa, Adrián. Pero tengo un bicho zumbándome en la oreja.", "opp3", "", "risas"],
+ ["conc", "Lisboa, Arturo. Pero tengo un bicho zumbándome en la oreja.", "opp3", "", "risas"],
  ["adrian", "Es un dron. Alguien lo ha dejado suelto. Toni, ¿es tuyo?", "grua", "habla", ""],
  ["reg", "Es de la productora, para las tomas aéreas. Pero hoy se ha enamorado del plató.", "wide", "", "risas"],
  ["adrian", "Pues dile que se vaya a su casa. Me hace corriente y me despeina el peinado.", "host", "lamenta", ""],
@@ -105,9 +105,9 @@ const OCULTA = [
 ]},
 { id: "n_micro", titulo: "El micrófono invasor", pasos: [
  ["adrian", "Pregunta para el número uno: ¿en qué país está la Torre Eiffel?", "host", "senala", ""],
- ["conc", "En Francia, Adrián. Y en París, si quieres ser preciso.", "opp1", "", ""],
+ ["conc", "En Francia, Arturo. Y en París, si quieres ser preciso.", "opp1", "", ""],
  ["adrian", "Correcto. Ahora, la siguiente... ¿qué es esta cosa peluda que se mueve delante de mí?", "host", "lamenta", "micro"],
- ["rober", "Es el micro de jirafa, Adrián. Te estaba apuntando a la boca.", "wide", "", "risas"],
+ ["rober", "Es el micro de jirafa, Arturo. Te estaba apuntando a la boca.", "wide", "", "risas"],
  ["adrian", "Pues me hace cosquillas en la nariz. Y se oye cómo me río por dentro.", "host", "habla", "risas"],
  ["conc", "Yo creo que quiere entrevistarte a ti. Pregúntale cómo se llama.", "opp1", "", "risas"],
  ["lola", "¡Inocente, inocente! Rober lo movía a propósito. Le hemos pagado un café.", "wide", "", "inocente"],
@@ -116,7 +116,7 @@ const OCULTA = [
 { id: "n_gato", titulo: "El gato del plató", pasos: [
  ["adrian", "Buenas noches. Hoy, la pregunta para el cinco trata de animales domésticos.", "host", "habla", ""],
  ["adrian", "¿Qué animal, según la tradición, tiene siete vidas?", "host", "senala", "gato"],
- ["conc", "El gato, Adrián. Y precisamente hay uno negro delante de tu trampilla.", "opp5", "", "ooh"],
+ ["conc", "El gato, Arturo. Y precisamente hay uno negro delante de tu trampilla.", "opp5", "", "ooh"],
  ["adrian", "Un gato negro en el plató. Esto es mala suerte o muy buena publicidad.", "grua", "lamenta", ""],
  ["segu", "Perdone, señor presentador. No lo conozco. Entró por la puerta de seguridad con mucha confianza.", "wide", "", "risas"],
  ["adrian", "Pues dale una ficha de identificación y que firme los autógrafos.", "host", "encoge", "risas"],
@@ -125,7 +125,7 @@ const OCULTA = [
 ]},
 { id: "n_pelota", titulo: "El partido en el plató", pasos: [
  ["adrian", "Último tramo del programa. Número siete, ¿cuántos jugadores hay en un equipo de fútbol?", "host", "senala", "pelota"],
- ["conc", "Once, Adrián. Y creo que alguien me ha pasado una pelota de playa.", "opp7", "", "risas"],
+ ["conc", "Once, Arturo. Y creo que alguien me ha pasado una pelota de playa.", "opp7", "", "risas"],
  ["adrian", "Tampoco hace falta. A los concursantes les pedimos conocimientos, no regates.", "host", "lamenta", ""],
  ["pub", "¡Ole! ¡Ole! ¡Pásala, pásala!", "publico", "", "aplauso"],
  ["adrian", "Público, por favor, que esto es un concurso, no un estadio. Un poco de calma.", "host", "habla", ""],
@@ -139,7 +139,7 @@ const OCULTA = [
  ["adrian", "¿Y ese eco? Qué raro, nunca había pasado en este plató.", "host", "lamenta", ""],
  ["rober", "¡Este plató! ¡Plató! ¡Ató!", "wide", "", "risas"],
  ["adrian", "Rober, deja de repetirme. Que te estoy viendo con las manos en la boca.", "host", "senala", ""],
- ["conc", "Adrián, el eco soy yo. Me han pagado para que repita lo que dices.", "opp1", "", "risas"],
+ ["conc", "Arturo, el eco soy yo. Me han pagado para que repita lo que dices.", "opp1", "", "risas"],
  ["lola", "¡Inocente, inocente! Eran los dos, Rober y el concursante. Se lo han pasado en grande.", "wide", "", "inocente"],
  ["adrian", "Una cámara oculta con eco. Y yo, que pensaba que mi voz era única.", "host", "aplaude", "risas"]
 ]}
@@ -148,17 +148,17 @@ const TOMAS = [
 { id: "n_palabra", titulo: "La palabra imposible", pasos: [
  ["adrian", "Buenas tardes y bienvenidos. Hoy hablaremos del otorrinolaringólogo... del otorrino...", "host", "saluda", "claqueta:1"],
  ["adrian", "¡Del otorrinolaringólogo! Perdón. ¡Del ororoto... laringoso!", "host", "lamenta", "tomafalsa"],
- ["lola", "Adrián, que es un médico. No te pongas nervioso con el médico.", "wide", "", "risas"],
+ ["lola", "Arturo, que es un médico. No te pongas nervioso con el médico.", "wide", "", "risas"],
  ["adrian", "Es que cada vez que digo esa palabra me da un poco de tos. Toma tres.", "host", "habla", "claqueta:3"],
  ["adrian", "Hoy hablaremos del dentista, que es más corto.", "host", "encoge", "risas"],
  ["lola", "No. Hoy hablaremos del otorrino. Y tú vas a decirlo bien.", "wide", "", ""],
  ["adrian", "Otorrinolaringólogo. ¡Lo he dicho! ¡He ganado el programa!", "gloria", "aplaude", "aplauso"],
- ["lola", "¡Corten! Muy bien, Adrián. Ahora hay que decirlo en la toma que vale.", "wide", "", "corten"]
+ ["lola", "¡Corten! Muy bien, Arturo. Ahora hay que decirlo en la toma que vale.", "wide", "", "corten"]
 ]},
 { id: "n_micropelo", titulo: "El micro de pelo", pasos: [
  ["adrian", "Un gran saludo a todos. Hoy el programa viene cargadito de sorpresas.", "host", "saluda", "claqueta:1"],
  ["adrian", "Rober, ¿qué es esto que me roza la nariz? ¿Un conejo?", "host", "lamenta", "micro"],
- ["rober", "Es el micro, Adrián. Lleva su funda de peluche para que no suene el viento.", "wide", "", "tomafalsa"],
+ ["rober", "Es el micro, Arturo. Lleva su funda de peluche para que no suene el viento.", "wide", "", "tomafalsa"],
  ["adrian", "¿Viento? En un plató cerrado. A mí me parece un hámster con delirios de grandeza.", "host", "habla", "risas"],
  ["rober", "Pues si no te gusta, le quito la funda y te lo pongo desnudo.", "wide", "", "risas"],
  ["adrian", "Mejor no. Ya tengo bastante con ser el único presentador que hace de pastor de ovejas.", "host", "encoge", "risas"],
@@ -184,17 +184,17 @@ const TOMAS = [
  ["lola", "¡Corten! Vamos a dejarlo para después del descanso. Y tú, un pañuelo.", "wide", "", "corten"]
 ]},
 { id: "n_nombre", titulo: "Se me ha olvidado mi nombre", pasos: [
- ["adrian", "Buenas tardes, soy Adrián Vera. Digo Vegas. ¡Adrián Vegas! No, Vega.", "host", "saluda", "claqueta:1"],
- ["lola", "Es Vega, Adrián. Como la estrella.", "wide", "", "risas"],
+ ["adrian", "Buenas tardes, soy Arturo Vera. Digo Vegas. ¡Arturo Vallss! No, Vega.", "host", "saluda", "claqueta:1"],
+ ["lola", "Es Vega, Arturo. Como la estrella.", "wide", "", "risas"],
  ["adrian", "Pues claro, la estrella Vega. Mi apellido tiene brillo, y eso confunde.", "host", "encoge", "tomafalsa"],
- ["adrian", "Buenas tardes, soy Adrián Vega, el que va a guiarles en esta noche de... ¿en esta noche?", "host", "habla", ""],
- ["lola", "De ¡Ahora caigo! Es el nombre del programa, Adrián.", "wide", "", "risas"],
+ ["adrian", "Buenas tardes, soy Arturo Valls, el que va a guiarles en esta noche de... ¿en esta noche?", "host", "habla", ""],
+ ["lola", "De ¡Ahora caigo! Es el nombre del programa, Arturo.", "wide", "", "risas"],
  ["adrian", "Ay, madre. Me olvido del nombre del programa. A mí, que me lo sé desde la cuna.", "host", "lamenta", "risas"],
  ["lola", "¡Corten! Tú descansa un poco y bebe agua.", "wide", "", "corten"]
 ]},
 { id: "n_risa", titulo: "Se ríe y no puede parar", pasos: [
  ["adrian", "Buenas noches, señoras y señores. Y... pff... bienvenidos a... jajaja.", "host", "saluda", "claqueta:1"],
- ["lola", "Adrián, concéntrate, que todavía no he dicho nada gracioso.", "wide", "", "risas"],
+ ["lola", "Arturo, concéntrate, que todavía no he dicho nada gracioso.", "wide", "", "risas"],
  ["adrian", "Es que me he acordado de la tarta de ayer. Perdón. Toma dos.", "host", "lamenta", "claqueta:2"],
  ["adrian", "Buenas noches... jajaja... ¡Es que la cara de Rober con la nata!", "host", "habla", "tomafalsa"],
  ["rober", "Que estaba muy rica, y no me dejaste ni un trozo.", "wide", "", "risas"],
@@ -231,17 +231,17 @@ const TOMAS = [
 ]},
 { id: "n_hola", titulo: "El «hola» de once formas", pasos: [
  ["adrian", "Hola. Hola. ¡Hola! Holaaa. Hola, hola, hola.", "host", "saluda", "claqueta:1"],
- ["lola", "Adrián, solo hay que decirlo una vez. Con naturalidad.", "wide", "", "risas"],
+ ["lola", "Arturo, solo hay que decirlo una vez. Con naturalidad.", "wide", "", "risas"],
  ["adrian", "Es que no me sale. Cuando lo digo normal parece que estoy en una tienda.", "host", "encoge", "tomafalsa"],
  ["adrian", "Hola, buenas, tenga usted muy buenas tardes, de parte de ¡Ahora caigo!", "host", "habla", ""],
- ["lola", "Más corto, Adrián. Y menos mayordomo.", "wide", "", "risas"],
+ ["lola", "Más corto, Arturo. Y menos mayordomo.", "wide", "", "risas"],
  ["adrian", "Holi. ¡Holi! Ya estoy diciendo cosas que no existen.", "host", "lamenta", "risas"],
  ["adrian", "¡Hola! Perfecto. Ha sido la toma once. Vengo de lejos.", "gloria", "aplaude", "aplauso"],
  ["lola", "¡Corten! Y ahora, grabamos la despedida.", "wide", "", "corten"]
 ]},
 { id: "n_repite", titulo: "La pregunta repetida", pasos: [
  ["adrian", "¿Cuál es el animal más grande del mundo?", "host", "senala", "claqueta:1"],
- ["lola", "Más serio, Adrián. Como si fuera una pregunta grave.", "wide", "", ""],
+ ["lola", "Más serio, Arturo. Como si fuera una pregunta grave.", "wide", "", ""],
  ["adrian", "¿Cuál... es... el animal... más grande del mundo? Mmm.", "host", "habla", "claqueta:2"],
  ["lola", "Demasiado misterio. Ahora más animado, que es un concurso.", "wide", "", ""],
  ["adrian", "¡¿Cuál es el animal más grande del mundo?! ¡Venga ya!", "host", "aplaude", "claqueta:3"],
@@ -261,7 +261,7 @@ const TOMAS = [
 { id: "n_rayo", titulo: "La tormenta a destiempo", pasos: [
  ["adrian", "Esta noche vamos a hablar del tiempo que hace en cada región de nuestro país.", "host", "saluda", "claqueta:1"],
  ["adrian", "En el norte, probablemente llueva, y mucho. ¡Ay!", "host", "lamenta", "rayo"],
- ["rober", "Perdón, Adrián. Ese rayo era para la pregunta del final.", "wide", "", "tomafalsa"],
+ ["rober", "Perdón, Arturo. Ese rayo era para la pregunta del final.", "wide", "", "tomafalsa"],
  ["adrian", "Pues me has dejado el pelo de punta. Mírame. Parezco un erizo.", "host", "habla", "risas"],
  ["lola", "Estás guapísimo, no te preocupes. Es un look muy poético.", "wide", "", "risas"],
  ["adrian", "Poético sí, pero desde ahora hablo del tiempo con paraguas. Y con casco.", "host", "encoge", "risas"],
@@ -269,7 +269,7 @@ const TOMAS = [
 ]},
 { id: "n_apuntes", titulo: "Los apuntes en la mano", pasos: [
  ["adrian", "Pregunta fácil: ¿cuánto es ocho por siete? Voy a consultarlo con mis apuntes... digo, con mi memoria.", "host", "senala", "claqueta:1"],
- ["lola", "Adrián, tienes una chuleta pintada en la mano. Se te ve desde aquí.", "wide", "", "tomafalsa"],
+ ["lola", "Arturo, tienes una chuleta pintada en la mano. Se te ve desde aquí.", "wide", "", "tomafalsa"],
  ["adrian", "No es una chuleta. Es un tatuaje de usar y tirar. Dice cincuenta y seis.", "host", "encoge", "risas"],
  ["conc", "Yo lo hubiera hecho igual, para ser honestos. Cincuenta y seis.", "opp7", "", "risas"],
  ["adrian", "Y la de la otra mano es la pregunta siguiente. Pero se me ha emborronado con el sudor.", "host", "lamenta", "risas"],
@@ -279,7 +279,7 @@ const TOMAS = [
 { id: "n_dronaereo", titulo: "El dron de las tomas aéreas", pasos: [
  ["adrian", "Buenas noches. Hoy contamos con la ayuda de un nuevo equipo de cámaras aéreas.", "host", "saluda", "claqueta:1"],
  ["adrian", "Mirad, mirad cómo se mueven. Parece que bailan. Toni, ¿eso es normal?", "host", "habla", "dron"],
- ["reg", "No, Adrián. Se supone que solo grababan. Hoy están felices.", "wide", "", "tomafalsa"],
+ ["reg", "No, Arturo. Se supone que solo grababan. Hoy están felices.", "wide", "", "tomafalsa"],
  ["adrian", "Hombre, es normal. Los han contratado con cuarenta días de vacaciones.", "host", "encoge", "risas"],
  ["rober", "Es que he pulsado el botón del modo baile. Perdón, perdón.", "wide", "", "risas"],
  ["adrian", "Pues dile a tu dron que baile mejor, que ha pisado dos veces a mi sombra.", "host", "senala", "risas"],
@@ -288,7 +288,7 @@ const TOMAS = [
 ];
 const FUERA = [
 { id: "n_nuriamaq", titulo: "Nuria y el maquillaje de hoy", lugar: "camerino", pasos: [
- ["nuria", "Siéntate aquí, Adrián. Hoy te voy a poner un poco de base y mucho cariño.", "lugar", "", ""],
+ ["nuria", "Siéntate aquí, Arturo. Hoy te voy a poner un poco de base y mucho cariño.", "lugar", "", ""],
  ["adrian", "Qué bien. Pero no me pongas mucho brillo en la frente, que luego parezco una bola de discoteca.", "cerca", "habla", ""],
  ["nuria", "Cada día te digo lo mismo: si dejas de sudar, no necesitas polvos.", "cerca", "", "risas"],
  ["adrian", "Es que el plató es un horno. Y cuando se abre una trampilla me da un calambre.", "cerca", "encoge", ""],
@@ -298,7 +298,7 @@ const FUERA = [
  ["adrian", "Gracias, Nuria. Eres la mejor, y sabes guardar un secreto. A ver, ¿y si me pones un lunar?", "lugar", "aplaude", "risas"]
 ]},
 { id: "n_nervios", titulo: "El concursante nervioso", lugar: "camerino", pasos: [
- ["conc", "Adrián, estoy muy nervioso. Se me ha olvidado hasta cómo me llamo.", "lugar", "", ""],
+ ["conc", "Arturo, estoy muy nervioso. Se me ha olvidado hasta cómo me llamo.", "lugar", "", ""],
  ["adrian", "Tranquilo, respira hondo. Cuenta hasta tres con los ojos cerrados.", "cerca", "habla", ""],
  ["conc", "Uno, dos, tres... Sigo igual. Y me tiemblan las piernas.", "cerca", "", "risas"],
  ["adrian", "Eso es bueno. Significa que quieres ganar. Y que las piernas están vivas.", "cerca", "encoge", "risas"],
@@ -308,13 +308,13 @@ const FUERA = [
  ["conc", "Trato hecho. Pero la próxima vez me traigo a mi madre de reserva.", "cerca", "", "risas"]
 ]},
 { id: "n_cafe", titulo: "El café de media tarde", lugar: "cafeteria", pasos: [
- ["marisa", "Buenas tardes. ¿Lo de siempre, Adrián? ¿Un cortado con una nube de espuma?", "lugar", "", ""],
+ ["marisa", "Buenas tardes. ¿Lo de siempre, Arturo? ¿Un cortado con una nube de espuma?", "lugar", "", ""],
  ["adrian", "Sí, Marisa. Y una galleta, porque a las seis me entra el hambre del concursante.", "cerca", "habla", ""],
  ["reg", "Yo me tomo un café descafeinado, pero con azúcar. Para la buena conciencia.", "cerca", "", "risas"],
  ["marisa", "Aquí tenéis. Y cuidado, que el cortado hoy sale con ganas de vivir.", "cerca", "", ""],
  ["adrian", "Si pongo la taza en la mesa y se mueve, ¿qué hago?", "detalle", "encoge", ""],
  ["marisa", "Entonces la taza es un concursante. Y la mesa, una trampilla.", "cerca", "", "risas"],
- ["reg", "Qué buenos están los cafés cuando no hay directo. Mira, Adrián, que se te cae la galleta.", "cerca", "", "ooh"],
+ ["reg", "Qué buenos están los cafés cuando no hay directo. Mira, Arturo, que se te cae la galleta.", "cerca", "", "ooh"],
  ["adrian", "¡Mi galleta! Se ha caído a la trampilla de la cafetería. Con lo que costaba una galleta.", "lugar", "lamenta", "risas"]
 ]},
 { id: "n_maquina", titulo: "La máquina que se traga monedas", lugar: "cafeteria", pasos: [
@@ -334,7 +334,7 @@ const FUERA = [
  ["segu", "Perdone, señor Vega. Que está usted pisando mi línea de seguridad.", "cerca", "", "risas"],
  ["adrian", "Segu, tú sí que sabes de nervios. ¿Cómo haces para no moverte en cinco horas?", "cerca", "senala", ""],
  ["segu", "Pienso en un bocadillo de tortilla. Siempre funciona. Me lo recomendó mi abuela.", "cerca", "", "risas"],
- ["lola", "Un minuto. Adrián, chaqueta, sonrisa, y la lucecita roja encendida.", "lugar", "", "sirena"],
+ ["lola", "Un minuto. Arturo, chaqueta, sonrisa, y la lucecita roja encendida.", "lugar", "", "sirena"],
  ["adrian", "Allá voy. Ahora pienso en la tortilla... Gracias, Segu. Funciona.", "cerca", "aplaude", "risas"]
 ]},
 { id: "n_guionroto", titulo: "El guion desordenado", lugar: "pasillo", pasos: [
@@ -359,7 +359,7 @@ const FUERA = [
 ]},
 { id: "n_ensayo", titulo: "El ensayo del discurso", lugar: "azotea", pasos: [
  ["adrian", "Querida ciudad, queridos espectadores, queridos tejados de la capital...", "lugar", "saluda", ""],
- ["nacho", "Adrián, que estás hablando a las antenas. Ellas no te responden.", "cerca", "", "risas"],
+ ["nacho", "Arturo, que estás hablando a las antenas. Ellas no te responden.", "cerca", "", "risas"],
  ["adrian", "Es que me gusta ensayar con público. Las antenas son muy atentas y no tosen.", "cerca", "habla", ""],
  ["carmen", "Y las palomas, ¿qué tal? ¿Tienen alguna crítica constructiva?", "cerca", "", "risas"],
  ["adrian", "Una me ha dicho que prefiere el discurso corto. Y que le caigo mejor que su vecino.", "cerca", "encoge", "risas"],
@@ -391,7 +391,7 @@ const FUERA = [
  ["adrian", "Segu, ¿tienes un cable de batería? Mi coche no arranca otra vez.", "lugar", "lamenta", ""],
  ["segu", "Lo tengo, señor Vega. Pero antes tengo que preguntarle: ¿ha probado a cerrarlo y abrirlo?", "cerca", "", "risas"],
  ["adrian", "Eso es para los ordenadores. Esto es un coche, tiene sentimientos.", "cerca", "habla", ""],
- ["carmen", "Adrián, ¿y si se ha quedado sin gasolina? Tú siempre dices que llegas con la reserva.", "cerca", "", ""],
+ ["carmen", "Arturo, ¿y si se ha quedado sin gasolina? Tú siempre dices que llegas con la reserva.", "cerca", "", ""],
  ["adrian", "La reserva era para la ida. Para la vuelta confiaba en la buena suerte.", "cerca", "encoge", "humo"],
  ["segu", "Aquí tiene el cable. Pero si lo conecto mal, nos vamos todos de vacaciones con los pelos de punta.", "cerca", "", "risas"],
  ["adrian", "Prefiero un taxi, de verdad. Aunque cuente a los taxistas todo el programa de hoy.", "cerca", "senala", "bocina"],
@@ -414,7 +414,7 @@ const MEJOR = [
  ["adrian", "Queda un hueco y dos preguntas. El bote está en un millón. Concursante, ¿cómo estás?", "host", "habla", "redoble"],
  ["conc", "Con ganas de comer chocolate y de llamar a mi madre. En ese orden.", "opp1", "", "risas"],
  ["adrian", "Primera pregunta: ¿cuántas patas tiene una araña? Tiempo.", "host", "senala", ""],
- ["conc", "Ocho, Adrián. Siempre han sido ocho.", "opp1", "", "ooh"],
+ ["conc", "Ocho, Arturo. Siempre han sido ocho.", "opp1", "", "ooh"],
  ["adrian", "¡Correcto! La última pregunta es para el millón: ¿cuál es el océano más grande de la Tierra?", "gloria", "senala", "redoble"],
  ["conc", "El Pacífico. Pacífico, y ahora no me lo preguntes dos veces.", "opp1", "", ""],
  ["adrian", "¡Correcto! ¡Es el mayor bote de la historia del programa!", "grua", "aplaude", "monedas"],
@@ -443,7 +443,7 @@ const MEJOR = [
 { id: "n_m_respuesta", titulo: "La respuesta que nadie esperaba", pasos: [
  ["locu", "Recreación inventada: el día en que un concursante dio la respuesta más original de la historia.", "wide", "", "rotulo:RESPUESTA_INESPERADA"],
  ["adrian", "Pregunta para el siete: ¿qué animal da la lana?", "host", "senala", ""],
- ["conc", "El jersey, Adrián. El jersey da mucha lana.", "opp7", "", "risas"],
+ ["conc", "El jersey, Arturo. El jersey da mucha lana.", "opp7", "", "risas"],
  ["adrian", "Hmm. El jersey no da lana, la lleva. El animal es la oveja.", "host", "habla", ""],
  ["conc", "Ya, pero mi jersey es más cómodo que una oveja. Y no me da miedo.", "opp7", "", "risas"],
  ["adrian", "No puedo dártela por buena, pero te la guardo como la mejor respuesta del año.", "gloria", "encoge", "aplauso"],
@@ -482,7 +482,7 @@ const MEJOR = [
 { id: "n_m_luz", titulo: "Cuando se fue la luz y siguió el programa", pasos: [
  ["locu", "Recreación inventada: un apagón total en el plató. Y el programa siguió con linternas.", "wide", "", "apagon"],
  ["adrian", "No se asusten, que hemos vivido cosas peores. Pregunta para el nueve, con linterna.", "host", "habla", "luces"],
- ["conc", "No veo nada, Adrián. Pero tengo muy buen oído y un poco de ilusión.", "opp9", "", "risas"],
+ ["conc", "No veo nada, Arturo. Pero tengo muy buen oído y un poco de ilusión.", "opp9", "", "risas"],
  ["adrian", "Pregunta: ¿cuántos días tiene una semana?", "host", "senala", ""],
  ["conc", "Siete. Y por si acaso, ocho si contamos el que se ha ido la luz.", "opp9", "", "risas"],
  ["pub", "¡Viva la luz! ¡Viva la luz!", "publico", "", "aplauso"],
@@ -491,12 +491,12 @@ const MEJOR = [
 ]},
 { id: "n_m_abrazo", titulo: "El abrazo del veterano", pasos: [
  ["locu", "Recreación inventada: el último programa de un concursante veterano, que se despidió con un abrazo.", "wide", "", "sepia+rotulo:EL_ABRAZO"],
- ["vet", "Adrián, llevo treinta programas con vosotros. Y esta noche tengo que decir adiós.", "opp3", "", "ooh"],
+ ["vet", "Arturo, llevo treinta programas con vosotros. Y esta noche tengo que decir adiós.", "opp3", "", "ooh"],
  ["adrian", "No me hagas llorar, que tengo el maquillaje recién puesto. Cuéntame.", "host", "habla", ""],
  ["vet", "Mi sobrino dice que ya soy muy mayor para esto. Pero me ha encantado cada trampilla.", "opp3", "", ""],
  ["adrian", "Pues ven aquí, que te debo un abrazo. Y un bote de los grandes.", "gloria", "gracias", "nieve"],
  ["pub", "¡Bravo! ¡Bravo! ¡Qué grande!", "publico", "", "aplauso"],
- ["vet", "Gracias, Adrián. Y gracias a todos por este rincón tan bonito.", "opp3", "", "ooh"],
+ ["vet", "Gracias, Arturo. Y gracias a todos por este rincón tan bonito.", "opp3", "", "ooh"],
  ["locu", "Un abrazo que no sucedió, pero que merece la pena imaginar. Recuerdo inventado.", "wide", "", "color+aplausos"]
 ]},
 { id: "n_m_trofeo", titulo: "La noche del trofeo", pasos: [
@@ -509,8 +509,8 @@ const MEJOR = [
  ["conc", "Nada, que lo he dicho todo. Y ahora a casa, que se enfría la cena.", "opp4", "", "risas"],
  ["locu", "El trofeo más brillante de la temporada. Recuerdo inventado, con brillo propio.", "wide", "", "confeti"]
 ]},
-{ id: "n_m_monologo", titulo: "El mejor monólogo de Adrián", pasos: [
- ["locu", "Recreación inventada: el discurso más largo de Adrián, que nadie recuerda porque no existió.", "wide", "", "rotulo:EL_MONÓLOGO"],
+{ id: "n_m_monologo", titulo: "El mejor monólogo de Arturo", pasos: [
+ ["locu", "Recreación inventada: el discurso más largo de Arturo, que nadie recuerda porque no existió.", "wide", "", "rotulo:EL_MONÓLOGO"],
  ["adrian", "Señoras y señores, cuando era pequeño quería ser astronauta. Pero me mareaba en los columpios.", "gloria", "habla", ""],
  ["adrian", "Luego quise ser cocinero. Pero se me pegaba hasta el agua en la sartén.", "gloria", "encoge", "risas"],
  ["adrian", "Y entonces descubrí que mi vocación era hacer preguntas. Y ver caer gente. Con cariño.", "gloria", "senala", "risas"],
@@ -518,13 +518,13 @@ const MEJOR = [
  ["adrian", "Gracias, gracias. Pero no sigo, que me han dicho que se acaba el tiempo y empieza la publicidad.", "gloria", "gracias", "risas"],
  ["locu", "Un monólogo inventado con un público muy real. Y con astronautas mareados.", "wide", "", "aplauso"]
 ]},
-{ id: "n_m_debut", titulo: "El debut de Adrián", pasos: [
+{ id: "n_m_debut", titulo: "El debut de Arturo", pasos: [
  ["locu", "Recreación inventada: el primer programa que nunca existió. Imágenes en blanco y negro, por si acaso.", "wide", "", "bn+rebobina"],
- ["adrian", "Buenas noches, soy Adrián Vega y... ¿esto ya está grabando? ¿Sí? Ay, madre.", "host", "saluda", "claqueta:1"],
+ ["adrian", "Buenas noches, soy Arturo Valls y... ¿esto ya está grabando? ¿Sí? Ay, madre.", "host", "saluda", "claqueta:1"],
  ["adrian", "Bienvenidos a ¡Ahora caigo! Hoy, por primera vez, vamos a ver cómo se cae gente por una trampilla.", "host", "habla", ""],
- ["lola", "Más despacio, Adrián. Respira. Que se te ve muy emocionado.", "wide", "", "risas"],
+ ["lola", "Más despacio, Arturo. Respira. Que se te ve muy emocionado.", "wide", "", "risas"],
  ["adrian", "Es que es mi primer día. Y mi primera trampilla. Y mi primera corbata.", "gloria", "encoge", "risas"],
- ["conc", "Qué corbata más bonita, Adrián. Le queda como a un camarero muy elegante.", "opp2", "", "risas"],
+ ["conc", "Qué corbata más bonita, Arturo. Le queda como a un camarero muy elegante.", "opp2", "", "risas"],
  ["adrian", "Gracias. Esto va a ir muy bien. Salvo que se me caiga el micro. Ay, se me ha caído.", "host", "lamenta", "boing"],
  ["locu", "Un debut que nunca tuvo lugar. Recuerdo inventado, y muy bien peinado.", "wide", "", "color+aplausos"]
 ]},
@@ -533,7 +533,7 @@ const MEJOR = [
  ["adrian", "Llegamos a la pregunta final. Atención, concursante: ¿cuál es el animal que hace «muuu»?", "host", "senala", "redoble"],
  ["conc", "La vaca, claro. Pero me he reído tanto que casi digo «mu» yo también.", "opp1", "", "risas"],
  ["adrian", "Correcto. Y ahora, la siguiente: ¿qué hace la gallina? Cuidado, no respondas poniendo un huevo.", "host", "habla", "risas"],
- ["conc", "¡Ay! ¡Cacarea! Cacarea y pone. Me estoy riendo mucho, Adrián.", "opp1", "", "risas"],
+ ["conc", "¡Ay! ¡Cacarea! Cacarea y pone. Me estoy riendo mucho, Arturo.", "opp1", "", "risas"],
  ["pub", "¡Ja, ja, ja! ¡Ja, ja, ja!", "publico", "", "risas"],
  ["adrian", "No puedo seguir. Se me corre el maquillaje. Esto es un desastre. ¡Qué bien!", "gloria", "aplaude", "globos"],
  ["locu", "La final más divertida de la historia. Recuerdo inventado, y con la risa de todos.", "wide", "", "aplauso"]
@@ -543,7 +543,7 @@ const MEJOR = [
  ["adrian", "Esta noche cerramos la temporada. Y queremos daros las gracias por acompañarnos.", "gloria", "gracias", "nieve"],
  ["lola", "Gracias por las risas, por las trampillas y por los nervios. Volvemos pronto.", "wide", "", "ooh"],
  ["reg", "Y gracias por no tirarnos nada al regidor, que ya lo hacemos nosotros solos.", "wide", "", "risas"],
- ["pub", "¡Hasta pronto! ¡Hasta pronto, Adrián!", "publico", "", "aplauso"],
+ ["pub", "¡Hasta pronto! ¡Hasta pronto, Arturo!", "publico", "", "aplauso"],
  ["adrian", "Un último consejo: cuando os caigáis, hacedlo con una sonrisa y un buen chiste.", "gloria", "senala", "luces"],
  ["adrian", "Gracias. Buenas noches. Y hasta que volvamos a decir: ¡ahora caigo!", "orbita", "saluda", "rueda"],
  ["locu", "Fin de la temporada. Recuerdo inventado, y con mucha más nieve que de costumbre.", "wide", "", "aplauso"]

@@ -1,7 +1,7 @@
 const EX_DATOS = {
 "personajes": {
 "adrian": [
-"Adrián Vega",
+"Arturo Valls",
 "davefx"
 ],
 "dir": [
@@ -54,7 +54,7 @@ const EX_DATOS = {
 ],
 [
 "conc",
-"Yo de aquí no me muevo, Adrián. Esta trampilla está de vacaciones.",
+"Yo de aquí no me muevo, Arturo. Esta trampilla está de vacaciones.",
 "opp3",
 "",
 ""
@@ -68,7 +68,7 @@ const EX_DATOS = {
 ],
 [
 "reg",
-"Adrián, es que hoy las trampillas están en huelga. Piden más aplausos.",
+"Arturo, es que hoy las trampillas están en huelga. Piden más aplausos.",
 "wide",
 "",
 "risas"
@@ -82,7 +82,7 @@ const EX_DATOS = {
 ],
 [
 "dir",
-"¡Inocente, inocente! ¡Estás en la cámara oculta, Adrián!",
+"¡Inocente, inocente! ¡Estás en la cámara oculta, Arturo!",
 "wide",
 "",
 "inocente"
@@ -137,14 +137,14 @@ const EX_DATOS = {
 ],
 [
 "conc",
-"Desde la cuna hablo rimando, y a Adrián lo estoy liando.",
+"Desde la cuna hablo rimando, y a Arturo lo estoy liando.",
 "opp7",
 "",
 "risas"
 ],
 [
 "reg",
-"¡Inocente, inocente! ¡Es un actor, Adrián! ¡Cámara oculta!",
+"¡Inocente, inocente! ¡Es un actor, Arturo! ¡Cámara oculta!",
 "wide",
 "",
 "inocente"
@@ -178,7 +178,7 @@ const EX_DATOS = {
 ],
 [
 "tec",
-"Adrián, es que este mes andamos justos de presupuesto.",
+"Arturo, es que este mes andamos justos de presupuesto.",
 "wide",
 "",
 "risas"
@@ -240,7 +240,7 @@ const EX_DATOS = {
 ],
 [
 "tec",
-"Los micrófonos funcionan perfectamente, Adrián.",
+"Los micrófonos funcionan perfectamente, Arturo.",
 "wide",
 "",
 "silencio"
@@ -274,7 +274,7 @@ const EX_DATOS = {
 ],
 [
 "jefe",
-"Adrián, a partir de mañana el programa se llama ¡Ahora me levanto!",
+"Arturo, a partir de mañana el programa se llama ¡Ahora me levanto!",
 "host",
 "",
 ""
@@ -481,7 +481,7 @@ const EX_DATOS = {
 ],
 [
 "dir",
-"¡Corten! Toma cinco, Adrián. Y despacito.",
+"¡Corten! Toma cinco, Arturo. Y despacito.",
 "wide",
 "",
 "corten"
@@ -508,7 +508,7 @@ const EX_DATOS = {
 ],
 [
 "reg",
-"Yo no he hecho nada, Adrián. Solo he puesto esta cara.",
+"Yo no he hecho nada, Arturo. Solo he puesto esta cara.",
 "wide",
 "",
 "risas"
@@ -535,7 +535,7 @@ const EX_DATOS = {
 ],
 [
 "conc",
-"Me llamo Javi, Adrián.",
+"Me llamo Javi, Arturo.",
 "opp8",
 "",
 "risas"
@@ -576,7 +576,7 @@ const EX_DATOS = {
 ],
 [
 "dir",
-"¡Corten! ¿Estás bien, Adrián?",
+"¡Corten! ¿Estás bien, Arturo?",
 "wide",
 "",
 "corten"
@@ -660,7 +660,7 @@ const EX_DATOS = {
 "pasos": [
 [
 "maq",
-"Adrián, quieto un momento, que te pongo un poco de polvos para los brillos.",
+"Arturo, quieto un momento, que te pongo un poco de polvos para los brillos.",
 "cerca",
 "",
 ""
@@ -695,7 +695,7 @@ const EX_DATOS = {
 "pasos": [
 [
 "reg",
-"Silencio, que ensayamos la entrada. Adrián, tú desde el centro.",
+"Silencio, que ensayamos la entrada. Arturo, tú desde el centro.",
 "wide",
 "",
 ""
@@ -779,7 +779,7 @@ const EX_DATOS = {
 ],
 [
 "conc",
-"Muy bien, Adrián. Pero me tiemblan las piernas encima de la trampilla.",
+"Muy bien, Arturo. Pero me tiemblan las piernas encima de la trampilla.",
 "opp1",
 "",
 ""
@@ -807,7 +807,7 @@ const EX_DATOS = {
 "pasos": [
 [
 "dir",
-"Adrián, en el próximo bloque quiero más emoción en la moneda.",
+"Arturo, en el próximo bloque quiero más emoción en la moneda.",
 "cerca",
 "",
 ""
@@ -870,7 +870,7 @@ const EX_DATOS = {
 ],
 [
 "conc",
-"Un juego con agujero, Adrián.",
+"Un juego con agujero, Arturo.",
 "opp4",
 "",
 ""
@@ -920,7 +920,7 @@ const EX_DATOS = {
 "lineas": [
 "¡Qué nervios! Nunca había estado tan cerca de una trampilla.",
 "Yo abro esta trampilla. ¡Tres, dos, uno... ahora cae!",
-"¡Gracias, Adrián! ¡Me llevo el recuerdo para siempre!"
+"¡Gracias, Arturo! ¡Me llevo el recuerdo para siempre!"
 ]
 },
 {

@@ -1,6 +1,6 @@
 /* ¡Ahora caigo! 1.38 · Piezas compartidas por las cabeceras de inicio 2 (2014) y 3 (2021):
    trampilla que se abre, túnel rojo de bloques, plató virtual con el logo que cae y rebota, plataforma en el espacio (3)
-   y planos de plató reutilizables (grúa, público, concursantes, Adrián bajando la escalera). Se carga solo con la 2 o la 3. */
+   y planos de plató reutilizables (grúa, público, concursantes, Arturo bajando la escalera). Se carga solo con la 2 o la 3. */
 (function () {
   var CI = window.CI, K = CI.k23 = {};
   function fondoGrad(CI, a, b) { return CI.lienzo(256, 256, function (g, w, h) { var gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * .7); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); }
@@ -113,7 +113,7 @@
   P.concursante = function (t0, t1, i) { return { t0: t0, t1: t1, entra: function (E, eng) { var o = eng.opps[i]; if (o) { o.gestureType = 'saluda'; o.gesture = 1.6; o.gDur = 1.6; } },
     cam: function (c, u, t, E, CI) { var o = window.__eng.opps[i]; if (!o) return; var q = o.root.position, l = Math.hypot(q.x, q.z) || 1, dx = -q.x / l, dz = -q.z / l, sx = -dz, sz = dx, s = CI.lerp(.9, -.5, u);
       c.fov = 42; c.updateProjectionMatrix(); c.position.set(q.x + dx * 3.0 + sx * s, q.y + 1.3, q.z + dz * 3.0 + sz * s); c.lookAt(q.x, q.y + .95, q.z); } }; };
-  // Adrián baja corriendo la escalera del fondo (la posición va con el reloj; walkTo solo anima las piernas) · contrapicado desde el pie
+  // Arturo baja corriendo la escalera del fondo (la posición va con el reloj; walkTo solo anima las piernas) · contrapicado desde el pie
   P.bajaHost = function (t0, t1) { return { t0: t0, t1: t1, entra: function (E, eng) { var h = eng.host; h && eng.walkTo(h, E.hostPos.clone(), 3.4); },
     cam: function (c, u, t, E, CI) {
       var eng = window.__eng, h = eng.host; if (!h) return; var p = h.root.position, d = E.hostPos, x, z;

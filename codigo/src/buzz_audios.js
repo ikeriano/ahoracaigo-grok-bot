@@ -45,7 +45,7 @@ function bzaPara() { if (BZA.el) { try { BZA.el.pause(); BZA.el.onended && BZA.e
 async function buzzAudToca(mom, ses, pj = 'buzz') { try { const el = maElige(pj, mom); if (el) maLog(pj, mom, el.k); const r = await maPlayE(el); if (!r) return false; let ya = false; r.done.then(() => ya = true); try { await ses.until(() => ya); } catch (e) { r.stop(); throw e; } return true; } catch (e) { if (e === _o) throw e; return false; } }
 function buzzAudSuelto(mom, bur, txt) { if (!bzaTiene(mom)) return; bzaPlay(mom).then(r => { if (!r || !bur) return; const ant = bur.innerHTML, vis = bur.style.display; bur.innerHTML = `<b>Buzz:</b> ${txt}`; bur.style.display = 'block'; r.done.then(() => { if (bur.innerHTML.includes(txt)) { bur.innerHTML = ant; bur.style.display = vis; } }); }).catch(() => 0); }
 // =====================================================================================================
-// v1.36 · «🎤 Mis audios» para TODOS los personajes: Adrián Vega y los demás presentadores (Marga, Bruno, Rita, Quique y Tano en
+// v1.36 · «🎤 Mis audios» para TODOS los personajes: Arturo Valls y los demás presentadores (Marga, Bruno, Rita, Quique y Tano en
 // el modo Argentina), el concursante central, los diez oponentes, Buzz, Don Arturo, copresentadores/equipo y la voz en off de
 // las promos. Se elige personaje → momento (se ve la frase del juego) → audio(s), recorte con barra (Marcar inicio / Marcar fin),
 // subtítulo editable, Probar y Quitar. Un audio del jugador sustituye SOLO la voz de ese personaje en ese momento.
@@ -56,7 +56,7 @@ const MA_NT0 = (() => { const o = {}; try { for (const k in Nt) o[k] = Nt[k]; if
 const MA_MOM_HOST = [['saludo', '👋 Saludo / bienvenida'], ['presenta', '🙋 Presenta a los concursantes'], ['pregunta', '❓ Presenta la pregunta o el duelo'], ['acierto', '✅ Acierto'], ['fallo', '❌ Fallo / se acaba el tiempo'], ['trampilla', '🕳️ Se abre la trampilla'], ['victoria', '🏆 Victoria'], ['derrota', '😢 Derrota'], ['despedida', '👋 Despedida'], ['cualquiera', '💬 Cualquier otra frase']];
 const MA_MOM_CONC = [['saludo', '👋 Se presenta'], ['acierto', '✅ «¡Lo sé!» / acierta'], ['fallo', '❌ «¡Paso!» / falla'], ['trampilla', '🕳️ Cae por la trampilla'], ['cualquiera', '💬 Cualquier otra frase']];
 const maHost = () => { try { return Ke.__AR ? 'tano' : ((presActivo() || {}).id || 'adrian'); } catch (e) { return 'adrian'; } };
-const MA_HOSTS = () => [['adrian', '🎙️', 'Adrián Vega', 'Presentador principal'], ...PRES_DATOS.map(p => [p.id, '🎤', p.nombre, 'Presentador · ' + p.estilo]), ['tano', '🇦🇷', (typeof AR_HOST !== 'undefined' && AR_HOST.nombre) || 'Tano Ferreyra', 'Presentador del modo Argentina']];
+const MA_HOSTS = () => [['adrian', '🎙️', 'Arturo Valls', 'Presentador principal'], ...PRES_DATOS.map(p => [p.id, '🎤', p.nombre, 'Presentador · ' + p.estilo]), ['tano', '🇦🇷', (typeof AR_HOST !== 'undefined' && AR_HOST.nombre) || 'Tano Ferreyra', 'Presentador del modo Argentina']];
 function maPersonajes() {
   const G = [];
   G.push(['Presentadores', MA_HOSTS().map(([id, ic, n, r]) => ({ id, ic, n, r, mom: MA_MOM_HOST }))]);
@@ -107,7 +107,7 @@ function maMomento(pj, txt) {
 }
 function maPj(nombre) {
   try { if (nombre === undefined || nombre === me.presentador) return maHost();
-    if (typeof AR_HOST !== 'undefined' && nombre === AR_HOST.nombre) return 'tano'; if (nombre === 'Adrián Vega' || nombre === 'Adrián') return 'adrian';
+    if (typeof AR_HOST !== 'undefined' && nombre === AR_HOST.nombre) return 'tano'; if (nombre === 'Arturo Valls' || nombre === 'Arturo') return 'adrian';
     const g = PRES_DATOS.find(p => p.nombre === nombre); if (g) return g.id;
     if (nombre === me.central || nombre === me.tu || nombre === 'Tú') return 'central';
     for (let k = 1; k <= 10; k++) if (nombre === me.rival(k)) return 'rival' + k;

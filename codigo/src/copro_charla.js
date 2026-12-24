@@ -1,5 +1,5 @@
-// v1.13 · Conversaciones del presentador sorpresa con Adrián: bienvenida larga (10-12 réplicas, distinta para
-// cada personaje), charlas cortas entre duelos y antes del juego final. 'a' = Adrián, 'c' = copresentador,
+// v1.13 · Conversaciones del presentador sorpresa con Arturo: bienvenida larga (10-12 réplicas, distinta para
+// cada personaje), charlas cortas entre duelos y antes del juego final. 'a' = Arturo, 'c' = copresentador,
 // 'b' = los dos a la vez (la frase de arranque compartida). Mismo sistema de bocadillos y voces.
 const COPRO_CHARLA = {
   toni: { bienvenida: [
@@ -16,10 +16,10 @@ const COPRO_CHARLA = {
     ['c', 'Cinco, cuatro, tres... los dos últimos van con los dedos, que es la costumbre.'],
     ['b', '¡Y que empiece... ¡Ahora caigo!']],
     pausas: [[['a', 'Toni, ¿qué tal llevas lo de presentar?'], ['c', 'Bien, pero me sale solo levantar el brazo pidiendo aplausos. Mira, ya lo he hecho.']],
-      [['c', 'Adrián, una pregunta de regidor: ¿cuánto queda para la publicidad?'], ['a', 'Hoy no hay publicidad, Toni. Hoy mandas tú.'], ['c', 'Ay, qué responsabilidad. Que alguien me sujete la carpeta.']]],
+      [['c', 'Arturo, una pregunta de regidor: ¿cuánto queda para la publicidad?'], ['a', 'Hoy no hay publicidad, Toni. Hoy mandas tú.'], ['c', 'Ay, qué responsabilidad. Que alguien me sujete la carpeta.']]],
     final: [['a', 'Toni, llegamos al juego final. ¿Algún consejo?'], ['c', 'Respirar por la nariz y no mirar al reloj. Yo lo miro por todos.']] },
   lola: { bienvenida: [
-    ['c', 'Hola, Adrián. Hola, España. Esto es muy raro: sin pinganillo no sé dónde mirar.'],
+    ['c', 'Hola, Arturo. Hola, España. Esto es muy raro: sin pinganillo no sé dónde mirar.'],
     ['a', 'Lola, por una vez te tengo delante. ¿Me vas a decir «corten» a la cara?'],
     ['c', 'Si te portas mal, sí. Y tengo la voz preparada.'],
     ['a', '¿Qué hace exactamente una directora durante el programa?'],
@@ -31,7 +31,7 @@ const COPRO_CHARLA = {
     ['a', 'Pues hoy vas a verla en primera fila. ¿Qué nos espera?'],
     ['c', 'Un programa con mucho ritmo. Y si alguien se duerme, cambio de plano.'],
     ['b', 'Cámara uno, música, luces y... ¡Ahora caigo!']],
-    pausas: [[['c', 'Adrián, ese último plano te ha quedado precioso.'], ['a', '¿Lo he hecho yo?'], ['c', 'No, lo he hecho yo desde aquí con la mirada. Pero tú salías.']],
+    pausas: [[['c', 'Arturo, ese último plano te ha quedado precioso.'], ['a', '¿Lo he hecho yo?'], ['c', 'No, lo he hecho yo desde aquí con la mirada. Pero tú salías.']],
       [['a', 'Lola, ¿echas de menos la sala de control?'], ['c', 'Echo de menos mi silla con ruedas. Aquí hay que ir andando a todos lados.']]],
     final: [['c', 'Atención todo el plató: entramos en el juego final.'], ['a', 'Eso lo digo yo, Lola.'], ['c', 'Ya, pero yo lo digo con más autoridad.']] },
   rober: { bienvenida: [
@@ -47,11 +47,11 @@ const COPRO_CHARLA = {
     ['a', 'Venga, dinos qué va a pasar esta noche.'],
     ['c', 'Muchos aplausos, algún grito y diez «clonc» como diez soles. Si caen todos, claro.'],
     ['b', 'Micrófonos abiertos y... ¡Ahora caigo!']],
-    pausas: [[['c', 'Adrián, ese último grito ha llegado al rojo en mi medidor.'], ['a', '¿Eso es bueno o malo?'], ['c', 'Para la tele, bueno. Para mis oídos, regular.']],
+    pausas: [[['c', 'Arturo, ese último grito ha llegado al rojo en mi medidor.'], ['a', '¿Eso es bueno o malo?'], ['c', 'Para la tele, bueno. Para mis oídos, regular.']],
       [['a', 'Rober, ¿qué música pondrías tú ahora?'], ['c', 'Algo de violines. O un bombo. O las dos cosas a la vez, por la emoción.']]],
     final: [['c', 'Para el juego final subo un poco el reloj. Que se oiga cada segundo.'], ['a', 'Rober, no me pongas más nervioso.'], ['c', 'Tranquilo: a ti te bajo un poquito.']] },
   nuria: { bienvenida: [
-    ['c', '¡Hola! Adrián, quieto un momento... tienes un brillo en la frente. Ya está.'],
+    ['c', '¡Hola! Arturo, quieto un momento... tienes un brillo en la frente. Ya está.'],
     ['a', '¡Nuria, que estamos en directo!'],
     ['c', 'Por eso mismo. En directo no se perdona un brillo.'],
     ['a', 'Explica a la gente cuánto tardas en dejarme así de guapo.'],
@@ -63,7 +63,7 @@ const COPRO_CHARLA = {
     ['a', '¿Qué les espera hoy a nuestros concursantes?'],
     ['c', 'Nervios, sudor y preguntas difíciles. Para las dos primeras ya llevo esponjas.'],
     ['b', 'Un último retoque y... ¡Ahora caigo!']],
-    pausas: [[['c', 'Adrián, gira un poco la cara a la luz... perfecto. Sigue.'], ['a', '¿Me vas a retocar en cada duelo?'], ['c', 'En cada duelo y en cada pregunta difícil. Las difíciles hacen sudar.']],
+    pausas: [[['c', 'Arturo, gira un poco la cara a la luz... perfecto. Sigue.'], ['a', '¿Me vas a retocar en cada duelo?'], ['c', 'En cada duelo y en cada pregunta difícil. Las difíciles hacen sudar.']],
       [['a', 'Nuria, ¿quién se ha maquillado mejor hoy?'], ['c', 'El de la trampilla cuatro. Lástima que ya esté en el foso.']]],
     final: [['c', 'Para el juego final te dejo la cara mate. Nada de reflejos que distraigan.'], ['a', 'Gracias, Nuria. Me siento como un cuadro.'], ['c', 'Un cuadro con suerte, que es lo importante.']] },
   luis: { bienvenida: [
@@ -79,7 +79,7 @@ const COPRO_CHARLA = {
     ['a', 'Venga, ¿qué menú tenemos esta noche?'],
     ['c', 'De primero, diez rivales; de segundo, unas preguntas bien hechas; y de postre, el bote.'],
     ['b', 'Que aproveche y... ¡Ahora caigo!']],
-    pausas: [[['c', 'Adrián, el concursante del centro tiene cara de no haber merendado.'], ['a', 'Luis, ahora no se puede.'], ['c', 'Ya lo sé. Solo lo apunto para luego.']],
+    pausas: [[['c', 'Arturo, el concursante del centro tiene cara de no haber merendado.'], ['a', 'Luis, ahora no se puede.'], ['c', 'Ya lo sé. Solo lo apunto para luego.']],
       [['a', 'Luis, ¿qué tal se ve el programa desde aquí?'], ['c', 'Más rápido que desde la cocina. Allí solo oigo los gritos y pienso que se ha quemado algo.']]],
     final: [['c', 'Antes del juego final: un vaso de agua. Para los nervios, no para el hambre.'], ['a', 'Lo dices como si fuera un menú.'], ['c', 'Es que lo es: menú de campeón.']] },
   carmen: { bienvenida: [
@@ -95,7 +95,7 @@ const COPRO_CHARLA = {
     ['a', 'Precioso. Cuéntales qué vamos a ver esta noche.'],
     ['c', 'Diez trampillas, diez «uy» y un concursante que se va a llevar un dineral, seguro.'],
     ['b', 'Todo el mundo en pie y... ¡Ahora caigo!']],
-    pausas: [[['c', 'Adrián, desde aquí abajo dan más miedo las trampillas que desde la grada.'], ['a', 'Pues tú estás en el lado seguro, Carmen.'], ['c', '¿Seguro, seguro? Por si acaso no piso nada redondo.']],
+    pausas: [[['c', 'Arturo, desde aquí abajo dan más miedo las trampillas que desde la grada.'], ['a', 'Pues tú estás en el lado seguro, Carmen.'], ['c', '¿Seguro, seguro? Por si acaso no piso nada redondo.']],
       [['a', 'Carmen, ¿quién crees que cae ahora?'], ['c', 'No lo digo, que luego me echan la culpa en el autobús de vuelta.']]],
     final: [['c', 'En el juego final yo siempre cierro los ojos. Hoy los dejo abiertos por ti.'], ['a', 'Gracias, Carmen. ¿Y el «uy»?'], ['c', 'El «uy» lo guardo para el último segundo.']] },
   manolo: { bienvenida: [
@@ -111,7 +111,7 @@ const COPRO_CHARLA = {
     ['a', 'Pues cuéntales qué viene ahora.'],
     ['c', 'Muchos «fush», muchos «ooh» y yo aplaudiendo en el momento justo.'],
     ['b', 'Un aplauso fuerte y... ¡Ahora caigo!']],
-    pausas: [[['c', 'Adrián, ¿aplaudo ya o espero a que caiga?'], ['a', 'Espera, Manolo, que todavía no ha contestado.'], ['c', 'Pues aplaudo por dentro. Que también cuenta.']],
+    pausas: [[['c', 'Arturo, ¿aplaudo ya o espero a que caiga?'], ['a', 'Espera, Manolo, que todavía no ha contestado.'], ['c', 'Pues aplaudo por dentro. Que también cuenta.']],
       [['a', 'Manolo, ¿qué tal se ve desde aquí?'], ['c', 'Muy bien, pero echo de menos mi cojín de la tercera fila.']]],
     final: [['c', 'Para el juego final tengo el aplauso preparado. El grande, el de las bodas.'], ['a', 'Pues guárdalo para el final, Manolo.'], ['c', 'Guardado. Pero me tiembla la mano de las ganas.']] },
   jefe: { bienvenida: [
@@ -127,7 +127,7 @@ const COPRO_CHARLA = {
     ['a', '¡No, jefe! ¡Queremos que alguien gane!'],
     ['c', 'Ah. Pues entonces que gane alguien simpático. Venga, que esto cuesta dinero cada minuto.'],
     ['b', 'Que corra el reloj y... ¡Ahora caigo!']],
-    pausas: [[['c', 'Adrián, ¿cada vez que se abre una trampilla gastamos luz?'], ['a', 'Un poquito, jefe.'], ['c', 'Pues que caigan rápido, por favor.']],
+    pausas: [[['c', 'Arturo, ¿cada vez que se abre una trampilla gastamos luz?'], ['a', 'Un poquito, jefe.'], ['c', 'Pues que caigan rápido, por favor.']],
       [['a', 'Jefe, ¿le está gustando?'], ['c', 'Más de lo que pensaba. No se lo digas a nadie, que pedís aumento.']]],
     final: [['c', 'Llega el juego final. Si se lleva el bote, firmo yo el cheque.'], ['a', '¿Con alegría?'], ['c', 'Con resignación profesional.']] },
 };

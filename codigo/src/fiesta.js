@@ -1,4 +1,4 @@
-// v1.28 · MODO FIESTA: concurso de rondas con EUROS, presentado por BUZZ (o por Adrián). Tú contra 3 rivales.
+// v1.28 · MODO FIESTA: concurso de rondas con EUROS, presentado por BUZZ (o por Arturo). Tú contra 3 rivales.
 // Rondas: Ordena la respuesta (tartazo + trampillazo al que falla), Verdadero o Trampilla, La foto borrosa y Cadena rápida.
 const FIESTA = {
   buzz: BUZZ_L, // frases con marcas de entonación (src/buzz_lineas.js),
@@ -68,7 +68,7 @@ async function modoFiesta(opts = {}) {
   loop();
   const cierra = () => { ses.alive = false; cancelAnimationFrame(raf); removeEventListener('resize', resize); buzz && buzz.dispose(); sc.traverse(o => { if (o.isMesh && o.geometry) { o.geometry.dispose(); o.material.dispose && o.material.dispose(); } }); R.dispose(); div.remove(); F.stopTag && F.stopTag('voz'); };
   div.querySelector('.fx').onclick = ev => { ev.stopPropagation(); cierra(); };
-  const di = async (txt, modo = 'habla', mom = null) => { txt = buzzTexto(txt); const pjF = host === 'buzz' ? 'buzz' : 'adrian', momF = host === 'buzz' ? (mom || 'cualquiera') : maMomento('adrian', txt); { const el = maElige(pjF, momF); const sb = (el && el.sub) || maSubDe(pjF, momF); if (sb) txt = sb; } bur.innerHTML = `<b>${host === 'buzz' ? 'Buzz' : 'Adrián'}:</b> ${txt}`; bur.style.display = 'block'; if (buzz) buzz.modo = modo; try { if (buzz) { sfx128('buzzer'); modo === 'risa' && ze.risas && ze.risas(); } if (!(await buzzAudToca(momF, ses, pjF))) await stHabla(vk, txt, ses); } finally { if (buzz) buzz.modo = 'senala'; bur.style.display = 'none'; } };
+  const di = async (txt, modo = 'habla', mom = null) => { txt = buzzTexto(txt); const pjF = host === 'buzz' ? 'buzz' : 'adrian', momF = host === 'buzz' ? (mom || 'cualquiera') : maMomento('adrian', txt); { const el = maElige(pjF, momF); const sb = (el && el.sub) || maSubDe(pjF, momF); if (sb) txt = sb; } bur.innerHTML = `<b>${host === 'buzz' ? 'Buzz' : 'Arturo'}:</b> ${txt}`; bur.style.display = 'block'; if (buzz) buzz.modo = modo; try { if (buzz) { sfx128('buzzer'); modo === 'risa' && ze.risas && ze.risas(); } if (!(await buzzAudToca(momF, ses, pjF))) await stHabla(vk, txt, ses); } finally { if (buzz) buzz.modo = 'senala'; bur.style.display = 'none'; } };
   const banner = async (t, ms = 1600) => { ban.textContent = t; ban.classList.add('on'); await ses.w(ms); ban.classList.remove('on'); };
   const planoBuzz = () => plano(new T.Vector3(0.25, 1.55, 1.3), new T.Vector3(0, 1.25, -1.6), true), planoGeneral = () => plano(new T.Vector3(0, 2.2, 7.5), new T.Vector3(0, 1.3, -0.6));
   const planoJug = k => { const x = at[k].position.x; plano(new T.Vector3(x * 0.85, 1.8, 3.3), new T.Vector3(x, 1.45, 0.6), true); };
@@ -117,7 +117,7 @@ function filaFiesta() {
   const box = document.createElement('div'); box.className = 'ocustom'; box.id = 'optFiesta';
   const lb = document.createElement('div'); lb.className = 'olabel'; lb.textContent = '🎉 Modo Fiesta (rondas por EUROS)'; box.appendChild(lb);
   const r = document.createElement('div'); r.className = 'orow'; const l = document.createElement('label'); l.textContent = 'Presentador de la fiesta'; r.appendChild(l);
-  for (const [v, t] of [['buzz', '🕺 Buzz'], ['adrian', 'Adrián']]) { const b = document.createElement('button'); b.className = 'tbtn' + (fiHost() === v ? ' sel' : ''); b.textContent = t; b.onclick = ev => { ev.stopPropagation(); F.play('Tecla'); localStorage.setItem('ac_fiestaHost', v); r.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); }; r.appendChild(b); }
+  for (const [v, t] of [['buzz', '🕺 Buzz'], ['adrian', 'Arturo']]) { const b = document.createElement('button'); b.className = 'tbtn' + (fiHost() === v ? ' sel' : ''); b.textContent = t; b.onclick = ev => { ev.stopPropagation(); F.play('Tecla'); localStorage.setItem('ac_fiestaHost', v); r.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); }; r.appendChild(b); }
   box.appendChild(r);
   const j = document.createElement('button'); j.className = 'tbtn gold'; j.id = 'jugarFiesta'; j.textContent = '🎉 ¡Jugar al Modo Fiesta!'; j.onclick = ev => { ev.stopPropagation(); F.play('Tecla'); modoFiesta(); }; box.appendChild(j);
   return box;

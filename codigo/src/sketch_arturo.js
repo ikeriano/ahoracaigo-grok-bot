@@ -1,6 +1,6 @@
 // v1.13 · SKETCH «El regreso de Don Arturo» (~2,5 min). Don Arturo es un personaje ORIGINAL inventado para el juego
 // (presentador legendario ficticio: pelo plateado rizado, gran bigote, pajarita roja y traje mostaza/morado; no se
-// parece a ninguna persona real). Vuelve al plató y compite con Adrián Vega por el protagonismo. Planos: junto a la
+// parece a ninguna persona real). Vuelve al plató y compite con Arturo Valls por el protagonismo. Planos: junto a la
 // pantalla del logo, presentando la fila de trampillas, sobre la trampilla central, tumbado posando, saliendo de una
 // tarta gigante del «programa 1500» y de esmoquin ante los cilindros azules. Bocadillos + voz sintética del navegador.
 const ARTURO_GUION = [
@@ -29,7 +29,7 @@ const ARTURO_GUION = [
   [3, 'r', '¡Clooonc! ¡Volveréeee!', 'cae'],
   [3, 'a', 'Bueno... pues ya está. Volvemos con el programa normal.', 'pulgar'],
   // plano 4 · tumbado en el suelo
-  [4, 'r', 'Psst. Adrián. Aquí abajo. Bueno, aquí al lado.', 'tumbado'],
+  [4, 'r', 'Psst. Arturo. Aquí abajo. Bueno, aquí al lado.', 'tumbado'],
   [4, 'a', '¿Pero cómo ha salido del foso tan rápido?', 'señala'],
   [4, 'r', 'Hay una escalerita detrás. Llevo treinta años usándola. Ahora, silencio: estoy posando para el cartel de mi regreso.', 'tumbado'],
   [4, 'a', '¿Tumbado en el suelo del plató?', 'habla'],
@@ -53,11 +53,11 @@ const ARTURO_GUION = [
   [6, 'a', 'Trato hecho. Pero lejos de la trampilla central.', 'pulgar'],
   [6, 'r', '¡Trato hecho! Y ahora todos conmigo: tres, dos, uno... ¡Ahora caigo!', 'abre'],
 ];
-// v1.35: cada frase dura lo que su clip de voz Piper (Adrián: 'adr', Don Arturo: 'arturo'), si es más largo que el bocadillo
+// v1.35: cada frase dura lo que su clip de voz Piper (Arturo: 'adr', Don Arturo: 'arturo'), si es más largo que el bocadillo
 const arturoClip = l => { try { const k = _f((l[1] === 'r' ? 'arturo|' : 'adr|') + l[2]); return typeof __VOZ_ST !== 'undefined' && __VOZ_ST[k] != null ? { k, dur: +__VOZ_ST[k] } : null; } catch (e) { return null; } };
 const ARTURO_T = (() => { let t = 1; return ARTURO_GUION.map(l => { const c = arturoClip(l); const d = Math.max(1.0 + l[2].split(/\s+/).length * 0.24, c ? c.dur + 0.35 : 0); const r = { plano: l[0], quien: l[1], txt: l[2], gesto: l[3], t0: t, t1: t + d, clip: c && c.k }; t += d + 0.25; return r; }); })();
 const ARTURO_DUR = ARTURO_T[ARTURO_T.length - 1].t1 + 2.5;
-function arturoFigura() { // a partir del esqueleto del Adrián de las promos, con aspecto propio
+function arturoFigura() { // a partir del esqueleto del Arturo de las promos, con aspecto propio
   const T = _E, f = promoAdrian();
   const traje = new T.MeshLambertMaterial({ color: 0xe0a020, emissive: 0x2a1800 }), pant = new T.MeshLambertMaterial({ color: 0x6a2a9a, emissive: 0x100418 }), pelo = new T.MeshLambertMaterial({ color: 0xd8dae4, emissive: 0x303038 });
   f.root.traverse(o => { if (!o.isMesh) return; const c = o.material.color && o.material.color.getHex();
