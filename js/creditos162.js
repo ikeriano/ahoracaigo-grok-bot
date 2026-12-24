@@ -144,8 +144,18 @@ body.creditos162-on #lower3,body.creditos162-on #bubble{opacity:0!important;visi
 #creditos162{position:fixed;inset:0;z-index:46;pointer-events:none;font-family:Arial,Helvetica,sans-serif;color:#fff}
 #creditos162 .panel{position:absolute;top:0;bottom:0;right:0;overflow:hidden}
 #creditos162 .marca{position:absolute;left:50%;top:46%;width:140%;transform:translate(-50%,-50%) rotate(-28deg);
+display:flex;align-items:center;justify-content:center;gap:.06em;
 font:900 clamp(28px,4.6vw,64px)/0.86 Arial,Helvetica,sans-serif;letter-spacing:.04em;text-align:center;
-color:rgba(255,255,255,.13);text-shadow:0 0 18px rgba(120,190,255,.18);pointer-events:none;white-space:nowrap}
+color:rgba(255,255,255,.13);text-shadow:0 0 18px rgba(120,190,255,.18);pointer-events:none}
+#creditos162 .marca .ex{display:block;font-size:1.85em;line-height:.78;transform:scaleY(1.18);transform-origin:center}
+#creditos162 .marca .pal{display:flex;flex-direction:column;align-items:center;line-height:.86}
+#creditos162 .logoLock{display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;
+font:900 clamp(22px,3.2vw,36px)/0.86 Arial Black,Arial,sans-serif;letter-spacing:.03em}
+#creditos162 .logoLock .ex{font-size:1.9em;line-height:.76;transform:scaleY(1.16)}
+#creditos162 .logoLock .pal{display:flex;flex-direction:column;align-items:center}
+#creditos162 .logoLock .raya{display:flex;align-items:center;gap:6px;width:100%;margin:2px 0}
+#creditos162 .logoLock .raya i{flex:1;height:3px;background:#e8eef6;border-radius:2px}
+#creditos162 .logoLock .raya b{font-size:.55em;font-weight:900}
 #creditos162 .logoFijo{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:center;
 padding:10px 8px 18px;background:linear-gradient(180deg,rgba(2,8,24,.92) 0%,rgba(2,8,24,.72) 62%,rgba(2,8,24,0) 100%)}
 #creditos162 .logoFijo img{display:block;width:min(78%,220px);height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
@@ -206,6 +216,9 @@ mask-image:linear-gradient(180deg,transparent 0,#000 92px,#000 100%)}
 border-left:2px solid rgba(255,255,255,.92);box-shadow:-8px 0 0 rgba(8,30,90,.25)}
 #creditos162.estilo-acierta_abismo .marca{display:none}
 #creditos162.estilo-acierta_abismo .logoFijo{background:linear-gradient(180deg,rgba(10,58,168,.96) 0%,rgba(16,78,196,.78) 64%,rgba(16,78,196,0) 100%)}
+#creditos162 .logoAbismo{display:none}
+#creditos162.estilo-acierta_abismo .logoAhora{display:none}
+#creditos162.estilo-acierta_abismo .logoAbismo{display:flex}
 #creditos162.estilo-acierta_abismo .ventana{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 96px,#000 100%);
 mask-image:linear-gradient(180deg,transparent 0,#000 96px,#000 100%)}
 #creditos162.estilo-acierta_abismo .rollo{padding-top:112px;text-align:center}
@@ -246,7 +259,7 @@ user-select:text;-webkit-user-select:text;touch-action:manipulation}
     root = document.createElement('div');
     root.id = 'creditos162';
     root.hidden = true;
-    root.innerHTML = '<div class="panel"><div class="marca">¡AHORA<br>CAIGO!</div><div class="logoFijo"><img src="logo.png" alt="¡Ahora Caigo!"></div><div class="ventana"><div class="rollo"></div></div><div class="cierreFijo"><img src="logo.png" alt=""><div></div></div></div><div class="tarjetas"><div class="tarjeta t1"></div><div class="tarjeta t2"></div></div><div class="circulos"><i></i><i></i><i></i><i></i></div><div class="pildora">© 2026</div><button type="button" class="saltar">Toca para saltar ⏭</button>';
+    root.innerHTML = '<div class="panel"><div class="marca"><span class="ex">¡</span><span class="pal"><span>AHORA</span><span>CAIGO</span></span><span class="ex">!</span></div><div class="logoFijo"><img class="logoAhora" src="logo.png" alt="¡Ahora Caigo!"><div class="logoLock logoAbismo" hidden><span class="ex">¡</span><span class="pal"><span>ACIERTA</span><span class="raya"><i></i><b>o</b><i></i></span><span>ABISMO</span></span><span class="ex">!</span></div></div><div class="ventana"><div class="rollo"></div></div><div class="cierreFijo"><img src="logo.png" alt=""><div></div></div></div><div class="tarjetas"><div class="tarjeta t1"></div><div class="tarjeta t2"></div></div><div class="circulos"><i></i><i></i><i></i><i></i></div><div class="pildora">© 2026</div><button type="button" class="saltar">Toca para saltar ⏭</button>';
     root.querySelector('.saltar').onclick = (ev) => { ev.stopPropagation(); saltar(); };
     document.body.appendChild(root);
     return root;

@@ -38,12 +38,20 @@
     return etapaId() === '2021' ? 'blanca' : 'origami';
   }
 
+  // Logo real de Antena 3 (3 pétalos curvados): el mismo PNG blanco que ya trae el APK (aps/logos/antena3_blanco_v2.png).
+  const LOGO_A3 = 'assets/mosca/antena3_blanco.png';
   function logoPaths(fill) {
-    return `
-      <polygon points="50,6 8,82 28,82 50,40" fill="${fill[0]}"/>
-      <polygon points="50,6 92,82 72,82 50,40" fill="${fill[1]}"/>
-      <polygon points="8,82 92,82 77,67 23,67" fill="${fill[2]}"/>`;
+    const f = fill || ['#fff', '#fff', '#fff'];
+    const url = new URL(LOGO_A3, document.baseURI).href;
+    const m = 'style="mask-image:url(\'' + url + '\');-webkit-mask-image:url(\'' + url + '\');mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat"';
+    return '<g ' + m + '>' +
+      '<rect x="-5" y="-5" width="55" height="68" fill="' + f[0] + '"/>' +
+      '<rect x="50" y="-5" width="55" height="68" fill="' + f[1] + '"/>' +
+      '<rect x="-5" y="63" width="110" height="30" fill="' + f[2] + '"/>' +
+      '</g>';
   }
+
+  function logoUrl() { return new URL(LOGO_A3, document.baseURI).href; }
 
   function css() {
     if (document.getElementById('mosca162css')) return;
@@ -143,16 +151,16 @@ border:2px solid #5f8fdf;border-radius:12px;padding:7px 8px}
     const blanca = logoPaths(['#fff', '#fff', '#fff']);
     return `
       <div class="pieza pieza-tricolor">
-        <svg viewBox="0 0 100 90" aria-hidden="true">
+        <svg viewBox="0 0 100 87" aria-hidden="true">
           <defs>
             <linearGradient id="a3izq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#ffb000"/></linearGradient>
             <linearGradient id="a3der" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a1a"/><stop offset="1" stop-color="#f07800"/></linearGradient>
             <linearGradient id="a3baj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef6a12"/><stop offset="1" stop-color="#d44500"/></linearGradient>
-            <clipPath id="a3clipTri"><polygon points="50,6 8,82 28,82 50,40"/><polygon points="50,6 92,82 72,82 50,40"/><polygon points="8,82 92,82 77,67 23,67"/></clipPath>
+            <mask id="a3clipTri" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="87"><image href="${logoUrl()}" x="0" y="0" width="100" height="87" preserveAspectRatio="none"/></mask>
             <linearGradient id="a3shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,0)"/><stop offset=".42" stop-color="rgba(255,255,255,.2)"/><stop offset=".5" stop-color="#fff"/><stop offset=".58" stop-color="rgba(255,255,255,.2)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
           </defs>
           ${tri}
-          <g clip-path="url(#a3clipTri)" class="brillo"><rect class="barra" x="-36" y="-8" width="18" height="110" fill="url(#a3shine)"/></g>
+          <g mask="url(#a3clipTri)" class="brillo"><rect class="barra" x="-36" y="-8" width="18" height="110" fill="url(#a3shine)"/></g>
         </svg>
       </div>
       <div class="pieza pieza-origami">
@@ -164,18 +172,14 @@ border:2px solid #5f8fdf;border-radius:12px;padding:7px 8px}
             <polygon class="pliegue p2" points="38,4 74,12 68,30 34,24" fill="#ff9a18"/>
             <polygon class="pliegue p3" points="4,28 34,24 68,30 40,52 10,46" fill="#ef6a00"/>
           </svg>
-          <svg class="cristal" viewBox="0 0 100 90" aria-hidden="true">
+          <svg class="cristal" viewBox="0 0 100 87" aria-hidden="true">
             <defs>
-              <clipPath id="a3clipCri"><polygon points="50,6 8,82 28,82 50,40"/><polygon points="50,6 92,82 72,82 50,40"/><polygon points="8,82 92,82 77,67 23,67"/></clipPath>
+              <mask id="a3clipCri" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="87"><image href="${logoUrl()}" x="0" y="0" width="100" height="87" preserveAspectRatio="none"/></mask>
               <linearGradient id="a3shine2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,0)"/><stop offset=".5" stop-color="rgba(255,255,255,.92)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
               <linearGradient id="a3hielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
             </defs>
             <g class="vidrio">${cristal}</g>
-            <polygon points="50,8 18,70 30,70 50,36" fill="url(#a3hielo)" opacity=".55"/>
-            <polygon points="50,6 8,82 28,82 50,40" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1.5"/>
-            <polygon points="50,6 92,82 72,82 50,40" fill="none" stroke="rgba(255,236,190,.48)" stroke-width="1.3"/>
-            <polygon points="8,82 92,82 77,67 23,67" fill="none" stroke="rgba(255,210,140,.4)" stroke-width="1.2"/>
-            <g clip-path="url(#a3clipCri)" class="brillo"><rect class="barra" x="10" y="-20" width="16" height="140" fill="url(#a3shine2)"/></g>
+            <g mask="url(#a3clipCri)" class="brillo"><rect class="barra" x="10" y="-20" width="16" height="140" fill="url(#a3shine2)"/></g>
           </svg>
         </div>
       </div>
@@ -188,7 +192,7 @@ border:2px solid #5f8fdf;border-radius:12px;padding:7px 8px}
           </div>
         </div>
         <div class="blanca-logo">
-          <svg viewBox="0 0 100 90" aria-hidden="true">${blanca}</svg>
+          <svg viewBox="0 0 100 87" aria-hidden="true">${blanca}</svg>
           <div class="edad-mini">TP</div>
         </div>
       </div>`;

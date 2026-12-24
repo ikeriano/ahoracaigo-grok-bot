@@ -47,7 +47,7 @@
   async function di(c, texto, quien, ms) {
     const hud = hudOf(c);
     const e = engOf(c);
-    const nombre = quien || 'Arturo Valls';
+    const nombre = quien || ((window.__presentador162 && window.__presentador162.nombre()) || 'Arturo Valls');
     const pinta = () => {
       const b = bubble();
       if (!b) return;
@@ -57,7 +57,13 @@
     };
     try {
       pinta();
-      if (hud && hud.say) await hud.say(texto, ms || 2800, e && e.host && e.host.head, nombre);
+      const adrian = /adri[aá]n/i.test(nombre);
+      if (adrian && window.__presentador162 && window.__presentador162.habla) {
+        if (hud && hud.say) hud.say(texto, ms || 2800, e && e.host && e.host.head, nombre, { voice: false });
+        const r = window.__presentador162.habla(texto, nombre);
+        if (r && r.done) await r.done;
+        else await wait(ms || 2400);
+      } else if (hud && hud.say) await hud.say(texto, ms || 2800, e && e.host && e.host.head, nombre);
       else await wait(ms || 2400);
     } catch (x) { pinta(); await wait(ms || 1800); }
   }
@@ -95,33 +101,34 @@
     const e = engOf(c);
     try { e && e.setAudienceVisible && e.setAudienceVisible(true); } catch (x) { }
     publico('ovacion', 5.5);
-    lower(es2021() ? 'Arturo Valls' : 'ARTURO VALLS · ¡AHORA CAIGO!', es2021() ? 'PRESENTADOR' : '');
+    const hostNom = (window.__presentador162 && window.__presentador162.nombre()) || 'Arturo Valls';
+    lower(es2021() ? hostNom : (hostNom.toUpperCase() + ' · ¡AHORA CAIGO!'), es2021() ? 'PRESENTADOR' : '');
     camHost(c);
-    await di(c, 'Gracias, gracias, gracias, gracias. Muy bien. Así me gusta.', 'Arturo Valls', 2800);
+    await di(c, 'Gracias, gracias, gracias, gracias. Muy bien. Así me gusta.', hostNom, 2800);
     publico('aplauso', 2.2);
     if (es2021()) {
       camPublico(c);
-      await di(c, 'Hoy me he metido entre el público. ¡Productos de la mejor calidad! ¿Quién me compra el aguacate de mi huerto?', 'Arturo Valls', 3400);
+      await di(c, 'Hoy me he metido entre el público. ¡Productos de la mejor calidad! ¿Quién me compra el aguacate de mi huerto?', hostNom, 3400);
       publico('risas', 2);
-      await di(c, 'Te lo dejo a cinco. ¡A tope con la fruta! Esto es oro.', 'Arturo Valls', 2800);
+      await di(c, 'Te lo dejo a cinco. ¡A tope con la fruta! Esto es oro.', hostNom, 2800);
       publico('risas', 1.8);
       await wait(400);
       publico('aplauso', 2.4);
-      await di(c, 'Bueno, ya está bien de mercado. ¡Al plató, que empieza el programa!', 'Arturo Valls', 2800);
+      await di(c, 'Bueno, ya está bien de mercado. ¡Al plató, que empieza el programa!', hostNom, 2800);
     } else {
       camPublico(c);
-      await di(c, 'Hoy me he traído a mis haters… para metérmelos en el bolsillo.', 'Arturo Valls', 3000);
+      await di(c, 'Hoy me he traído a mis haters… para metérmelos en el bolsillo.', hostNom, 3000);
       publico('risas', 2);
-      await di(c, '¿Qué dice el de la tercera fila? ¿Que soy un farsante? Ferrán, por favor.', 'Arturo Valls', 3000);
+      await di(c, '¿Qué dice el de la tercera fila? ¿Que soy un farsante? Ferrán, por favor.', hostNom, 3000);
       publico('risas', 1.8);
-      await di(c, 'Si hoy sale bien, os invito a una mariscada. Y si sale muy bien… ¡nos vamos todos al bingo!', 'Arturo Valls', 3400);
+      await di(c, 'Si hoy sale bien, os invito a una mariscada. Y si sale muy bien… ¡nos vamos todos al bingo!', hostNom, 3400);
       publico('ovacion', 4.5);
     }
     camHost(c);
-    await di(c, 'Ahora sí, amigos… que pasen nuestros concursantes. ¡Vamos!', 'Arturo Valls', 2800);
+    await di(c, 'Ahora sí, amigos… que pasen nuestros concursantes. ¡Vamos!', hostNom, 2800);
     publico('aplauso', 2.6);
     try { W.__mosca162 && W.__mosca162.pulso(); } catch (x) { }
-    await di(c, '¡Perri! ¿Nos echas una patita con la cámara? Saluda al público.', 'Arturo Valls', 2600);
+    await di(c, '¡Perri! ¿Nos echas una patita con la cámara? Saluda al público.', hostNom, 2600);
     try { W.__plato162 && W.__plato162.saluda(true); } catch (x) { }
     publico('risas', 1.6);
     await wait(900);
@@ -134,7 +141,8 @@
     const central = (api() && api().Pe && api().Pe.central) || 'el concursante central';
     camHost(c);
     publico('aplauso', 2);
-    await di(c, 'Mireia, cuando quieras. Preséntanos al concursante del centro.', 'Arturo Valls', 2600);
+    const hostNom = (window.__presentador162 && window.__presentador162.nombre()) || 'Arturo Valls';
+    await di(c, 'Mireia, cuando quieras. Preséntanos al concursante del centro.', hostNom, 2600);
     lower('Mireia', es2021() ? 'COPRESENTADORA' : '');
     if (central && central !== 'el concursante central') lower(central, es2021() ? 'CONCURSANTE CENTRAL' : '');
     if (es2021()) {
@@ -150,9 +158,9 @@
       await di(c, '¿Y alguna afición? ¿Nos enseñas algo?', 'Mireia', 2400);
       publico('aplauso', 2.4);
     }
-    await di(c, 'Gracias, Mireia. Hasta ahora.', 'Arturo Valls', 2200);
+    await di(c, 'Gracias, Mireia. Hasta ahora.', hostNom, 2200);
     publico('aplauso', 2.8);
-    await di(c, 'Mucha suerte. ¡Ahora caigo!', 'Arturo Valls', 2200);
+    await di(c, 'Mucha suerte. ¡Ahora caigo!', hostNom, 2200);
     publico('aplauso', 2.4);
   }
 
@@ -161,7 +169,8 @@
     const lado = Math.random() < 0.55 ? 'blanca' : 'negra';
     camPublico(c);
     publico('aplauso', 1.6);
-    await di(c, '¿Qué dice la gurú? ¿Huella blanca o huella negra?', 'Arturo Valls', 2600);
+    const hostNom = (window.__presentador162 && window.__presentador162.nombre()) || 'Arturo Valls';
+    await di(c, '¿Qué dice la gurú? ¿Huella blanca o huella negra?', hostNom, 2600);
     await di(c, lado === 'blanca' ? '¡Blanca, cien por cien! ¡Blanca!' : '¡Negra! Yo iría a la negra.', 'Gurú del público', 2400);
     publico('risas', 1.4);
     W.__fiel161Guru = lado;
@@ -223,9 +232,13 @@
       visto.fin = Date.now();
       publico('ovacion', 6);
     }
-    // Sustituye el nombre en bocadillos por si algún texto interno se escapa
-    if (b && /Adrián/.test(b.innerText || '')) {
-      b.querySelectorAll('b,span').forEach((n) => { n.textContent = n.textContent.replace(/Adrián Vega/g, 'Arturo Valls').replace(/Adrián/g, 'Arturo'); });
+    // El nombre del presentador lo marca la opción de Ajustes (Arturo por defecto, Adrián si se elige).
+    const hostNom = (window.__presentador162 && window.__presentador162.nombre()) || 'Arturo Valls';
+    if (b && hostNom === 'Arturo Valls' && /Adrián Vega/.test(b.innerText || '')) {
+      b.querySelectorAll('b,span').forEach((n) => { n.textContent = n.textContent.replace(/Adrián Vega/g, 'Arturo Valls'); });
+    }
+    if (b && hostNom === 'Adrián Vega' && /Arturo Valls/.test(b.innerText || '') && !/Don Arturo/.test(b.innerText || '')) {
+      b.querySelectorAll('b').forEach((n) => { n.textContent = n.textContent.replace(/Arturo Valls/g, 'Adrián Vega'); });
     }
   }
 
