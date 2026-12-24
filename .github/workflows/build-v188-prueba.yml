@@ -1,0 +1,380 @@
+name: APK v1.88 Prueba (paquete aparte)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-v188-prueba.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-prueba:
+    name: Compilar, firmar y publicar APK de prueba
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Liberar espacio en disco
+        run: |
+          set -euo pipefail
+          echo "Espacio antes de limpiar:"
+          df -h
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/ndk \
+            /usr/local/share/boost /usr/share/swift /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/powershell /usr/share/miniconda /opt/az \
+            /usr/local/julia* /usr/local/share/chromium || true
+          echo "Espacio después de limpiar:"
+          df -h
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Verificar Java 17
+        run: |
+          set -euo pipefail
+          java -version
+          javac -version
+          java -version 2>&1 | grep -Eq 'version "17'
+
+      - name: Android SDK (platform 34 y build-tools 34.0.0)
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK"
+          test -d "$SDK"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          SDKMANAGER=""
+          for c in \
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+            "$SDK/cmdline-tools/bin/sdkmanager" \
+            "$SDK/tools/bin/sdkmanager"
+          do
+            if [ -x "$c" ]; then SDKMANAGER="$c"; break; fi
+          done
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager || true)"
+          fi
+          test -n "$SDKMANAGER"
+          echo "sdkmanager=$SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK" "platforms;android-34" "build-tools;34.0.0"
+          test -d "$SDK/platforms/android-34"
+          test -x "$SDK/build-tools/34.0.0/zipalign"
+          test -x "$SDK/build-tools/34.0.0/apksigner"
+          test -x "$SDK/build-tools/34.0.0/aapt2"
+          "$SDK/build-tools/34.0.0/aapt2" version
+          df -h
+
+      - name: Gradle 8.5
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+
+      - name: Medir assets web y montar proyecto Android limpio
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, shutil, subprocess
+          from pathlib import Path
+
+          repo = Path(os.environ["GITHUB_WORKSPACE"])
+          runner_temp = Path(os.environ["RUNNER_TEMP"])
+          proj = runner_temp / "ac-android"
+          www = proj / "app/src/main/assets/www"
+          if proj.exists():
+              shutil.rmtree(proj)
+          www.mkdir(parents=True)
+          (proj / "app/src/main/java/com/ikeriano/webjuego").mkdir(parents=True)
+          (proj / "app/src/main/res/mipmap-xxxhdpi").mkdir(parents=True)
+
+          items = [
+              "index.html", "js", "assets", "audio", "cabecera", "clasico", "online",
+              "sb3", "voz", "icon-192.png", "icon-512.png", "logo.png",
+              "logo_acierta_o_abismo.png", "logo_showtime_tv.jpg",
+              "manifest.webmanifest", "sw.js", "version.json",
+          ]
+          print("Tamaño de cada carpeta/archivo web (solo los que existan):")
+          total = 0
+          for item in items:
+              src = repo / item
+              if src.exists():
+                  subprocess.run(["du", "-sh", str(src)], check=True)
+                  out = subprocess.check_output(["du", "-sb", str(src)], text=True)
+                  total += int(out.split()[0])
+              else:
+                  print(f"AVISO: no existe {item} (se omite)")
+          print(f"Total aproximado de assets web: {total} bytes")
+          limite_aviso = int(1.85 * 1024 ** 3)
+          limite_release = 2 * 1024 ** 3
+          if total > limite_aviso:
+              print("AVISO: los assets superan 1.85 GiB; GitHub Releases limita cada archivo a 2 GiB.")
+          if total > limite_release:
+              raise SystemExit("ERROR: los assets superan 2 GiB y no cabrían en GitHub Releases.")
+
+          main_activity = repo / "codigo/android/MainActivity.java"
+          text = main_activity.read_text(encoding="utf-8")
+          if not text.startswith("package com.ikeriano.webjuego;"):
+              raise SystemExit("ERROR: MainActivity.java no declara package com.ikeriano.webjuego;")
+          shutil.copy2(main_activity, proj / "app/src/main/java/com/ikeriano/webjuego/MainActivity.java")
+          icon = repo / "icon-192.png"
+          if not icon.is_file():
+              raise SystemExit("ERROR: falta icon-192.png")
+          shutil.copy2(icon, proj / "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png")
+
+          for item in items:
+              src = repo / item
+              dst = www / item
+              if src.is_dir():
+                  shutil.copytree(src, dst)
+              elif src.is_file():
+                  shutil.copy2(src, dst)
+
+          print("www montado:")
+          subprocess.run(["du", "-sh", str(www)], check=True)
+          subprocess.run(["ls", "-la", str(www)], check=True)
+
+          sdk = os.environ["ANDROID_HOME"]
+          (proj / "settings.gradle").write_text(
+              """pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = 'ac-android'
+          include ':app'
+          """,
+              encoding="utf-8",
+          )
+          (proj / "build.gradle").write_text(
+              """plugins {
+              id 'com.android.application' version '8.2.2' apply false
+          }
+          """,
+              encoding="utf-8",
+          )
+          (proj / "gradle.properties").write_text(
+              """org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
+          org.gradle.daemon=false
+          android.useAndroidX=false
+          android.nonTransitiveRClass=true
+          """,
+              encoding="utf-8",
+          )
+          (proj / "local.properties").write_text(f"sdk.dir={sdk}\n", encoding="utf-8")
+          (proj / "app/build.gradle").write_text(
+              """plugins { id 'com.android.application' }
+
+          android {
+              namespace 'com.ikeriano.webjuego'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.ikeriano.ahoracaigo.gb.prueba'
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 92
+                  versionName '1.88-prueba'
+              }
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                  }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_1_8
+                  targetCompatibility JavaVersion.VERSION_1_8
+              }
+              androidResources { noCompress += ['mp3','mp4','webp','png'] }
+              lint { abortOnError false; checkReleaseBuilds false }
+          }
+          """,
+              encoding="utf-8",
+          )
+          (proj / "app/src/main/AndroidManifest.xml").write_text(
+              """<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission
+                  android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+                  android:maxSdkVersion="28" />
+              <application
+                  android:label="¡Ahora Caigo! 1.88 Prueba"
+                  android:icon="@mipmap/ic_launcher"
+                  android:hardwareAccelerated="true"
+                  android:usesCleartextTraffic="true"
+                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:screenOrientation="sensorLandscape"
+                      android:configChanges="orientation|screenSize|keyboardHidden|keyboard|uiMode|screenLayout|smallestScreenSize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          """,
+              encoding="utf-8",
+          )
+          print(f"Proyecto Android generado en {proj} (el repositorio no se ha modificado).")
+          PY
+          git status --porcelain
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "ERROR: el checkout del repositorio ha cambiado."
+            exit 1
+          fi
+
+      - name: Compilar assembleRelease (sin firmar)
+        run: |
+          set -euo pipefail
+          gradle -p "$RUNNER_TEMP/ac-android" assembleRelease --no-daemon --stacktrace
+          REL="$RUNNER_TEMP/ac-android/app/build/outputs/apk/release"
+          UNSIGNED=""
+          if [ -f "$REL/app-release-unsigned.apk" ]; then
+            UNSIGNED="$REL/app-release-unsigned.apk"
+          elif [ -f "$REL/app-release.apk" ]; then
+            UNSIGNED="$REL/app-release.apk"
+          else
+            echo "ERROR: no se encontró el APK release."
+            ls -la "$REL" || true
+            exit 1
+          fi
+          echo "APK sin firmar: $UNSIGNED"
+          ls -lh "$UNSIGNED"
+          echo "UNSIGNED_APK=$UNSIGNED" >> "$GITHUB_ENV"
+
+      - name: Alinear y firmar con clave efímera
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          KS="$RUNNER_TEMP/prueba.jks"
+          ALIGNED="$RUNNER_TEMP/AhoraCaigo-v1.88-Prueba-alineado.apk"
+          OUT="$RUNNER_TEMP/AhoraCaigo-v1.88-Prueba.apk"
+          trap 'rm -f "$KS"' EXIT
+
+          KS_PASS="$(openssl rand -hex 24)"
+          echo "::add-mask::${KS_PASS}"
+          export KS_PASS
+
+          "$BT/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED"
+
+          keytool -genkeypair \
+            -keystore "$KS" \
+            -alias prueba \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 3650 \
+            -storepass:env KS_PASS \
+            -keypass:env KS_PASS \
+            -dname "CN=AhoraCaigo Prueba, OU=Prueba, O=ikeriano, L=Madrid, ST=Madrid, C=ES" \
+            -noprompt
+
+          "$BT/apksigner" sign \
+            --ks "$KS" \
+            --ks-key-alias prueba \
+            --ks-pass env:KS_PASS \
+            --key-pass env:KS_PASS \
+            --v1-signing-enabled false \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$OUT" \
+            "$ALIGNED"
+
+          rm -f "$KS" "$ALIGNED"
+          unset KS_PASS
+          test ! -f "$RUNNER_TEMP/prueba.jks"
+          test -f "$OUT"
+          ls -lh "$OUT"
+          echo "APK_FIRMADO=$OUT" >> "$GITHUB_ENV"
+
+      - name: Verificar firma y paquete
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          APK="$APK_FIRMADO"
+          test -f "$APK"
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          BADGING="$("$BT/aapt2" dump badging "$APK")"
+          printf '%s\n' "$BADGING" | sed -n '1,20p'
+          printf '%s\n' "$BADGING" | grep -F "name='com.ikeriano.ahoracaigo.gb.prueba'"
+          printf '%s\n' "$BADGING" | grep -F "versionCode='92'"
+          printf '%s\n' "$BADGING" | grep -F "versionName='1.88-prueba'"
+          printf '%s\n' "$BADGING" | grep -F "¡Ahora Caigo! 1.88 Prueba"
+          BYTES="$(stat -c%s "$APK")"
+          echo "Tamaño del APK: $BYTES bytes"
+          if [ "$BYTES" -gt $((2 * 1024 * 1024 * 1024)) ]; then
+            echo "ERROR: el APK supera el límite de 2 GiB de GitHub Releases."
+            exit 1
+          fi
+          if [ "$BYTES" -gt $((185 * 1024 * 1024 * 1024 / 100)) ]; then
+            echo "AVISO: el APK supera 1.85 GiB."
+          fi
+
+      - name: Publicar prerelease v1.88-prueba
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APK="$APK_FIRMADO"
+          NOTES="$RUNNER_TEMP/release-notes-v188-prueba.md"
+          SHA="$(git rev-parse --short HEAD)"
+          python3 - "$NOTES" "$SHA" <<'PY'
+          import sys
+          notes, sha = sys.argv[1], sys.argv[2]
+          open(notes, "w", encoding="utf-8").write(f"""## ¡Ahora Caigo! v1.88 Prueba
+
+          APK de **prueba** generado automáticamente desde `main` (`{sha}`). Incluye todos los cambios de `main` en v1.88 (`49ce8c7`).
+
+          ### Instalación aparte
+          - Paquete: `com.ikeriano.ahoracaigo.gb.prueba`
+          - Convive con **v1.87 Oficial** (`com.ikeriano.ahoracaigo.gb`): no la sustituye, no la desinstala y no borra sus datos.
+          - Nombre en el lanzador: **¡Ahora Caigo! 1.88 Prueba**
+          - `versionCode` 92 · `versionName` 1.88-prueba
+
+          ### Firma
+          - Firmado con una **clave nueva de prueba**, efímera, generada solo para esta compilación.
+          - **No** se ha usado el keystore oficial `ikeriano-2026`.
+          - Firma APK v2 y v3 (sin v1).
+
+          ### Archivo
+          - `AhoraCaigo-v1.88-Prueba.apk`
+
+          Esta publicación es una **prerelease** de prueba. La versión oficial sigue siendo v1.87.
+          """)
+          PY
+
+          if gh release view v1.88-prueba >/dev/null 2>&1; then
+            echo "La release v1.88-prueba ya existe: se actualiza el APK y el texto."
+            gh release upload v1.88-prueba "$APK" --clobber
+            gh release edit v1.88-prueba \
+              --title "¡Ahora Caigo! v1.88 Prueba (instalación aparte)" \
+              --notes-file "$NOTES" \
+              --prerelease
+          else
+            gh release create v1.88-prueba "$APK" \
+              --prerelease \
+              --title "¡Ahora Caigo! v1.88 Prueba (instalación aparte)" \
+              --notes-file "$NOTES"
+          fi
+          gh release view v1.88-prueba
