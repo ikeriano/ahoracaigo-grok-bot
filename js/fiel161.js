@@ -24,10 +24,14 @@
       else if (ze && ze.aplauso) ze.aplauso(dur || 2.4, 0.7);
     } catch (x) { }
     try {
+      if (tipo === 'risas' && W.__publico188 && W.__publico188.risa) {
+        W.__publico188.risa(Math.max(2.5, dur || 3.2));
+        return;
+      }
       const a = e && e.audience;
-      if (a && a.react) {
-        const k = tipo === 'risas' ? 'aplauso' : tipo === 'vitores' ? 'vitores' : tipo === 'ovacion' ? 'ovacion' : tipo === 'ooh' || tipo === 'oohSuave' ? tipo : 'aplauso';
-        a.react(k, dur || (tipo === 'ovacion' ? 6 : tipo === 'risas' ? 1.8 : 3));
+      if (a && a.react && tipo !== 'risas') {
+        const k = tipo === 'vitores' ? 'vitores' : tipo === 'ovacion' ? 'ovacion' : tipo === 'ooh' || tipo === 'oohSuave' ? tipo : 'aplauso';
+        a.react(k, dur || (tipo === 'ovacion' ? 6 : 3));
       }
     } catch (x) { }
   }
@@ -102,7 +106,7 @@
     try { e && e.setAudienceVisible && e.setAudienceVisible(true); } catch (x) { }
     publico('ovacion', 5.5);
     const hostNom = (window.__presentador162 && window.__presentador162.nombre()) || 'Arturo Valls';
-    lower(es2021() ? hostNom : (hostNom.toUpperCase() + ' · ¡AHORA CAIGO!'), es2021() ? 'PRESENTADOR' : '');
+    lower(es2021() ? '¡ACIERTA O ABISMO!' : (hostNom.toUpperCase() + ' · ¡AHORA CAIGO!'), es2021() ? (hostNom + ' · YouTube · Showtime TV España') : '');
     camHost(c);
     await di(c, 'Gracias, gracias, gracias, gracias. Muy bien. Así me gusta.', hostNom, 2800);
     publico('aplauso', 2.2);

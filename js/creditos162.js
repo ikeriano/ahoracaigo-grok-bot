@@ -24,29 +24,18 @@
       'Equipo del programa',
       '',
       'REALIZACIÓN',
-      'Control de realización',
-      '',
-      'PRODUCCIÓN',
-      'Gestmusic',
-      '',
-      'MÚSICA',
-      'Eran Prion',
+      'Plató del programa',
       '',
       'AGRADECIMIENTOS',
       'Al público del plató',
       'A los concursantes',
       '',
-      'FORMATO ORIGINAL Y LICENCIA',
-      'Channel 10 Israel',
-      'July August Productions',
-      'Armoza Formats',
-      '',
       'JUEGO',
       'Creado por Iker'
     ].join('\n'),
-    homenaje: 'Homenaje a ¡Ahora Caigo!, el concurso de Antena 3. Juego de fans sin ánimo de lucro, creado por Iker. «¡Ahora Caigo!» es un formato de televisión de sus respectivos dueños; este juego no está afiliado a ninguna cadena.',
-    cierre1: 'Es una producción de:\nGESTMUSIC\nPARA ANTENA 3',
-    cierre2: '© ANTENA 3 DE TELEVISIÓN S.A.\nantena3.com'
+    homenaje: 'Juego de fans sin ánimo de lucro, creado por Iker. «¡Ahora Caigo!» es un formato de televisión de sus respectivos dueños; este juego no está afiliado a ninguna cadena.',
+    cierre1: '¡Ahora Caigo!\nHasta el próximo programa',
+    cierre2: 'Juego de fans\nCreado por Iker'
   };
 
   let root = null, raf = 0, token = 0, reproduciendo = false, origen = '', pausa = false;
@@ -494,6 +483,10 @@ user-select:text;-webkit-user-select:text;touch-action:manipulation}
   }
 
   function arrancarPrograma() {
+    if (W.__creditos188 && W.__creditos188.play) {
+      W.__creditos188.play({ origen: 'programa' });
+      return;
+    }
     if (reproduciendo && origen === 'programa') return;
     play({ origen: 'programa', estilo: estiloLeido(), datos: datosLeidos() });
   }

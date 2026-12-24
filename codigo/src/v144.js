@@ -310,7 +310,7 @@ async function verde144(kind, eng, hud, op = {}) {
 }
 
 // ---------------- LO MEJOR DE ¡AHORA CAIGO! (Il meglio di Caduta Libera) ----------------
-const it144 = () => { try { return localStorage.getItem('ac_lang') === 'it' || /^it/i.test(navigator.language || ''); } catch (e) { return false; } };
+const it144 = () => false; // v1.88: todo el juego, en español de España
 // Vídeos de Iker («Recreaciones e historias»). Los cortos van dentro de la app (videos/); los largos se ven por internet
 // desde la web de GitHub Pages del juego (para que el APK no crezca demasiado).
 const PAGES144 = 'https://ikeriano.github.io/ahoracaigo-grok-bot/videos/';

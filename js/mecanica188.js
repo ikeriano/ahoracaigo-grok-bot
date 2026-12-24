@@ -136,18 +136,19 @@
   }
 
   function textoMoneda(v) {
-    if (v === 'vida') return 'COMODÍN\nEXTRA';
-    if (v === 'vida2') return 'DOBLE\nCOMODÍN';
-    if (v === 'mitad') return '÷ 2';
-    if (v === 'doble') return '× 2';
-    if (v === 'cero') return 'LO\nPIERDES\nTODO';
-    if (v === 'x5') return '× 5';
-    if (v === 'oro') return 'HUELLA\nDE ORO';
+    const t = String(v || '');
+    if (v === 'vida' || /comodín extra|vida extra/i.test(t)) return 'COMODÍN\nEXTRA';
+    if (v === 'vida2' || /doble comod/i.test(t)) return 'DOBLE\nCOMODÍN';
+    if (v === 'mitad' || /mitad|÷\s*2/i.test(t)) return '÷ 2';
+    if (v === 'doble' || /×\s*2|\bx2\b/i.test(t)) return '× 2';
+    if (v === 'cero' || /pierdes todo/i.test(t)) return 'LO\nPIERDES\nTODO';
+    if (v === 'x5' || /×\s*5|x5/i.test(t)) return '× 5';
+    if (v === 'oro' || /huella de oro/i.test(t)) return 'HUELLA\nDE ORO';
     if (v === 'final15') return '+15 s';
-    if (v === '+1' || v === '1') return '1 €';
-    const n = +String(v).replace(/[^\d]/g, '');
+    if (v === '+1' || v === '1' || /^1\s*€$/.test(t)) return '1 €';
+    const n = +t.replace(/[^\d]/g, '');
     if (n) return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    return String(v || '');
+    return t;
   }
 
   function esGrande(v) {
