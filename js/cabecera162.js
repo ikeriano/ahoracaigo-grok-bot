@@ -818,8 +818,13 @@
     const piezas = construir(T, scene, estilo);
     let audio = null;
     try {
-      audio = new Audio('cabecera/cabecera3d.mp3');
-      audio.volume = 0.7;
+      let fuente = 'cabecera/cabecera3d.mp3';
+      try { if (W.__sintonias && W.__sintonias.introUrl) fuente = W.__sintonias.introUrl(estilo); } catch (e) { }
+      try { if (W.__sintonias && W.__sintonias.antesDeIntro) W.__sintonias.antesDeIntro(); } catch (e) { }
+      audio = new Audio(fuente);
+      let vol = 0.7;
+      try { const o = JSON.parse(localStorage.getItem('ac3d_opts') || '{}'); vol = o.music === false ? 0 : 0.75 * (o.musicVol == null ? 0.8 : o.musicVol); } catch (e) { }
+      audio.volume = Math.max(0, Math.min(1, vol));
       const playing = audio.play();
       if (playing && playing.catch) playing.catch(() => { audio = null; });
     } catch (e) { audio = null; }
