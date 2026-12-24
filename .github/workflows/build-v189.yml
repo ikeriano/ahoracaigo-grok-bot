@@ -83,32 +83,89 @@ jobs:
             --pattern "AhoraCaigo-v1.87-Oficial.apk" --dir "$RUNNER_TEMP/base187"
           ls -lh "$RUNNER_TEMP/base187/AhoraCaigo-v1.87-Oficial.apk"
 
-      - name: Extraer v1.87 íntegra (piper/ y voz/ incluidos) y aplicar overlay189
+      - name: Extraer v1.87 íntegra (piper/ y voz/ incluidos) y aplicar archivos v1.89
         run: |
           set -euo pipefail
-          test -d overlay189
           WWW="$RUNNER_TEMP/www189"
           rm -rf "$WWW" "$RUNNER_TEMP/base187/unzip"
           mkdir -p "$WWW"
           unzip -q "$RUNNER_TEMP/base187/AhoraCaigo-v1.87-Oficial.apk" "assets/www/*" -d "$RUNNER_TEMP/base187/unzip"
           cp -a "$RUNNER_TEMP/base187/unzip/assets/www/." "$WWW/"
+          rm -rf "$RUNNER_TEMP/base187/unzip" "$RUNNER_TEMP/base187/AhoraCaigo-v1.87-Oficial.apk"
           PIPER_ANTES="$(find "$WWW/piper" -type f | wc -l)"
           VOZ_ANTES="$(find "$WWW/voz" -type f | wc -l)"
           echo "v1.87: piper=$PIPER_ANTES archivos, voz=$VOZ_ANTES archivos"
           test "$PIPER_ANTES" -gt 0
           test "$VOZ_ANTES" -gt 0
-          # El overlay no debe traer piper/ ni voz/ parciales
-          if [ -e overlay189/piper ] || [ -e overlay189/voz ]; then
-            echo "ERROR: overlay189 contiene piper/ o voz/; no se permite sobrescribir las voces de v1.87."
-            exit 1
-          fi
-          cp -a overlay189/. "$WWW/"
-          rm -rf "$WWW/.github" "$WWW/BUILD_PLAN.md"
+          # Aplicar exactamente los 52 archivos web de v1.89 desde la raíz del repo
+          # sin tocar piper/ ni voz/ de v1.87 ni copiar carpetas no web del repo.
+          FILES=(
+            "assets/app.css"
+            "assets/especiales189/10_anos.jpg"
+            "assets/especiales189/300_suscriptores_brillo.png"
+            "assets/especiales189/300_suscriptores_plato.png"
+            "assets/especiales189/ahora_caigo_nuevo.png"
+            "assets/especiales189/bajo_el_mar.jpg"
+            "assets/especiales189/caduta_libera_campione_edition.png"
+            "assets/especiales189/campeon_edition_ikeriano_azul.png"
+            "assets/especiales189/campeon_edition_ikeriano_morado.png"
+            "assets/especiales189/campeon_edition_plata.png"
+            "assets/especiales189/circo.jpg"
+            "assets/especiales189/el_western.jpg"
+            "assets/especiales189/especial_el_cazador.png"
+            "assets/especiales189/especial_la_caza.png"
+            "assets/especiales189/especial_the_chase.png"
+            "assets/especiales189/invasion_alienigena.jpg"
+            "assets/especiales189/mitologia.jpg"
+            "assets/especiales189/ya_caigo.png"
+            "assets/fonts/BarlowCondensed-Bold.ttf"
+            "assets/fonts/BarlowCondensed-SemiBold.ttf"
+            "audio/sintonias/ultimos_10s.mp3"
+            "index.html"
+            "js/antenaplaystation189.js"
+            "js/app.js"
+            "js/cabecera162.js"
+            "js/chistes188.js"
+            "js/creditos162.js"
+            "js/creditos188.js"
+            "js/duelo188.js"
+            "js/emision172.js"
+            "js/especiales189.js"
+            "js/fiel161.js"
+            "js/historia176.js"
+            "js/huellas162.js"
+            "js/mecanica188.js"
+            "js/mosca162.js"
+            "js/pantalla188.js"
+            "js/plato176.js"
+            "js/plato_roblox178.js"
+            "js/platos177.js"
+            "js/presentador162.js"
+            "js/publicidad189.js"
+            "js/publico188.js"
+            "js/reloj188.js"
+            "js/sintonias162.js"
+            "js/ultimos10_188.js"
+            "js/v179_patch.js"
+            "js/v183_chat_video.js"
+            "logo_acierta_o_abismo.png"
+            "logo_showtime_tv.jpg"
+            "sw.js"
+            "version.json"
+          )
+          for f in "${FILES[@]}"; do
+            test -f "$f" || { echo "ERROR: falta $f en el repo"; exit 1; }
+            case "$f" in
+              piper/*|voz/*) echo "ERROR: $f no debe sobrescribir voces"; exit 1 ;;
+            esac
+            cp -a --parents "$f" "$WWW/"
+          done
+          echo "Aplicados ${#FILES[@]} archivos web de v1.89"
           PIPER_DESPUES="$(find "$WWW/piper" -type f | wc -l)"
           VOZ_DESPUES="$(find "$WWW/voz" -type f | wc -l)"
           test "$PIPER_ANTES" = "$PIPER_DESPUES"
           test "$VOZ_ANTES" = "$VOZ_DESPUES"
-          echo "Tras overlay189: piper=$PIPER_DESPUES, voz=$VOZ_DESPUES (intactos)"
+          echo "Tras v1.89: piper=$PIPER_DESPUES, voz=$VOZ_DESPUES (intactos)"
           du -sh "$WWW"
           echo "WWW189=$WWW" >> "$GITHUB_ENV"
 
@@ -124,6 +181,7 @@ jobs:
           test "$N" -ge 12
           mkdir -p "$WWW189/videos"
           cp -a "$RUNNER_TEMP/ghp/videos/." "$WWW189/videos/"
+          rm -rf "$RUNNER_TEMP/ghp"
 
       - name: Montar proyecto Android limpio (sin carpeta android/ del repo)
         run: |
@@ -162,6 +220,7 @@ jobs:
               icon = repo / "icon-192.png"
           shutil.copy2(icon, proj / "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png")
           shutil.copytree(www_src, www, dirs_exist_ok=True)
+          shutil.rmtree(www_src)
 
           app_id = os.environ["APP_ID"]
           label = os.environ["APP_LABEL"]
@@ -269,10 +328,11 @@ jobs:
           ALLOW_EPHEMERAL: ${{ inputs.allow_ephemeral_signing }}
         run: |
           set -euo pipefail
-          KS="$RUNNER_TEMP/firma189.jks"
+          KS="$RUNNER_TEMP/firma189.p12"
           if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$KS"
             echo "::add-mask::$KEYSTORE_PASS"
+            echo "::add-mask::$KEY_PASS"
             echo "SIGN_MODE=fija" >> "$GITHUB_ENV"
           elif [ "$ALLOW_EPHEMERAL" = "true" ]; then
             KEYSTORE_PASS="$(openssl rand -hex 24)"; KEY_PASS="$KEYSTORE_PASS"; KEY_ALIAS=prueba189
@@ -300,6 +360,7 @@ jobs:
           ALIGNED="$RUNNER_TEMP/alineado.apk"
           OUT="$RUNNER_TEMP/$APK_OUT_NAME"
           "$BT/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED"
+          rm -f "$UNSIGNED_APK"
           "$BT/apksigner" sign --ks "$SIGN_KEYSTORE" --ks-key-alias "$SIGN_ALIAS" \
             --ks-pass env:SIGN_PASS --key-pass env:SIGN_KEYPASS \
             --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
@@ -345,5 +406,5 @@ jobs:
           else
             gh release create v1.89 "$APK" \
               --title "¡Ahora Caigo! v1.89 Oficial" \
-              --notes "Base v1.87 Oficial íntegra (piper/ y voz/ incluidos) + overlay189 + 12 vídeos HD de gh-pages. Paquete com.ikeriano.ahoracaigo.gb, versionCode 93, versionName 1.89. Firma nueva fija (Secrets). Firma usada: $SIGN_MODE. Aviso: la primera instalación de esta v1.89 con la firma nueva puede requerir desinstalar la v1.87 una sola vez."
+              --notes "Base v1.87 Oficial íntegra (piper/ y voz/ incluidos) + archivos v1.89 + 12 vídeos HD de gh-pages. Paquete com.ikeriano.ahoracaigo.gb, versionCode 93, versionName 1.89. Firma nueva fija (Secrets). Firma usada: $SIGN_MODE. Aviso: la primera instalación de esta v1.89 con la firma nueva puede requerir desinstalar la v1.87 una sola vez."
           fi
