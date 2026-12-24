@@ -12,12 +12,7 @@
   const three = () => (api() && api().T) || W.THREE || null;
   const eng = () => (api() && api().Oe) || W.Xe || W.__eng || null;
 
-  function eraSegunda() {
-    try { return (localStorage.getItem('ac_etapa') || '2021') === '2021'; } catch (e) { return true; }
-  }
   function hostId() {
-    // La segunda era (2025, ¡Acierta o Abismo!) la presenta Adrián Vega.
-    if (eraSegunda()) return 'adrian';
     try {
       const v = localStorage.getItem(KEY);
       if (v === 'adrian' || v === 'adrianvega') return 'adrian';
@@ -211,11 +206,9 @@
     box.querySelectorAll('button[data-host]').forEach((b) => b.classList.toggle('sel', b.dataset.host === id));
     const nota = document.getElementById('optHost162nota');
     if (nota) {
-      nota.textContent = eraSegunda()
-        ? 'Segunda era (2025): Adrián Vega presenta ¡Acierta o Abismo!, versión virtual emitida en YouTube en el canal Showtime TV España.'
-        : (id === 'adrian'
-          ? 'Adrián Vega. Camisa blanca arremangada, tirantes, pantalón negro y gafas. Voz de siempre de Adrián.'
-          : 'Arturo Valls. Presentador de la versión de televisión, con su voz de siempre.');
+      nota.textContent = id === 'adrian'
+        ? 'Adrián Vega · Showtime TV España / ¡Acierta o Abismo! Camisa blanca arremangada, tirantes, pantalón negro y gafas. Voz de siempre de Adrián.'
+        : 'Arturo Valls · Antena 3. Presentador por defecto, con su voz de siempre.';
     }
   }
 

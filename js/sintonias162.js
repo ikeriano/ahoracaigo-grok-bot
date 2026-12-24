@@ -66,7 +66,7 @@
   function conectar(a) {
     const k = motor();
     if (!k || conectados.has(a)) return;
-    if (location.protocol === 'file:') return; // en file:// el MediaElementSource puede quedar mudo
+    return; // v1.87: siempre directo por a.volume (WebView Android: MediaElementSource puede quedar mudo si ctx está suspendido)
     try { k.ctx.createMediaElementSource(a).connect(k.music); conectados.add(a); } catch (e) { }
   }
 

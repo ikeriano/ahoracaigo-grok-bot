@@ -255,8 +255,12 @@
 
   let logoImg = null;
   let logoSrc = '';
+  // v1.89: «¡Acierta o Abismo!» solo en la era 2025 (Adrián Vega / Showtime TV España).
+  const esAdrian = () => { try { const v = localStorage.getItem('ac_host162'); return v === 'adrian' || v === 'adrianvega'; } catch (e) { return false; } };
+  const temaEspecial = () => { try { const e = eng(); const t = e && e.theme; return !!(t && t.id && t.id !== 'normal'); } catch (x) { return false; } };
+  const abismo = () => es2021() && esAdrian() && !temaEspecial();
   function logoArchivo() {
-    return es2021() ? 'logo_acierta_o_abismo.png' : 'logo.png';
+    return abismo() ? 'logo_acierta_o_abismo.png' : 'logo.png';
   }
   function logoListo() {
     const src = logoArchivo();
@@ -286,7 +290,7 @@
       const w = 520, h = 520 * (img.naturalHeight / img.naturalWidth);
       g.drawImage(img, -w / 2, -h / 2, w, h);
     } else {
-      metal(es2021() ? '¡ACIERTA O ABISMO!' : '¡AHORA CAIGO!', 0, 0, es2021() ? 56 : 78);
+      metal(abismo() ? '¡ACIERTA O ABISMO!' : '¡AHORA CAIGO!', 0, 0, abismo() ? 56 : 78);
     }
     g.restore();
   }
@@ -510,9 +514,45 @@
   pinta.quedan = 8; pinta.titulo = false; pinta.numero = false;
 
   // El plató reescribe el mapa del videowall en cada fotograma: fijamos el nuestro.
+  // v1.89: en el menú y la portada se respeta el logo original del plató (¡AHORA CAIGO! plateado
+  // sobre azul, como en la v1.87). El grafismo 1.88 solo manda durante la partida.
+  const matsFijos = new Set();
+  let enMenuAhora = true;
+  function enMenuOPortada() {
+    try {
+      const menu = document.getElementById('menu');
+      if (menu && !menu.classList.contains('hidden')) return true;
+      const t = document.querySelector('.title');
+      if (t && t.isConnected && getComputedStyle(t).display !== 'none') return true;
+    } catch (e) { }
+    return false;
+  }
+  function liberaMapas() {
+    matsFijos.forEach((mat) => {
+      try {
+        if (!mat.userData || mat.userData.mapaOrig188 === undefined) return;
+        const orig = mat.userData.mapaOrig188;
+        delete mat.userData.mapaFijo188;
+        delete mat.userData.mapaOrig188;
+        delete mat.map;
+        mat.map = orig;
+        mat.needsUpdate = true;
+      } catch (e) { }
+    });
+    matsFijos.clear();
+    try {
+      const e = eng();
+      const root = e && e.studio && e.studio.root;
+      if (root) ['logoLateral188L', 'logoLateral188R'].forEach((nm) => { const m = root.getObjectByName(nm); if (m) m.visible = false; });
+    } catch (e) { }
+  }
+
   function fijaMapa(mat, destino) {
     if (!mat || !destino) return;
+    if (enMenuAhora) return;
     mat.userData = mat.userData || {};
+    if (mat.userData.mapaOrig188 === undefined) mat.userData.mapaOrig188 = mat.map;
+    matsFijos.add(mat);
     if (mat.userData.mapaFijo188 === destino) {
       if (mat.map !== destino) {
         try { mat.map = destino; } catch (e) { }
@@ -550,6 +590,16 @@
   }
 
   let texLateral = null;
+  let logoAhoraFijo = null;
+  function logoAhoraImg() {
+    if (!logoAhoraFijo) {
+      logoAhoraFijo = new Image();
+      logoAhoraFijo.src = 'logo.png';
+      logoAhoraFijo.addEventListener('load', () => { texLateral = null; });
+    }
+    return logoAhoraFijo;
+  }
+
   function canvasLogoLateral() {
     const c = document.createElement('canvas');
     c.width = 1024; c.height = 640;
@@ -566,7 +616,7 @@
     }
     x.fillStyle = bg;
     x.fillRect(0, 0, 1024, 640);
-    const img = logoListo();
+    const img = logoAhoraImg();
     if (img && img.complete && img.naturalWidth) {
       const w = 760;
       const h = w * (img.naturalHeight / img.naturalWidth);
@@ -581,7 +631,7 @@
     x.font = '900 72px "Arial Black", Arial, sans-serif';
     x.textAlign = 'center';
     x.textBaseline = 'middle';
-    x.fillText(es2021() ? '¡ACIERTA O ABISMO!' : '¡AHORA CAIGO!', 512, 470);
+    x.fillText('¡AHORA CAIGO!', 512, 470);
     img.addEventListener('load', () => {
       texLateral = null;
       asegurarLateral();
@@ -967,7 +1017,14 @@
     const jugando = menu && menu.classList.contains('hidden');
     el.style.display = jugando ? 'block' : 'none';
     const p = mec() && mec().programa();
-    el.textContent = (es2021() ? 'Duelo Final · ' : 'Bote · ') + (quedan == null ? '' : (quedan + (quedan === 1 ? ' oponente' : ' oponentes'))) + (p ? ' · ' + eur(p.placar || 0) : '');
+    const dfOn = !!(typeof dueloFinalOn !== 'undefined' && dueloFinalOn) || modo === 'duelo';
+    if (es2021()) {
+      el.textContent = (quedan === 0 || dfOn)
+        ? 'Duelo Final' + (p ? ' · ' + eur(p.placar || 0) : '')
+        : (quedan == null ? '' : (quedan === 1 ? 'Falta 1 oponente · ' : 'Faltan ' + quedan + ' oponentes · ')) + eur(p ? p.placar || 0 : 0);
+    } else {
+      el.textContent = 'Bote · ' + (quedan == null ? '' : (quedan + (quedan === 1 ? ' oponente' : ' oponentes'))) + (p ? ' · ' + eur(p.placar || 0) : '');
+    }
   }
 
   let alegre = null, grave = null;
@@ -1123,14 +1180,45 @@
     setTimeout(() => { modo = es2021() ? 'piramide' : 'bote'; luces(false); pinta(); }, 2200);
   }
 
+  // v1.89: copia de los lienzos originales del plató (logo ¡AHORA CAIGO!) para devolverlos en el menú.
+  const lienzosOrig = new Map();
+  function lienzosPlato() {
+    const e = eng();
+    const out = [];
+    if (!e || !e.studio) return out;
+    (e.studio.screenMats || []).forEach((m) => {
+      const img = m && (m.userData && m.userData.mapaOrig188 !== undefined ? m.userData.mapaOrig188 : m.map) && ((m.userData && m.userData.mapaOrig188 !== undefined ? m.userData.mapaOrig188 : m.map).image);
+      if (img && typeof img.getContext === 'function' && !out.includes(img)) out.push(img);
+    });
+    return out;
+  }
+  function guardaLienzos() {
+    lienzosPlato().forEach((img) => {
+      if (lienzosOrig.has(img)) return;
+      try { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); lienzosOrig.set(img, c); } catch (e) { }
+    });
+  }
+  function restauraLienzos() {
+    lienzosPlato().forEach((img) => {
+      const c = lienzosOrig.get(img);
+      if (!c) return;
+      try { const g2 = img.getContext('2d'); g2.setTransform(1, 0, 0, 1, 0, 0); g2.globalAlpha = 1; g2.globalCompositeOperation = 'copy'; g2.drawImage(c, 0, 0, img.width, img.height); g2.globalCompositeOperation = 'source-over'; } catch (e) { }
+    });
+    try { const e = eng(); (e.studio.screenMats || []).forEach((m) => { if (m && m.map) m.map.needsUpdate = true; }); } catch (e) { }
+  }
+  let lienzosPisados = false;
+
   // El plató conserva su propio lienzo: copiamos el grafismo encima en cada frame.
   function vuelca() {
     const e = eng();
     if (!e || !e.studio) return;
+    if (enMenuAhora) return;
     const lista = e.studio.screenMats || [];
     const mat = lista[0];
     const img = mat && mat.map && mat.map.image;
     if (!img || typeof img.getContext !== 'function') return;
+    guardaLienzos();
+    lienzosPisados = true;
     try {
       const g2 = img.getContext('2d');
       if (!g2) return;
@@ -1177,6 +1265,31 @@
   // El plató vuelve a pintar el logo en el videowall; hay que reenganchar cada frame.
   function reenganche() {
     try {
+      const menuAhora = enMenuOPortada();
+      if (!menuAhora) guardaLienzos();
+      else guardaLienzos();
+      if (menuAhora) {
+        if (!enMenuAhora || matsFijos.size) { enMenuAhora = true; liberaMapas(); }
+        if (lienzosPisados) { restauraLienzos(); lienzosPisados = false; }
+        enMenuAhora = true;
+        try {
+          const e = eng();
+          const root = e && e.studio && e.studio.root;
+          if (root) ['logoLateral188L', 'logoLateral188R'].forEach((nm) => { const m = root.getObjectByName(nm); if (m && m.visible) m.visible = false; });
+        } catch (e) { }
+        requestAnimationFrame(reenganche);
+        return;
+      }
+      guardaLienzos();
+      if (enMenuAhora) {
+        enMenuAhora = false;
+        try {
+          const e = eng();
+          const root = e && e.studio && e.studio.root;
+          if (root) ['logoLateral188L', 'logoLateral188R'].forEach((nm) => { const m = root.getObjectByName(nm); if (m) m.visible = true; });
+        } catch (e) { }
+        hooked = false;
+      }
       engancha();
       vuelca();
       if (rojoFinal || modo === 'logoCierre' || modo === 'duelo' || modo === 'bote' || modo === 'piramide' || modo === 'ronda' || modo === 'transicion') {

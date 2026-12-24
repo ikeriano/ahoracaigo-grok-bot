@@ -1,0 +1,349 @@
+name: APK v1.89 Oficial (base v1.87 Oficial)
+
+on:
+  workflow_dispatch:
+    inputs:
+      allow_ephemeral_signing:
+        description: "Solo pruebas: permitir firma efímera si aún no están los Secrets de la firma nueva fija"
+        type: boolean
+        default: false
+      publish_release:
+        description: "Publicar la release oficial v1.89 en GitHub Releases (prerelease: false)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-oficial:
+    name: Compilar, firmar y publicar APK v1.89 Oficial
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      APP_ID: com.ikeriano.ahoracaigo.gb
+      APP_LABEL: "¡Ahora Caigo!"
+      VERSION_CODE: "93"
+      VERSION_NAME: "1.89"
+      APK_OUT_NAME: "AhoraCaigo-v1.89-Oficial.apk"
+
+    steps:
+      - name: Liberar espacio en disco
+        run: |
+          set -euo pipefail
+          df -h
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/ndk \
+            /usr/local/share/boost /usr/share/swift /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/powershell /usr/share/miniconda /opt/az \
+            /usr/local/julia* /usr/local/share/chromium || true
+          df -h
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK (platform 34 y build-tools 34.0.0)
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          test -d "$SDK"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          SDKMANAGER=""
+          for c in "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/cmdline-tools/bin/sdkmanager" "$SDK/tools/bin/sdkmanager"; do
+            if [ -x "$c" ]; then SDKMANAGER="$c"; break; fi
+          done
+          if [ -z "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager || true)"; fi
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK" "platforms;android-34" "build-tools;34.0.0"
+          test -x "$SDK/build-tools/34.0.0/zipalign"
+          test -x "$SDK/build-tools/34.0.0/apksigner"
+          test -x "$SDK/build-tools/34.0.0/aapt2"
+
+      - name: Gradle 8.5
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+
+      - name: Descargar APK base v1.87 Oficial
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base187"
+          gh release download v1.87 --repo "${{ github.repository }}" \
+            --pattern "AhoraCaigo-v1.87-Oficial.apk" --dir "$RUNNER_TEMP/base187"
+          ls -lh "$RUNNER_TEMP/base187/AhoraCaigo-v1.87-Oficial.apk"
+
+      - name: Extraer v1.87 íntegra (piper/ y voz/ incluidos) y aplicar overlay189
+        run: |
+          set -euo pipefail
+          test -d overlay189
+          WWW="$RUNNER_TEMP/www189"
+          rm -rf "$WWW" "$RUNNER_TEMP/base187/unzip"
+          mkdir -p "$WWW"
+          unzip -q "$RUNNER_TEMP/base187/AhoraCaigo-v1.87-Oficial.apk" "assets/www/*" -d "$RUNNER_TEMP/base187/unzip"
+          cp -a "$RUNNER_TEMP/base187/unzip/assets/www/." "$WWW/"
+          PIPER_ANTES="$(find "$WWW/piper" -type f | wc -l)"
+          VOZ_ANTES="$(find "$WWW/voz" -type f | wc -l)"
+          echo "v1.87: piper=$PIPER_ANTES archivos, voz=$VOZ_ANTES archivos"
+          test "$PIPER_ANTES" -gt 0
+          test "$VOZ_ANTES" -gt 0
+          # El overlay no debe traer piper/ ni voz/ parciales
+          if [ -e overlay189/piper ] || [ -e overlay189/voz ]; then
+            echo "ERROR: overlay189 contiene piper/ o voz/; no se permite sobrescribir las voces de v1.87."
+            exit 1
+          fi
+          cp -a overlay189/. "$WWW/"
+          rm -rf "$WWW/.github" "$WWW/BUILD_PLAN.md"
+          PIPER_DESPUES="$(find "$WWW/piper" -type f | wc -l)"
+          VOZ_DESPUES="$(find "$WWW/voz" -type f | wc -l)"
+          test "$PIPER_ANTES" = "$PIPER_DESPUES"
+          test "$VOZ_ANTES" = "$VOZ_DESPUES"
+          echo "Tras overlay189: piper=$PIPER_DESPUES, voz=$VOZ_DESPUES (intactos)"
+          du -sh "$WWW"
+          echo "WWW189=$WWW" >> "$GITHUB_ENV"
+
+      - name: Actualizar los 12 vídeos HD desde la rama gh-pages
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages --depth=1
+          mkdir -p "$RUNNER_TEMP/ghp"
+          git archive origin/gh-pages videos | tar -x -C "$RUNNER_TEMP/ghp"
+          test -d "$RUNNER_TEMP/ghp/videos"
+          N="$(find "$RUNNER_TEMP/ghp/videos" -type f -name '*.mp4' | wc -l)"
+          echo "Vídeos HD en gh-pages/videos: $N"
+          test "$N" -ge 12
+          mkdir -p "$WWW189/videos"
+          cp -a "$RUNNER_TEMP/ghp/videos/." "$WWW189/videos/"
+
+      - name: Montar proyecto Android limpio (sin carpeta android/ del repo)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, shutil
+          from pathlib import Path
+
+          repo = Path(os.environ["GITHUB_WORKSPACE"])
+          rt = Path(os.environ["RUNNER_TEMP"])
+          proj = rt / "ac-android"
+          www_src = Path(os.environ["WWW189"])
+          www = proj / "app/src/main/assets/www"
+          if proj.exists():
+              shutil.rmtree(proj)
+          www.mkdir(parents=True)
+          (proj / "app/src/main/java/com/ikeriano/webjuego").mkdir(parents=True)
+          (proj / "app/src/main/res/mipmap-xxxhdpi").mkdir(parents=True)
+
+          main_activity = repo / "codigo/android/MainActivity.java"
+          text = main_activity.read_text(encoding="utf-8")
+          if not text.startswith("package com.ikeriano.webjuego;"):
+              raise SystemExit("ERROR: MainActivity.java no declara package com.ikeriano.webjuego;")
+          shutil.copy2(main_activity, proj / "app/src/main/java/com/ikeriano/webjuego/MainActivity.java")
+          # v1.89: selector de archivos del WebView (<input type="file" accept="video/*">) para
+          # subir programas en AntenaPlayStation y clips propios en los bloques de publicidad.
+          ma = (proj / "app/src/main/java/com/ikeriano/webjuego/MainActivity.java").read_text(encoding="utf-8")
+          if "onShowFileChooser" in ma and "onActivityResult" in ma:
+              print("MainActivity: selector de archivos presente (onShowFileChooser + onActivityResult).")
+          else:
+              raise SystemExit("ERROR: MainActivity.java no implementa onShowFileChooser/onActivityResult.")
+          if "ACTION_GET_CONTENT" not in ma and "ACTION_OPEN_DOCUMENT" not in ma:
+              raise SystemExit("ERROR: el selector de archivos no usa ACTION_GET_CONTENT ni ACTION_OPEN_DOCUMENT.")
+          icon = www_src / "icon-192.png"
+          if not icon.is_file():
+              icon = repo / "icon-192.png"
+          shutil.copy2(icon, proj / "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png")
+          shutil.copytree(www_src, www, dirs_exist_ok=True)
+
+          app_id = os.environ["APP_ID"]
+          label = os.environ["APP_LABEL"]
+          vc = os.environ["VERSION_CODE"]
+          vn = os.environ["VERSION_NAME"]
+          sdk = os.environ["ANDROID_HOME"]
+
+          (proj / "settings.gradle").write_text("""pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = 'ac-android'
+          include ':app'
+          """, encoding="utf-8")
+          (proj / "build.gradle").write_text("""plugins {
+              id 'com.android.application' version '8.2.2' apply false
+          }
+          """, encoding="utf-8")
+          (proj / "gradle.properties").write_text("""org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
+          org.gradle.daemon=false
+          android.useAndroidX=false
+          android.nonTransitiveRClass=true
+          """, encoding="utf-8")
+          (proj / "local.properties").write_text(f"sdk.dir={sdk}\n", encoding="utf-8")
+          (proj / "app/build.gradle").write_text(f"""plugins {{ id 'com.android.application' }}
+
+          android {{
+              namespace 'com.ikeriano.webjuego'
+              compileSdk 34
+              defaultConfig {{
+                  applicationId '{app_id}'
+                  minSdk 24
+                  targetSdk 34
+                  versionCode {vc}
+                  versionName '{vn}'
+              }}
+              buildTypes {{
+                  release {{
+                      minifyEnabled false
+                  }}
+              }}
+              compileOptions {{
+                  sourceCompatibility JavaVersion.VERSION_1_8
+                  targetCompatibility JavaVersion.VERSION_1_8
+              }}
+              androidResources {{ noCompress += ['mp3','mp4','webp','png','onnx','wasm','bin','json'] }}
+              lint {{ abortOnError false; checkReleaseBuilds false }}
+          }}
+          """, encoding="utf-8")
+          (proj / "app/src/main/AndroidManifest.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission
+                  android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+                  android:maxSdkVersion="28" />
+              <application
+                  android:label="{label}"
+                  android:icon="@mipmap/ic_launcher"
+                  android:hardwareAccelerated="true"
+                  android:usesCleartextTraffic="true"
+                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:screenOrientation="sensorLandscape"
+                      android:configChanges="orientation|screenSize|keyboardHidden|keyboard|uiMode|screenLayout|smallestScreenSize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          """, encoding="utf-8")
+          print(f"Proyecto Android generado en {proj}")
+          PY
+
+      - name: Compilar assembleRelease (sin firmar)
+        run: |
+          set -euo pipefail
+          gradle -p "$RUNNER_TEMP/ac-android" assembleRelease --no-daemon --stacktrace
+          REL="$RUNNER_TEMP/ac-android/app/build/outputs/apk/release"
+          if [ -f "$REL/app-release-unsigned.apk" ]; then UNSIGNED="$REL/app-release-unsigned.apk"
+          elif [ -f "$REL/app-release.apk" ]; then UNSIGNED="$REL/app-release.apk"
+          else echo "ERROR: no se encontró el APK release."; ls -la "$REL" || true; exit 1; fi
+          ls -lh "$UNSIGNED"
+          echo "UNSIGNED_APK=$UNSIGNED" >> "$GITHUB_ENV"
+
+      - name: Preparar firma nueva fija desde Secrets
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+          ALLOW_EPHEMERAL: ${{ inputs.allow_ephemeral_signing }}
+        run: |
+          set -euo pipefail
+          KS="$RUNNER_TEMP/firma189.jks"
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$KS"
+            echo "::add-mask::$KEYSTORE_PASS"
+            echo "SIGN_MODE=fija" >> "$GITHUB_ENV"
+          elif [ "$ALLOW_EPHEMERAL" = "true" ]; then
+            KEYSTORE_PASS="$(openssl rand -hex 24)"; KEY_PASS="$KEYSTORE_PASS"; KEY_ALIAS=prueba189
+            echo "::add-mask::$KEYSTORE_PASS"
+            keytool -genkeypair -keystore "$KS" -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 3650 \
+              -storepass:env KEYSTORE_PASS -keypass:env KEYSTORE_PASS \
+              -dname "CN=AhoraCaigo Prueba 1.89, O=ikeriano, L=Madrid, C=ES" -noprompt
+            echo "SIGN_MODE=efimera" >> "$GITHUB_ENV"
+            echo "::warning::Firma efímera: esta APK no podrá actualizar futuras 1.89 firmadas con la clave fija."
+          else
+            echo "::error::Faltan los Secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS, ANDROID_KEY_ALIAS y ANDROID_KEY_PASS."
+            exit 1
+          fi
+          {
+            echo "SIGN_KEYSTORE=$KS"
+            echo "SIGN_PASS=$KEYSTORE_PASS"
+            echo "SIGN_ALIAS=$KEY_ALIAS"
+            echo "SIGN_KEYPASS=$KEY_PASS"
+          } >> "$GITHUB_ENV"
+
+      - name: Alinear y firmar (v2/v3)
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          ALIGNED="$RUNNER_TEMP/alineado.apk"
+          OUT="$RUNNER_TEMP/$APK_OUT_NAME"
+          "$BT/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED"
+          "$BT/apksigner" sign --ks "$SIGN_KEYSTORE" --ks-key-alias "$SIGN_ALIAS" \
+            --ks-pass env:SIGN_PASS --key-pass env:SIGN_KEYPASS \
+            --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
+            --out "$OUT" "$ALIGNED"
+          rm -f "$SIGN_KEYSTORE" "$ALIGNED"
+          test -f "$OUT"
+          ls -lh "$OUT"
+          echo "APK_FIRMADO=$OUT" >> "$GITHUB_ENV"
+
+      - name: Verificar firma, paquete y voces
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          APK="$APK_FIRMADO"
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          BADGING="$("$BT/aapt2" dump badging "$APK")"
+          printf '%s\n' "$BADGING" | sed -n '1,5p'
+          printf '%s\n' "$BADGING" | grep -F "name='$APP_ID'"
+          printf '%s\n' "$BADGING" | grep -F "versionCode='$VERSION_CODE'"
+          printf '%s\n' "$BADGING" | grep -F "versionName='$VERSION_NAME'"
+          printf '%s\n' "$BADGING" | grep -F "$APP_LABEL"
+          unzip -l "$APK" | grep -c 'assets/www/piper/' || true
+          BYTES="$(stat -c%s "$APK")"
+          echo "Tamaño del APK: $BYTES bytes"
+          if [ "$BYTES" -gt $((2 * 1024 * 1024 * 1024)) ]; then echo "ERROR: supera 2 GiB."; exit 1; fi
+
+      - name: Subir APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: AhoraCaigo-v1.89-Oficial
+          path: ${{ env.APK_FIRMADO }}
+
+      - name: Publicar release oficial v1.89
+        if: ${{ inputs.publish_release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APK="$APK_FIRMADO"
+          if gh release view v1.89 >/dev/null 2>&1; then
+            gh release upload v1.89 "$APK" --clobber
+            gh release edit v1.89 --prerelease=false
+          else
+            gh release create v1.89 "$APK" \
+              --title "¡Ahora Caigo! v1.89 Oficial" \
+              --notes "Base v1.87 Oficial íntegra (piper/ y voz/ incluidos) + overlay189 + 12 vídeos HD de gh-pages. Paquete com.ikeriano.ahoracaigo.gb, versionCode 93, versionName 1.89. Firma nueva fija (Secrets). Firma usada: $SIGN_MODE. Aviso: la primera instalación de esta v1.89 con la firma nueva puede requerir desinstalar la v1.87 una sola vez."
+          fi

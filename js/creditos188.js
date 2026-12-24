@@ -76,8 +76,15 @@
     return 'Arturo Valls';
   }
 
+  // v1.89: «¡Acierta o Abismo!» solo en la era 2025 (Adrián Vega / Showtime TV España), nunca con Arturo ni en especiales.
+  const abismo = () => {
+    if (!es2021()) return false;
+    try { const v = localStorage.getItem('ac_host162'); if (!(v === 'adrian' || v === 'adrianvega')) return false; } catch (e) { return false; }
+    try { const a = W.__ac159 && W.__ac159(); const t = a && a.Oe && a.Oe.theme; if (t && t.id && t.id !== 'normal') return false; } catch (e) { }
+    return true;
+  };
   function logoEra() {
-    return es2021() ? 'logo_acierta_o_abismo.png' : 'logo.png';
+    return abismo() ? 'logo_acierta_o_abismo.png' : 'logo.png';
   }
 
   function tituloEra() {
