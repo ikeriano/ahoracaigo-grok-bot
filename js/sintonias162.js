@@ -17,7 +17,13 @@
     antesFinal: 'antes_duelo_final.mp3',
     inicioFinal: 'inicio_duelo_final.mp3',
     victoria: 'victoria_cierre.mp3',
-    duranteFinal: 'durante_duelo_final.mp3'
+    duranteFinal: 'durante_duelo_final.mp3',
+    // Músicas reales de cada prueba (Duelo Clásico, Entre Tres, Adivina, Vaya Lío, Palabra Gallina)
+    pClasico: 'prueba_01_duelo_clasico.mp3',
+    pEntreTres: 'prueba_02_entre_tres.mp3',
+    pAdivina: 'prueba_03_adivina.mp3',
+    pVayaLio: 'prueba_04_vaya_lio.mp3',
+    pGallina: 'prueba_05_palabra_gallina.mp3'
   };
   const EXTRA = new Set(['caida', 'huellasMoneda', 'antesFinal', 'inicioFinal', 'duranteFinal', 'victoria']);
 
@@ -34,6 +40,9 @@
   let gen = 0;
   let interno = false;    // true mientras paramos la música del motor nosotros mismos
   let caidas = 0;
+  let pruebaSonando = '';
+  const PRUEBAS = { clasico: 'pClasico', entretres: 'pEntreTres', adivina: 'pAdivina', vayalio: 'pVayaLio', gallina: 'pGallina' };
+  function pruebaActual() { try { return PRUEBAS[String(W.__pruebaActual || '')] || ''; } catch (e) { return ''; } }
   const registro = [];
 
   function motor() {
@@ -127,7 +136,17 @@
       if (await sonar('victoria')) return true;
       return 'TrilhaCurta@Stage';
     }
-    if (n === 'TrilhaCurta@MenuEscolha2') { return (await sonar('duelo')) ? true : false; }
+    if (n === 'TrilhaCurta@MenuEscolha2') {
+      const pr = pruebaActual();
+      if (pr) { if (await sonar(pr, { loop: true })) { pruebaSonando = pr; return true; } }
+      pruebaSonando = '';
+      return (await sonar('duelo')) ? true : false;
+    }
+    if (n === 'SuspenseDuelo' && pruebaSonando) {
+      if (actual && actual.id === pruebaSonando && !actual.el.paused) return true; // sigue la música de la prueba
+      if (await sonar(pruebaSonando, { loop: true })) return true;
+    }
+    if (n !== 'SuspenseDuelo') pruebaSonando = '';
     if (n === 'AhoraCaigo - Decisão.mp3') { if (await sonar('antesFinal')) return true; return false; }
     if (n === 'sint:duranteFinal') {
       // durante la cuenta atrás del Duelo Final (82 s); si no puede sonar, el suspense de siempre
