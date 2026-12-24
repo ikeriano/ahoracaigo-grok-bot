@@ -10,7 +10,8 @@
     ['auto', 'Auto (por etapa)'],
     ['origami', '2013–2014 Origami + Cristal HD'],
     ['tricolor', '2014 Tricolor con destello'],
-    ['blanca', '2017–2025 Blanca + etiquetas']
+    ['blanca', '2017–2025 Blanca + etiquetas'],
+    ['clasica_apk', 'Clásica APK (Antena 3 + HD)']
   ];
 
   let root = null, fase = 'fuera', timer = 0, ciclo = 0, ultimoPulso = 0;
@@ -34,6 +35,7 @@
   }
 
   function estiloEfectivo() {
+    if (estiloPedido === 'clasica_apk') return 'clasica_apk';
     if (estiloPedido !== 'auto') return estiloPedido;
     return etapaId() === '2021' ? 'blanca' : 'origami';
   }
@@ -217,6 +219,9 @@ border:2px solid #5f8fdf;border-radius:12px;padding:7px 8px}
   function aplicarEstilo(reiniciar) {
     montar();
     const est = estiloEfectivo();
+    const vieja = est === 'clasica_apk';
+    document.body.classList.toggle('mosca-vieja', vieja);
+    if (vieja) { estiloVisto = est; root.classList.remove('on'); return; }
     if (!reiniciar && est === estiloVisto) return;
     estiloVisto = est;
     root.classList.remove('estilo-origami', 'estilo-tricolor', 'estilo-blanca', ...clasesAnim());
@@ -304,7 +309,11 @@ border:2px solid #5f8fdf;border-radius:12px;padding:7px 8px}
     root.classList.add('mini');
   }
 
-  function pulso() {
+  let enPartida = false, animInicioHecha = false, animFinHecha = false, momento = '';
+  let corteVisto = '', ultimoCorte = 0;
+  function pulso(opts) {
+    const forzado = !!(opts && opts.forzar === true);
+    if (!forzado && momento !== 'inicio' && momento !== 'fin' && momento !== 'publi') return;
     const ahora = Date.now();
     if (ahora - ultimoPulso < 2500) return;
     ultimoPulso = ahora;
@@ -321,9 +330,45 @@ border:2px solid #5f8fdf;border-radius:12px;padding:7px 8px}
     montar();
     estiloPedido = leer();
     aplicarEstilo(false);
-    if (fase === 'fuera') {
-      fase = 'arranque';
-      aplicarEstilo(true);
+    const menu = document.getElementById('menu');
+    const enMenu = !menu || !(menu.classList.contains('hidden') || menu.style.display === 'none');
+    if (enMenu) {
+      if (enPartida) { enPartida = false; animInicioHecha = false; animFinHecha = false; corteVisto = ''; }
+    } else if (!enPartida) {
+      enPartida = true;
+      if (!animInicioHecha) { animInicioHecha = true; momento = 'inicio'; fase = 'arranque'; pulso({ forzar: true }); momento = ''; }
+    }
+    if (enPartida) {
+      const cred = document.getElementById('credits');
+      const credOn = !!((cred && !cred.classList.contains('hidden')) || /creditos1(62|88)-on/.test(document.body.className));
+      const tb = (((document.getElementById('toast') || {}).innerText || '') + ' ' + ((document.getElementById('bubble') || {}).innerText || ''));
+      if (!animFinHecha && (credOn || /Has ganado|fin del programa|despedida/i.test(tb))) {
+        animFinHecha = true; momento = 'fin'; pulso({ forzar: true }); momento = '';
+      }
+      // v1.89: publicidad (ida o vuelta de anuncios): un pulso por corte, con enfriamiento de 8 s
+      let corte = '';
+      const RE_PUB = /nos vamos a publicidad|pausa publicitaria|\bpublicidad\b|volvemos en|ya estamos de vuelta/i;
+      if (RE_PUB.test(tb)) corte = 'txt:' + tb.trim().slice(0, 60);
+      if (!corte) {
+        const divs = document.querySelectorAll('body div');
+        for (let k = 0; k < divs.length; k++) {
+          const d = divs[k];
+          if (d.children.length > 3 || d.closest('#menu')) continue;
+          const t = (d.textContent || '').trim();
+          if (t.length > 60 || !RE_PUB.test(t)) continue;
+          if (d.offsetParent === null && getComputedStyle(d).position !== 'fixed') continue;
+          corte = 'div:' + t; break;
+        }
+      }
+      if (!corte) {
+        try { const X = W.__ac159 && W.__ac159(); const scr = X && (X.screen || (X.Oe && X.Oe.screen)); if (scr === 'publicidad') corte = 'pantalla:publicidad'; } catch (x) { }
+      }
+      if (corte) {
+        if (corte !== corteVisto && Date.now() - ultimoCorte > 8000) {
+          corteVisto = corte; ultimoCorte = Date.now();
+          momento = 'publi'; pulso({ forzar: true }); momento = '';
+        }
+      } else corteVisto = '';
     }
     ponerSelector();
     const bubble = document.getElementById('bubble');
@@ -333,11 +378,11 @@ border:2px solid #5f8fdf;border-radius:12px;padding:7px 8px}
     const txt = ((bubble && !bubble.classList.contains('hidden') ? bubble.innerText : '') + ' ' + hint).trim();
     if (txt && txt !== visto.txt) {
       visto.txt = txt;
-      if (/comience el duelo|primer duelo|duelo final|ahora caigo|que pasen nuestros concursantes|palabra gallina/i.test(txt)) pulso();
+      /* v1.89: sin pulso a mitad de programa */
     }
     if (toast && toast !== visto.revela) {
       visto.revela = toast;
-      if (/Trampilla\s*\d+|Has ganado|bote|duelo final/i.test(toast)) pulso();
+      /* v1.89: sin pulso a mitad de programa (el final lo gestiona vigilar) */
     }
   }
 
@@ -389,12 +434,7 @@ border:2px solid #5f8fdf;border-radius:12px;padding:7px 8px}
   };
 
   setInterval(() => { try { vigilar(); } catch (e) { } }, 280);
-  setInterval(() => {
-    if (!root || !root.classList.contains('on')) return;
-    const est = estiloEfectivo();
-    if (est === 'tricolor' && fase === 'agua') pulso();
-    else if (est !== 'tricolor') pulso();
-  }, CICLO_MS);
+  // v1.89: sin repetición cíclica; la mosca se anima solo al inicio y al final de cada programa.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vigilar);
   else vigilar();
 })();

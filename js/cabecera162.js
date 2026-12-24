@@ -45,9 +45,6 @@
       const v = localStorage.getItem(CLAVE);
       if (ESTILOS.some(([id]) => id === v)) return v;
     } catch (e) { }
-    try {
-      if ((localStorage.getItem('ac_etapa') || '2021') === '2021') return 'acierta_abismo';
-    } catch (e) { }
     return DEF;
   }
 
@@ -781,10 +778,7 @@
     const T = three();
     if (!T) return false;
 
-    let estilo = op.estilo && ESTILOS.some(([id]) => id === op.estilo) ? op.estilo : estiloLeido();
-    try {
-      if (!op.estilo && !op.vista && (localStorage.getItem('ac_etapa') || '2021') === '2021') estilo = 'acierta_abismo';
-    } catch (e) { }
+    const estilo = op.estilo && ESTILOS.some(([id]) => id === op.estilo) ? op.estilo : estiloLeido();
     estiloActual = estilo;
     const dur = DUR[estilo] || 8;
     corriendo = true;

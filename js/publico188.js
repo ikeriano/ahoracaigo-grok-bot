@@ -55,7 +55,7 @@
     if (cartel) return cartel;
     cartel = document.createElement('div');
     cartel.id = 'publico188';
-    cartel.style.cssText = 'position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:22;pointer-events:none;display:none;padding:8px 18px;border-radius:14px;background:#071033d9;border:2px solid #ffd23a;color:#fff;font:900 28px Arial,sans-serif;letter-spacing:.04em;text-shadow:0 2px 0 #000';
+    cartel.style.cssText = 'position:fixed;right:max(18px,3%);bottom:22%;left:auto;top:auto;transform:none;z-index:22;pointer-events:none;display:none;padding:8px 18px;border-radius:14px;background:#071033d9;border:2px solid #ffd23a;color:#fff;font:900 28px Arial,sans-serif;letter-spacing:.04em;text-shadow:0 2px 0 #000';
     document.body.appendChild(cartel);
     return cartel;
   }

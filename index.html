@@ -8,10 +8,76 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<meta name="app-version" content="1.88">
-<title>¡Ahora Caigo! 3D</title>
+<meta name="app-version" content="1.89">
+<title>¡Ahora Caigo! 3D · 1.89</title>
   
   <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="css/v179_patch.css?v=1.85">
+  <link rel="stylesheet" href="css/v182_tv3d.css?v=1.85">
+<script src="js/ep3000.js"></script><script src="js/voz170.js?v=1.70"></script>
+<style id="v187fix">#cm174t{display:none!important;visibility:hidden!important}body:not(.mosca-vieja) #ac179-mosca,body:not(.mosca-vieja) #emi170 .mo{display:none!important}body.mosca-vieja #mosca162{display:none!important}</style><script>/* v1.87: oculta la pastilla duplicada «Comentarios: sí» de arriba a la izquierda (v183 la fuerza con estilo inline !important) */setInterval(function(){var b=document.getElementById('cm174t');if(b&&b.style.getPropertyPriority('display')!=='' || (b&&b.style.display!=='none')){b.style.setProperty('display','none','important');b.style.setProperty('visibility','hidden','important');}},400);</script>
+<style id="ajustes189">#menu .col.ui{margin-top:58px!important;margin-bottom:52px!important;padding-top:6px!important;max-height:calc(100vh - 110px)!important;align-self:flex-start!important;overflow-y:auto!important;box-sizing:border-box!important;scroll-padding-top:6px}#emi170 .pr{background:rgba(6, 12, 28, 0.84)!important;padding:8px 12px!important;border-radius:10px!important;text-shadow:0 1px 3px rgba(0,0,0,0.9)!important;box-sizing:border-box}#emi170 .pr div{text-shadow:0 1px 3px rgba(0,0,0,0.9)!important}#cm174t{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}</style>
+<script id="ajustes189js">/* v1.89: oculta «Comentarios: sí» (estilo inline !important), margen superior del menú y fondo oscuro suave en la autopromo «La Ruleta de la Suerte» */
+(function(){
+  function cm(){var b=document.getElementById('cm174t');if(b&&getComputedStyle(b).display!=='none'){b.style.setProperty('display','none','important');b.style.setProperty('visibility','hidden','important');}}
+  function promo(){
+    var els=document.querySelectorAll('body *');
+    for(var i=0;i<els.length;i++){var e=els[i];
+      if(e.children.length>6) continue;
+      var t=(e.textContent||'').replace(/\s+/g,' ');
+      if(!/Ruleta/.test(t)||!/Suerte/.test(t)||t.length>120) continue;
+      var r=e.getBoundingClientRect();
+      if(r.width<40||r.width>520||r.top>260||r.left<window.innerWidth*0.5) continue;
+      if(e.closest('#menu')) continue;
+      var host=e;
+      for(var k=0;k<3&&host.parentElement&&host.parentElement!==document.body;k++){var pr=host.parentElement.getBoundingClientRect(); if(pr.width<=560&&/Ruleta/.test(host.parentElement.textContent)&&host.parentElement.textContent.length<160) host=host.parentElement; else break;}
+      if(host.dataset.promo189) continue;
+      host.dataset.promo189='1';
+      host.style.setProperty('background','rgba(4,8,28,.62)','important');
+      host.style.setProperty('border-radius','12px','important');
+      host.style.setProperty('padding','4px 10px','important');
+      host.style.setProperty('text-shadow','0 2px 4px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8)','important');
+      var kids=host.querySelectorAll('*'); for(var j=0;j<kids.length;j++) kids[j].style.setProperty('text-shadow','0 2px 4px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8)','important');
+    }
+  }
+  setInterval(function(){try{cm();}catch(e){} try{promo();}catch(e){}},350);
+})();
+</script>
+<script id="anillo189">/* v1.89: en especiales temáticos (El Western...) el anillo/suelo rosa de CoreografiaLuces y las piezas magenta pasan a tonos cálidos del especial; en Normal se deja el plató original de la v1.87 */
+(function(){
+  var orig=new WeakMap();
+  function esRosa(h){var r=(h>>16)&255,g=(h>>8)&255,b=h&255;return r>150&&b>150&&g<200&&(r-g)>40&&(b-g)>20;}
+  function tick(){
+    try{
+      var X=window.__ac159&&window.__ac159(); if(!X||!X.Oe||!X.Oe.scene) return;
+      var e=X.Oe, th=e.theme&&e.theme.id;
+      var calido = th && th!=='normal';
+      var col = th==='el_western' ? 0xffa62b : 0xffb347;
+      e.scene.traverse(function(o){
+        if(!o.isMesh||!o.material) return;
+        var ms=Array.isArray(o.material)?o.material:[o.material];
+        ms.forEach(function(m){
+          if(!m.color) return;
+          var enAnillo = o.parent && o.parent.name==='CoreografiaLuces' && o.geometry && o.geometry.type==='TorusGeometry';
+          if(calido){
+            var hx=m.color.getHex(); var mureteMorado = hx===0x8a48d0 || hx===0x24123e;
+            if(!orig.has(m) && (enAnillo || esRosa(hx) || mureteMorado)){
+              orig.set(m,{c:m.color.getHex(), e:m.emissive?m.emissive.getHex():null});
+            }
+            if(orig.has(m)){
+              if(m.color.getHex()!==col){ m.color.setHex(col); if(m.emissive&&orig.get(m).e!==null) m.emissive.setHex(col).multiplyScalar(0.6); }
+            }
+          } else if(orig.has(m)){
+            var o0=orig.get(m); m.color.setHex(o0.c); if(m.emissive&&o0.e!==null) m.emissive.setHex(o0.e); orig.delete(m);
+          }
+        });
+      });
+    }catch(err){}
+  }
+  setInterval(tick,300);
+})();
+</script>
+<script id="mver189">/* v1.89: texto DOM real de .mver */(function(){function f(){document.querySelectorAll(".mver").forEach(function(e){if(e.textContent!=="v1.89")e.textContent="v1.89";});}setInterval(f,500);document.addEventListener("DOMContentLoaded",f);})();</script>
 </head>
 <body>
 <div id="app">
@@ -44,8 +110,24 @@
 </div>
 <script src="sb3/snd.js"></script>
 <script src="sb3/logo.js"></script>
-<script src="js/app.js"></script>
-<script src="js/sintonias162.js"></script>
+<script src="mc3d/mc3d.js?v=1.25"></script>
+<script src="ns/ns.js"></script><script src="ns/cat.js"></script><script src="ns/ac.js"></script>
+<script src="df/df.js"></script>
+<script src="ci/ci.js"></script>
+<script src="js/cab151.js"></script>
+<script src="js/data159.js?v=1.59"></script>
+<script src="js/promologos.js"></script>
+<script src="js/app.js?v=1.89"></script>
+<script src="js/esp147.js"></script>
+<script src="js/reales153.js"></script>
+<script src="js/rosco143.js"></script>
+<script src="js/t10q.js"></script><script src="js/t10.js"></script><script src="js/museo148.js"></script><script src="js/clasicas155.js"></script><script src="js/clasico155.js"></script><script src="js/extras159.js?v=1.59"></script><script src="js/studio.js?v=1.64"></script><script src="js/studio-lights.js?v=1.64"></script><script src="js/editor164.js?v=1.64"></script>
+<script src="estudio/reportaje.js?v=1.70"></script><script src="estudio/reportaje_media.js?v=1.70"></script><script src="estudio/voces.js?v=1.70"></script><script src="js/navidad.js?v=1.70"></script>
+<script src="js/escenas167.js?v=1.70"></script>
+<script src="js/plato176.js?v=1.76"></script>
+<script src="js/escenas170_data.js?v=1.70"></script><script src="js/escenas170.js?v=1.70"></script><script src="js/especial170.js?v=1.70"></script><script src="js/emision172.js?v=1.73"></script><script src="js/historia171_data.js?v=1.73"></script><script src="js/historia172_data.js?v=1.74"></script><script src="js/comentarios174_data.js?v=1.74"></script><script src="js/comentarios176.js?v=1.76"></script><script src="js/historia176.js?v=1.76"></script><script src="js/mj174_data.js?v=1.74"></script><script src="js/mj174.js?v=1.74"></script>
+<script src="aps/antenaps.js"></script><script src="aps/aps_menu.js"></script><script>window.ESTUDIO_SHOW='ahoracaigo'</script><script src="estudio/estudio_menu.js"></script><script src="js/recreaciones175_data.js"></script><script src="js/chat175_data.js"></script><script src="js/comentarios175_data.js"></script><script src="js/chat176_data.js?v=1.76"></script><script src="js/extension176.js?v=1.76"></script><script src="js/chat178_data.js?v=1.78"></script><script src="js/chat178.js?v=1.78"></script><script src="js/iker1111_data.js"></script><script src="js/iker1111_176.js?v=1.76"></script><script src="js/comentarios176_data.js?v=1.76"></script><script src="js/human177.js?v=1.78p1"></script><script src="js/platos_intl.js?v=1.78p1"></script><script src="js/platos177.js?v=1.78p1"></script><script src="js/pantalla177.js?v=1.78p1"></script><script src="js/nombres177.js?v=1.78p1"></script><script src="js/plato_roblox178.js?v=1.78p4"></script>
+<script src="tienda.js"></script><script src="tienda_ahoracaigo.js"></script><script src="js/v179_patch.js?v=1.85"></script><script src="js/v182_tv3d.js?v=1.85"></script><script src="js/v183_chat_video.js?v=1.85"></script><script src="js/sintonias162.js"></script>
 <script src="js/fiel161.js"></script>
 <script src="js/huellas162.js"></script>
 <script src="js/plato162.js"></script>
@@ -57,13 +139,16 @@
 <script src="js/promos162.js"></script>
 <script src="js/presentador162.js"></script>
 <script src="js/comentarios162.js"></script>
-<script src="js/mecanica188.js"></script>
-<script src="js/pantalla188.js"></script>
-<script src="js/ultimos10_188.js"></script>
-<script src="js/reloj188.js"></script>
-<script src="js/duelo188.js"></script>
-<script src="js/chistes188.js"></script>
-<script src="js/publico188.js"></script>
-<script src="js/creditos188.js"></script>
+<script src="js/mecanica188.js?v=1.89"></script>
+<script src="js/pantalla188.js?v=1.89"></script>
+<script src="js/ultimos10_188.js?v=1.89"></script>
+<script src="js/reloj188.js?v=1.89"></script>
+<script src="js/duelo188.js?v=1.89"></script>
+<script src="js/chistes188.js?v=1.89"></script>
+<script src="js/publico188.js?v=1.89"></script>
+<script src="js/creditos188.js?v=1.89"></script>
+<script src="js/especiales189.js?v=1.89"></script>
+<script src="js/publicidad189.js?v=1.89"></script>
+<script src="js/antenaplaystation189.js?v=1.89"></script>
 </body>
 </html>

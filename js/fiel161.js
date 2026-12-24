@@ -261,7 +261,7 @@
   // Si el menú ya está, marca la versión en el pie cuando aparezca.
   const marca = () => {
     document.querySelectorAll('#menu, #credits, .mtag, title').forEach(() => { });
-    if (document.title && /Ahora Caigo/i.test(document.title) && !/1\.88/.test(document.title)) document.title = '¡Ahora Caigo! 1.88';
+    if (document.title && /Ahora Caigo/i.test(document.title) && !/1\.89/.test(document.title)) document.title = '¡Ahora Caigo! 1.89';
   };
   setInterval(marca, 2000);
 })();
