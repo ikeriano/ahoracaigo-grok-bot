@@ -163,10 +163,10 @@ function alturaA3(x, z) {
 // Etapas del programa (Opciones › Etapa) y especiales
 // ===================================================================================================
 const ETAPAS = {
-  '2011': { nombre: '2011-2014', sub: 'Antena 3 · 10 rivales, duelos clásicos', plato: 'antena3', nota: 'Plató de Antena 3. El central se elige con la tableta y se enfrenta a 10 rivales, cada uno en su trampilla. Solo duelos clásicos. Cada trampilla esconde una de las 10 cifras. Tras cada duelo ganado: plantarte o seguir. Si tiras a los 10, te llevas el bote.' },
-  '2015': { nombre: '2015-2017', sub: 'Antena 3 · Entre tres, Adivina, Gallina, Vaya lío', plato: 'antena3', nota: 'Mismo plató, con la pantalla verde de premios. Duelos Clásico, Entre tres, Adivina, Palabra gallina y Vaya lío, y comodines. Si pierdes, el oponente ocupa tu sitio y se queda con tu dinero y tu comodín. 10 cifras, una por trampilla.' },
-  '2017': { nombre: '2017-2021', sub: 'Plató oscuro · monedas y Gallina Triplicadora', plato: 'oscuro', nota: 'Plató oscuro con aros de neón rojo. 10 rivales y 10 cifras de las monedas, una por trampilla. Una trampilla esconde la Gallina Triplicadora: triplica tu bote. Tras cada duelo ganado: plantarte o seguir.' },
-  '2021': { nombre: '2021-actual', sub: 'Huella blanca o negra · Duelo final', plato: 'virtual', nota: 'Plató morado con tarima blanca. Al ganar cada duelo eliges la huella blanca o la negra de la moneda (20 cifras). 8 duelos y Duelo final de 10 preguntas en 2 minutos.' },
+  '2011': { nombre: '2011-2014', sub: 'Antena 3 · 10 rivales, duelos clásicos', plato: 'antena3', nota: 'Plató de Antena 3. El central se elige con la tableta y se enfrenta a 10 rivales, cada uno en su trampilla. Solo duelos clásicos. Cada trampilla esconde una de las 10 cifras. Solo puedes plantarte a partir de 8 oponentes caídos: con 8, la mitad; con 9, todo lo acumulado. Si tiras a los 10, te llevas el bote.' },
+  '2015': { nombre: '2015-2017', sub: 'Antena 3 · Entre tres, Adivina, Gallina, Vaya lío', plato: 'antena3', nota: 'Mismo plató, con la pantalla verde de premios. Duelos Clásico, Entre tres, Adivina, Palabra gallina y Vaya lío, y comodines. Si pierdes, el oponente ocupa tu sitio y se queda con tu dinero y tu comodín. 10 cifras, una por trampilla. Plantarte solo desde 8 caídos.' },
+  '2017': { nombre: '2017-2021', sub: 'Plató oscuro · monedas y Gallina Triplicadora', plato: 'oscuro', nota: 'Plató oscuro con aros de neón rojo. 10 rivales y 10 cifras de las monedas, una por trampilla. Una trampilla esconde la Gallina Triplicadora: triplica tu bote. Plantarte solo desde 8 caídos (mitad con 8, todo con 9).' },
+  '2021': { nombre: '2021-actual', sub: 'Huella blanca o negra · Duelo final', plato: 'virtual', nota: 'Plató morado. El central repite programa tras programa. Sin tabletas y sin plantarse. 3 comodines. Tras cada duelo ganado eliges huella blanca o negra. Hay que tirar a 8 oponentes y jugar el Duelo Final: 10 preguntas en 2 minutos.' },
 };
 for (const [k, e] of Object.entries(ETAPAS)) Object.assign(e, ETAPAS_DATOS[k] || {});
 // registro de la mecánica usada (para las pruebas automáticas)
@@ -186,7 +186,7 @@ async function ayFija(a, e, t) {
   PANT.actualiza({ usadas: PANT.est.usadas.concat(ix), placar: t.placar, comodines: Math.max(0, t.vidas) }); PANT.mostrar('premios');
   return { val: v, other: null };
 }
-// v1.40 · Gallina triplicadora: cartel en pantalla + frase de Adrián Vega (voz Piper es_MX-ald +0,5 st, como en la 1.38)
+// v1.40 · Gallina triplicadora: cartel en pantalla + frase de Arturo Valls (voz Piper es_MX-ald +0,5 st, como en la 1.38)
 const GALLINA_FRASE = '¡Ha salido la Gallina triplicadora! ¡Tu bote se multiplica por tres!';
 async function gallinaTriplicadora(a, antes, ahora) {
   const { s } = a; let d = null;
@@ -210,6 +210,8 @@ function planEtapa(a) {
   const e = etapa(), base = Zv0(a);
   const N = e.duelos || 8; while (base.length < N) base.push(base[base.length % 8] || 'clasico');
   if (!e.pruebas) return base.slice(0, N);
+  // v1.61: en 2021 el plan es el del programa real (Entre tres, Clásico, Vaya lío, Palabra gallina, Adivina…)
+  if (e.pruebas.length === N) return e.pruebas.slice();
   const ok = e.pruebas; const alt = ok.filter(x => x !== 'gallina');
   const plan = base.slice(0, N).map(p => ok.includes(p) ? p : alt[Math.floor(Math.random() * alt.length)]);
   if (ok.includes('gallina') && !plan.includes('gallina')) plan[4] = 'gallina';

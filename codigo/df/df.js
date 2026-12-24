@@ -1,6 +1,6 @@
 /* ¡Ahora caigo! 1.37 · Cabecera 3D del Duelo Final (recreación en Three.js de la cabecera de TV, plano a plano).
    Usa el THREE y el motor del juego (window.THREE / window.__eng: eng.override = {scene, camera, update}).
-   Audio: la pista original de la cabecera (df/duelo_final.ogg, m4a de reserva). La frase de Adrián
+   Audio: la pista original de la cabecera (df/duelo_final.ogg, m4a de reserva). La frase de Arturo
    «Y ahora, jugamos por X puntos, en el Duelo Final» se genera con su Piper (es_ES-davefx-medium) dentro de la app.
    Opción: Más opciones del programa › «Cabecera del Duelo Final» (localStorage ac_dfcab137, Sí por defecto). */
 (function () {
@@ -29,7 +29,7 @@
   function puntos(n) { return String(Math.max(0, Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   DF.frase = function (x) { return 'Y ahora, jugamos por ' + puntos(x) + (Math.round(x) === 1 ? ' punto' : ' puntos') + ', en el Duelo Final'; };
   DF.fraseVoz = function (x) { return 'Y ahora, jugamos por ' + palabras(x) + (x === 1 ? ' punto' : ' puntos') + ', en el Duelo Final.'; };
-  // ---------------- voz de Adrián: trozos pregenerados con Piper (df/voz) ----------------
+  // ---------------- voz de Arturo: trozos pregenerados con Piper (df/voz) ----------------
   // Cada trozo se generó dentro de la frase completa (tools/gen_df_voz.py) y aquí se cosen con fundidos cortos:
   // pre «Y ahora, jugamos por» + [M/k «… millones»] + [m/k «… mil»] + [n/k «…»] + suf «puntos, en el Duelo Final.»
   DF.trozos = function (x) {
@@ -471,7 +471,7 @@
             DF.ultimaVoz = { x: x, seg: b.duration, trozos: v.buf ? DF.trozos(x) : 'piper' };
             var src = suenaBuf(b, 1, a.voice);
             var ms = b.duration * 1000 + 350;
-            hud && hud.say(txt, ms, op.cabeza, pres || 'Adrián Vega', { voice: false });
+            hud && hud.say(txt, ms, op.cabeza, pres || 'Arturo Valls', { voice: false });
             return new Promise(function (r) { setTimeout(r, ms); });
           }
           // sin Piper (equipo muy lento o sin WebAssembly): la misma frase con la voz de reserva del juego

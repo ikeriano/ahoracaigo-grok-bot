@@ -134,7 +134,7 @@ const APERTURA_COLORES = [0xe8102a, 0x2a8aff, 0x2fbf4a, 0xffb02e, 0x9a3ae0, 0x1a
 // (intro 15 s, concursantes 6 s, selección 6 s, cortinilla 4 s, presentación central 8 s, grúa 6 s = 45 s)
 const APERTURA_TRAMOS = [[0, 12.4, 15], [12.4, 16, 6], [16, 21, 6], [21, 23.5, 4], [23.5, 29, 8], [29, 33, 6]];
 const aperturaRemap = t => { let b = 0; for (const [a0, a1, d] of APERTURA_TRAMOS) { if (t < b + d) return a0 + (t - b) / d * (a1 - a0); b += d; } return 33 + (t - b); };
-PROMOS.apertura = { id: 'apertura', nombre: 'Apertura del programa', dur: 45, audioUrl: './apertura/apertura.mp3', soloMusica: true, emoji: '🎬', sub: 'Presentación del programa: plató, público, Adrián, concursantes y pregunta de selección',
+PROMOS.apertura = { id: 'apertura', nombre: 'Apertura del programa', dur: 45, audioUrl: './apertura/apertura.mp3', soloMusica: true, emoji: '🎬', sub: 'Presentación del programa: plató, público, Arturo, concursantes y pregunta de selección',
   musica: { bpm: 120, golpes: [4, 15, 27, 31, 39], fin: 44.5 },
   montar(C) {
     const T = C.T, cfg = C.cfg, def = C.def || {}, W = () => C.c2.width, H = () => C.c2.height, g = C.g2;
@@ -171,7 +171,7 @@ PROMOS.apertura = { id: 'apertura', nombre: 'Apertura del programa', dur: 45, au
     const g1 = g0 ? g0.nombre : '';
     const lineas = [[9.6, 12, 'ADRIÁN VEGA', '¡Buenas noches y bienvenidos a ¡Ahora caigo!!'], [12, 14.6, 'ADRIÁN VEGA', 'Diez rivales, diez trampillas... ¡y alguien en el centro! ¡Que pasen nuestros concursantes!'], [16, 21, 'ADRIÁN VEGA', 'Pregunta de selección: el más rápido se queda en el centro.']]
       .concat(g0 ? [[24, 26.6, 'ADRIÁN VEGA', '¡Y hoy no estoy solo! Me acompaña ' + g0.nombre.split(' · ')[0] + '.'], [26.6, 29, g1.toUpperCase(), '¡Hola a todos! ¡' + nombreCentro + ', mucha suerte!']] : [[24, 29, 'ADRIÁN VEGA', '¡' + nombreCentro + ', bienvenido al centro! ¡Mucha suerte!']]);
-    // v1.35: clips Piper de Adrián (en el WebView de Android no hay speechSynthesis); si falta el clip, voz del navegador si existe
+    // v1.35: clips Piper de Arturo (en el WebView de Android no hay speechSynthesis); si falta el clip, voz del navegador si existe
     const dichas = new Set(); const vozOn = !To.mute && !window.__promoT; window.__aperturaVoz = [];
     const clipAdr = txt => { const ks = [txt, /bienvenid[oa] al centro/i.test(txt) ? '¡Bienvenido al centro! ¡Mucha suerte!' : /no estoy solo/i.test(txt) ? '¡Y hoy no estoy solo! ¡Tenemos compañía!' : null].filter(Boolean).map(x => _f('adr|' + x)); return ks.find(k => typeof __VOZ_ST !== 'undefined' && __VOZ_ST[k] != null) || null; };
     const decir = txt => { if (window.__maDecir && __maDecir('adrian', txt)) return; if (!vozOn) return; const k = clipAdr(txt); if (k) { try { F.playUrl(`${Us}voz/st/${k}.mp3`, 1, 'voz').then(r => { if (r && r.dur > 0) window.__aperturaVoz.push(k); else decirTTS(txt); }).catch(() => decirTTS(txt)); return; } catch (e) { } } decirTTS(txt); };
@@ -195,7 +195,7 @@ PROMOS.apertura = { id: 'apertura', nombre: 'Apertura del programa', dur: 45, au
     return tReal => { const t = aperturaRemap(tReal);
       E.update(t); esLed.forEach(m => m.material.color.setHex((m.userData.i + Math.floor(t * 6)) % 2 ? 0x3ab8ff : 0xd04aff));
       // --- personajes
-      // Adrián: baja la escalera 6.5-9, va al borde de la tarima y presenta
+      // Arturo: baja la escalera 6.5-9, va al borde de la tarima y presenta
       { const k = (t - 6.5) / 2.1; let p; if (t < 6.5) p = pasoEsc(0); else if (t < 8.6) p = pasoEsc(k); else if (t < 9.6) p = pasoEsc(1).lerp(new T.Vector3(-1.7, 0.45, -1.4), C.ease(t - 8.6)); else p = new T.Vector3(-1.7, 0.45, -1.4); if (t >= 22) p = new T.Vector3(-0.9, 0.45, 1.6);
         ad.root.position.copy(p); ad.root.rotation.y = t < 9 ? 0 : 0; ad.root.visible = t >= 6.3; if (t < 9.6 && t >= 6.5) ad.A.anda(t); else if (lineas.some(l => t >= l[0] && t < l[1] && l[2] === 'ADRIÁN VEGA')) ad.A.habla(t); else ad.A.presenta(t, 0.8); }
       jug.forEach((f, i) => { const t0 = 12.6 + i * 0.28; f.root.visible = t >= t0 && t < 22 || (t >= 22 && i === elegido) || (t >= 29 && true); const k = (t - t0) / 2.4; if (t < 22) { if (k < 1) { f.root.position.copy(pasoEsc(Math.max(0, k * 1.6))).lerp(destJ(i), Math.max(0, k * 1.6 - 1) / 0.6); capAnda(f, t + i); } else { f.root.position.copy(destJ(i)); capQuieto(f); } f.root.lookAt(0, f.root.position.y, 0); }

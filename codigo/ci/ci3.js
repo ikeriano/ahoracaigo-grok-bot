@@ -1,7 +1,7 @@
 /* Cabecera de inicio 3 (cabecera_inicio_3.mp4, 34,4 s, estilo 2021) recreada en 3D, con el plató blanco de 2021.
    0-1 trampilla · 1-3,7 túnel rojo con letras blancas gordas · 3,7-7 plató virtual claro (cenital, logo que rebota, picado a la trampilla)
    7-11 plataforma futurista flotando en el espacio, caída a las huellas · 10,7-11,9 barrido del logo · 11,3-33 plató blanco
-   (grúa, público con distancia, concursantes, Adrián baja la escalera con LED azules y morados) · 33-34,4 plano general. */
+   (grúa, público con distancia, concursantes, Arturo baja la escalera con LED azules y morados) · 33-34,4 plano general. */
 (function () {
   var CI = window.CI, P = CI.p23, K = CI.k23;
   // aspecto 2021: suelo y aros blancos, pantallas circulares con la huella detrás de cada puesto, luz fría y público con distancia
@@ -23,7 +23,7 @@
   }
   CI.def[3] = {
     dur: 34.4, estiloCred: 'v2',
-    creditos: [[16.6, 'Presenta', 'Adrián Vega'], [18.3, 'Dirección', 'Lucía Marín Toledo'], [20.0, 'Realización', 'Óscar Benavides Ruiz'],
+    creditos: [[16.6, 'Presenta', 'Arturo Valls'], [18.3, 'Dirección', 'Lucía Marín Toledo'], [20.0, 'Realización', 'Óscar Benavides Ruiz'],
       [22.6, 'Producción ejecutiva', 'Nerea Castell Ibáñez'], [24.4, 'Guion', 'Marcos Lledó y Ana Prieto'], [26.4, 'Dirección de fotografía', 'Iván Salcedo'], [28.4, 'Música', 'Estudio Trampilla']],
     velos: [[-.6, .6, '#000'], [3.35, 4.05, '#fff'], [6.75, 7.25, '#fff']],
     barridos: [[10.7, 11.9]],

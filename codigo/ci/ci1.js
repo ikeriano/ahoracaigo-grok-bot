@@ -1,13 +1,13 @@
 /* Cabecera de inicio 1 (cabecera_inicio_1.mp4, 32,8 s) recreada en 3D.
    0-2,6 vórtice carmesí con bloques de letras · 2,6-5,3 logo sobre el podio con muro de luces · 5,3-6,2 huellas verdes
-   6,2-13 plató: cenital de la trampilla, espiral y barrido con alabeo · 13-16,8 barrido del público · 16,8-21 Adrián baja corriendo la escalera
-   21-28 órbita rápida y baja con balanceo · 28-30,3 público · 30,3-32,8 plano general frontal, Adrián baila, concursantes 5 y 6 aplauden. */
+   6,2-13 plató: cenital de la trampilla, espiral y barrido con alabeo · 13-16,8 barrido del público · 16,8-21 Arturo baja corriendo la escalera
+   21-28 órbita rápida y baja con balanceo · 28-30,3 público · 30,3-32,8 plano general frontal, Arturo baila, concursantes 5 y 6 aplauden. */
 (function () {
   var CI = window.CI;
   CI.def[1] = {
     dur: 32.8,
     creditos: [ // [segundo, cargo, nombre inventado]
-      [8.0, 'Presenta', 'Adrián Vega'], [11.0, 'Dirección', 'Lucía Marín Toledo'], [12.6, 'Realización', 'Óscar Benavides Ruiz'],
+      [8.0, 'Presenta', 'Arturo Valls'], [11.0, 'Dirección', 'Lucía Marín Toledo'], [12.6, 'Realización', 'Óscar Benavides Ruiz'],
       [14.2, 'Producción ejecutiva', 'Nerea Castell Ibáñez'], [16.2, 'Guion', 'Marcos Lledó y Ana Prieto'],
       [18.2, 'Dirección de fotografía', 'Iván Salcedo'], [20.2, 'Música', 'Estudio Trampilla']],
     velos: [[5.95, 6.45, '#fff']],
@@ -72,7 +72,7 @@
       { t0: 8.6, t1: 13.0, entra: function (E) { if (E.oculto) { E.oculto.root.visible = E.ocVis; E.oculto = null; } }, cam: function (c, u, t, E, CI) { var a = CI.lerp(-.9, 1.5, u), r = CI.lerp(8.5, 6.2, u); c.position.set(Math.sin(a) * r, CI.lerp(6.5, 3.2, u), Math.cos(a) * r); c.lookAt(0, .8, 0); c.rotateZ(Math.sin(u * Math.PI * 1.3) * .22); } },
       { t0: 13.0, t1: 16.8, cam: function (c, u, t, E, CI) { var yaw = CI.lerp(2.35, .75, u); c.position.set(Math.sin(yaw + Math.PI) * 2, 2.8, Math.cos(yaw + Math.PI) * 2); c.lookAt(Math.sin(yaw) * 9.5, 3.4, Math.cos(yaw) * 9.5); c.rotateZ(-.05); } },
       { t0: 16.8, t1: 21.0, entra: function (E, eng) { var h = eng.host; h && eng.walkTo(h, E.hostPos.clone(), 3.4); },   // (la velocidad solo anima las piernas)
-        cam: function (c, u, t, E, CI) {   // Adrián baja corriendo la escalera del fondo y llega al centro (posición ligada al reloj)
+        cam: function (c, u, t, E, CI) {   // Arturo baja corriendo la escalera del fondo y llega al centro (posición ligada al reloj)
           var eng = window.__eng, h = eng.host; if (!h) return; var p = h.root.position, d = E.hostPos;
           var x, z; if (u < .45) { var k = u / .45; x = 0; z = CI.lerp(-9.8, -6.7, k); } else { var k2 = CI.sale((u - .45) / .55); x = CI.lerp(0, d.x, k2); z = CI.lerp(-6.7, d.z, k2); }
           var y = eng.studio.heightAt ? eng.studio.heightAt(x, z) : null; p.set(x, y == null ? d.y : y, z); eng.face(h, new window.THREE.Vector3(d.x, 0, d.z + (u < .9 ? 0 : 6)));

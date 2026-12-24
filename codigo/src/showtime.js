@@ -2,7 +2,7 @@
 // SHOW TIME TV (cadena inventada): pausa publicitaria con anuncios INVENTADOS (marcas y productos ficticios),
 // cortinillas («Publicidad», «Volvemos en 1 minuto», «3 anuncios»…), promos de otros programas de la cadena
 // (¡Boom!, Pasapalabra y «La Cocina de Paco» con el cocinero virtual Chef Paco Sartén, en una cocina 3D)
-// y «Promos de Adrián» (el presentador virtual presenta ¡Ahora caigo! en el plató). Voces: Piper.
+// y «Promos de Arturo» (el presentador virtual presenta ¡Ahora caigo! en el plató). Voces: Piper.
 // ===================================================================================================
 ST_DATOS.monologos.forEach(m => { if (!ko.find(k => k.id === m.id)) ko.push(m); });
 const CADENA = ST_DATOS.cadena || 'Show Time TV';
@@ -191,7 +191,7 @@ async function stCorre(que = 'pausa', ses) {
   P.cerrar();
 }
 window.__showtime = { corre: (q, s) => stCorre(q, s), datos: ST_DATOS };
-// ---------------- Promos de Adrián (en el plató, con el presentador virtual) ----------------
+// ---------------- Promos de Arturo (en el plató, con el presentador virtual) ----------------
 async function promoAdrianCorre(n, def, t) {
   const { eng: e, hud: i } = n, h = e.host; mec('promo adrian ' + def.id);
   const rot = document.createElement('div'); rot.id = 'promoRot'; rot.style.cssText = 'position:absolute;left:0;right:0;top:12%;text-align:center;z-index:12;pointer-events:none;font:900 clamp(26px,6vw,64px) "Arial Black",Arial,sans-serif;color:#fff;text-shadow:0 0 18px #2a8aff,0 4px 0 #0a1a5a,0 6px 10px #000;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .3s;opacity:0;transform:scale(.6)';
@@ -212,7 +212,7 @@ async function promoAdrianCorre(n, def, t) {
     });
   } finally { rot.remove(); bug.remove(); try { F.stopMusic(0.8); } catch (x) { } i.hideBubble && i.hideBubble(); }
 }
-// ---------------- menús: «Promos de Adrián», «Publicidad» y la fila de Opciones ----------------
+// ---------------- menús: «Promos de Arturo», «Publicidad» y la fila de Opciones ----------------
 function filaPublicidad() {
   const row = document.createElement('div'); row.className = 'orow'; row.id = 'rowPublicidad';
   const lb = document.createElement('label'); lb.textContent = '📺 Publicidad en el Programa completo'; row.appendChild(lb);
@@ -222,8 +222,8 @@ function filaPublicidad() {
 function menuShowTime(a, r) {
   const caja = html => { const d = document.createElement('div'); d.style.cssText = 'background:#0a1a5acc;border:2px solid #3a6aff;border-radius:16px;padding:10px 12px;margin:4px 0;color:#fff;font:14px system-ui'; d.innerHTML = html; return d; };
   if (a === 'promosadrian') {
-    r.appendChild(Pa('Promos de Adrián'));
-    r.appendChild(caja(`Promos en 3D en el plató: nuestro presentador virtual <b>Adrián Vega</b> presenta ¡Ahora caigo! en ${CADENA}. (Personaje virtual, voz sintética.)`));
+    r.appendChild(Pa('Promos de Arturo'));
+    r.appendChild(caja(`Promos en 3D en el plató: nuestro presentador virtual <b>Arturo Valls</b> presenta ¡Ahora caigo! en ${CADENA}. (Personaje virtual, voz sintética.)`));
     for (const d of ST_DATOS.promosAdrian) r.appendChild(ei(d.emoji + ' ' + d.titulo, d.sub, d.id === 'proximo' ? 'gold' : '', () => ii('promoadrian', d.id)));
     r.appendChild(Ia('main')); return;
   }

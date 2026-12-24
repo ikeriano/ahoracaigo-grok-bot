@@ -1,6 +1,6 @@
 // Pruebas nuevas 1.59 (inventadas por el equipo; las preguntas son de cultura general verificable). Correcta SIEMPRE primera.
 const PRUEBAS = {
-  n_refran: { titulo: "REFRÁN A MEDIAS", emoji: "📜 ", desc: "Completa el refrán que Adrián deja a medias", dicho: "Refrán a medias: yo empiezo el refrán y vosotros lo termináis. ¡Cuidado con las trampas!", lista: [
+  n_refran: { titulo: "REFRÁN A MEDIAS", emoji: "📜 ", desc: "Completa el refrán que Arturo deja a medias", dicho: "Refrán a medias: yo empiezo el refrán y vosotros lo termináis. ¡Cuidado con las trampas!", lista: [
     ["A quien madruga...", ["DIOS LE AYUDA", "SE LE PASA EL DÍA", "LE SALE UN GRANO"]],
     ["Más vale pájaro en mano...", ["QUE CIENTO VOLANDO", "QUE UNA JAULA", "QUE UN GATO"]],
     ["En casa del herrero...", ["CUCHARA DE PALO", "SIEMPRE HAY FUEGO", "NO HAY CLAVOS"]],
@@ -37,7 +37,7 @@ const PRUEBAS = {
     ["¿Capital de Irlanda?", ["DUBLÍN", "CORK", "BELFAST"]],
     ["¿Capital de Argentina?", ["BUENOS AIRES", "CÓRDOBA", "MENDOZA"]]
   ]},
-  n_mito: { titulo: "MITO O VERDAD", emoji: "🕵️ ", desc: "¿Es verdad lo que dice Adrián… o un mito?", dicho: "Mito o verdad: os cuento una cosa y vosotros decidís si es verdad o es un mito. ¡Ojo con las leyendas!", lista: [
+  n_mito: { titulo: "MITO O VERDAD", emoji: "🕵️ ", desc: "¿Es verdad lo que dice Arturo… o un mito?", dicho: "Mito o verdad: os cuento una cosa y vosotros decidís si es verdad o es un mito. ¡Ojo con las leyendas!", lista: [
     ["Los pulpos tienen tres corazones", ["VERDAD", "MITO"]],
     ["Los murciélagos son ciegos", ["MITO", "VERDAD"]],
     ["El Sol es una estrella", ["VERDAD", "MITO"]],

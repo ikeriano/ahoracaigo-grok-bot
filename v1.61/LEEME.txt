@@ -1,0 +1,5 @@
+v1.61 (versionCode 68): el programa se acerca al ¡Ahora Caigo! real de Antena 3.
+Presentador: Arturo Valls. Público 3D y audio en los momentos del programa (sin aplauso en cada acierto).
+Clásico: plantarse solo desde 8 caídos (mitad con 8, todo con 9).
+2021: central que repite, sin tabletas ni plantarse, 3 comodines, huella blanca/negra, gurú y Duelo Final 10/2 min.
+Parche: tools/patch_161.py sobre v1.60/ov/js/app.js. Overlay: ov/js/fiel161.js.

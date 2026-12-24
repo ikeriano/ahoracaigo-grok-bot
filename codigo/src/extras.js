@@ -1,10 +1,10 @@
 // ===================================================================================================
 // CÁMARA OCULTA, TOMAS FALSAS, FUERA DE CÁMARAS, COPRESENTADOR y PASEO (gradas + calle).
-// Solo personajes virtuales inventados (Adrián Vega, concursantes, equipo). Voces Piper (davefx = Adrián).
+// Solo personajes virtuales inventados (Arturo Valls, concursantes, equipo). Voces Piper (davefx = Arturo).
 // ===================================================================================================
 const copreOn = () => { try { return localStorage.getItem('ac_copresentador') !== '0'; } catch (e) { return true; } };
 const exAzar = l => l[Math.floor(Math.random() * l.length)];
-/** Adrián habla (voz davefx pregrabada) */
+/** Arturo habla (voz davefx pregrabada) */
 async function exAdrian(i, ses, txt) { let fin = false; i.say(txt, 3000).then(() => fin = true); await ses.until(() => fin); }
 /** otro personaje: bocadillo con su nombre + su voz Piper */
 async function exOtro(i, ses, quien, txt, cabeza, nombre) {
@@ -201,7 +201,7 @@ async function modoPaseo(n, t) {
   } finally { document.documentElement.classList.remove('paseo'); delete st.heightAt; e.walkMode(false); PASEO.G && e.scene.remove(PASEO.G); if (e.scene.fog && fog0) e.scene.fog.density = fog0; e.resetPositions(); }
 }
 // ---------------- menús y modos ----------------
-const EX_MENU = { oculta: ['📹', 'Cámara oculta', 'Bromas a Adrián en el plató… ¡Inocente, inocente!'], tomas: ['🎬', 'Tomas falsas', 'Lapsus, trampillas que se adelantan y «¡Corten!»'], fuera: ['🎥', 'Fuera de cámaras', 'Maquillaje, ensayos, técnicos y la pausa publicitaria'] };
+const EX_MENU = { oculta: ['📹', 'Cámara oculta', 'Bromas a Arturo en el plató… ¡Inocente, inocente!'], tomas: ['🎬', 'Tomas falsas', 'Lapsus, trampillas que se adelantan y «¡Corten!»'], fuera: ['🎥', 'Fuera de cámaras', 'Maquillaje, ensayos, técnicos y la pausa publicitaria'] };
 function menuExtras2(a, r) {
   const [em, tit, sub] = EX_MENU[a]; r.appendChild(Pa(em + ' ' + tit));
   const d = document.createElement('div'); d.style.cssText = 'background:#0a1a5acc;border:2px solid #3a6aff;border-radius:16px;padding:10px 12px;margin:4px 0;color:#fff;font:14px system-ui'; d.innerHTML = sub + '. Personajes virtuales inventados (voces sintéticas).'; r.appendChild(d);

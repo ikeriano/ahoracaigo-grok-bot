@@ -12,6 +12,6 @@ async function nsMoneda(a, e, t, n) {
 function nsFilaOpc() {
   if (!self.NS || !self.NS.fila) return [];
   const f = self.NS.fila('orow', 'tbtn'), p = document.createElement('p');
-  p.className = 'mtext'; p.textContent = '🎲 Normas sorpresa: si dices «Sí», Adrián sortea 10 normas al empezar cada partida (nunca dos iguales ni que se contradigan) y te las anuncia; puedes saltar el anuncio. Durante la partida, el botón «🎲 10 normas» te las recuerda.';
+  p.className = 'mtext'; p.textContent = '🎲 Normas sorpresa: si dices «Sí», Arturo sortea 10 normas al empezar cada partida (nunca dos iguales ni que se contradigan) y te las anuncia; puedes saltar el anuncio. Durante la partida, el botón «🎲 10 normas» te las recuerda.';
   return [f, p];
 }
