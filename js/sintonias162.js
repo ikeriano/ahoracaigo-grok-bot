@@ -9,6 +9,10 @@
   const PISTAS = {
     cabClasica: 'cabecera_clasica_5s.mp3',
     cab2021: 'cabecera_2021.mp3',
+    introClasica: 'intro_clasica_plana.mp3',
+    introTrampilla: 'intro_trampilla_plato.mp3',
+    introNeon: 'intro_neon_cenital.mp3',
+    introAbismo: 'intro_acierta_abismo.mp3',
     eleccion: 'eleccion_oponente.mp3',
     duelo: 'inicio_duelo.mp3',
     huellasGuru: 'huellas_guru.mp3',
@@ -123,8 +127,11 @@
   }
 
   function introId(estilo) {
-    if (estilo === 'clasica_plana' || esClasica()) return 'cabClasica';
-    return 'cab2021';
+    if (estilo === 'clasica_plana') return 'introClasica';
+    if (estilo === 'trampilla_plato') return 'introTrampilla';
+    if (estilo === 'neon_cenital') return 'introNeon';
+    if (estilo === 'acierta_abismo') return 'introAbismo';
+    return esClasica() ? 'introClasica' : 'introTrampilla';
   }
 
   // Llamado desde el motor al pedir una música (después de parar la anterior).
