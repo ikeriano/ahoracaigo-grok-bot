@@ -451,6 +451,12 @@
     });
   }
 
+  function dibujaLogoCierre() {
+    fondoAzulLogo();
+    anillos(512, 340, true);
+    logoAhora(1);
+  }
+
   function dibujaLogoFinal() {
     const grd = g.createLinearGradient(0, 0, 0, 640);
     grd.addColorStop(0, '#b4141c');
@@ -490,6 +496,7 @@
     } catch (e) { }
     taparPanelesAzules(plano || rojoFinal);
     if (rojoFinal) dibujaLogoFinal();
+    else if (modo === 'logoCierre') dibujaLogoCierre();
     else if (modo === 'piramide') dibujaPiramide();
     else if (modo === 'ronda') dibujaRonda(pinta.quedan || 8);
     else if (modo === 'transicion') dibujaTransicion(pinta.transMs || 0, pinta.quedan || 8);
@@ -908,7 +915,8 @@
         lucesDueloFinal(true);
         return;
       }
-      if (!on) lucesDueloFinal(false);
+      if (!on && (huboDueloFinal || modo === 'duelo' || rojoFinal)) cerrarDueloFinal();
+      else if (!on) lucesDueloFinal(false);
       return orig(false);
     };
     e.__oro188 = true;
@@ -1137,7 +1145,7 @@
   function sync() {
     engancha();
     if (performance.now() < demoHold) { pinta(); return; }
-    if (modo === 'ronda' || modo === 'especial' || modo === 'duelo') return;
+    if (modo === 'ronda' || modo === 'especial' || modo === 'duelo' || modo === 'logoCierre') return;
     modo = es2021() && (mec() && mec().programa() && mec().programa().salidas.length) ? 'piramide' : 'bote';
     if (es2021() && modo === 'bote' && mec() && mec().programa() && mec().programa().fase !== 'inicio') modo = 'piramide';
     pinta();
@@ -1145,11 +1153,23 @@
     hudMarcador(p ? p.quedan : null);
   }
 
+  let huboDueloFinal = false;
+
   function duelo(aciertos, reloj) {
+    huboDueloFinal = true;
     modo = 'duelo';
     pinta.aciertos = aciertos || 0;
     pinta.reloj = reloj || '2:00';
     lucesDueloFinal(true);
+    pinta();
+  }
+
+  function cerrarDueloFinal() {
+    if (!huboDueloFinal && modo !== 'duelo' && !rojoFinal) return;
+    huboDueloFinal = true;
+    lucesDueloFinal(false);
+    modo = 'logoCierre';
+    texLateral = null;
     pinta();
   }
 
@@ -1167,15 +1187,16 @@
       if (performance.now() < demoHold) { pinta(); return; }
       const clock = document.querySelector('#panel .ptime, .ptime');
       const fin = document.body.innerText || '';
-      if (/Duelo Final|Dos minutos, diez preguntas/i.test((document.getElementById('bubble') || {}).innerText || '') || (clock && clock.offsetParent)) {
+      const relojOn = !!(clock && clock.offsetParent);
+      const cierre = document.body.classList.contains('outro') || document.body.classList.contains('creditos188-on');
+      if (huboDueloFinal && (cierre || modo === 'logoCierre' || (modo === 'duelo' && !relojOn))) {
+        if (modo !== 'logoCierre' || rojoFinal) cerrarDueloFinal();
+        else pinta();
+      } else if (!cierre && (/Duelo Final|Dos minutos, diez preguntas/i.test((document.getElementById('bubble') || {}).innerText || '') || relojOn)) {
         const t = clock ? clock.textContent.trim() : '2:00';
         const m = /(\d+)\s*\/\s*10/.exec(fin);
         duelo(m ? +m[1] : (pinta.aciertos || 0), /^\d/.test(t) ? t : '2:00');
         if (rojoFinal) lucesDueloFinal(true);
-      } else if (modo === 'duelo' && !(clock && clock.offsetParent)) {
-        modo = 'bote';
-        lucesDueloFinal(false);
-        pinta();
       } else if (modo === 'ronda') {
         pinta();
       } else if (modo !== 'especial' && modo !== 'transicion') {
@@ -1191,9 +1212,11 @@
     ronda, sync, especial, duelo, luces, pinta,
     modo: () => modo,
     canvas,
+    cerrarDueloFinal,
     demo: async (k) => {
       demoHold = performance.now() + 15000;
       engancha();
+      if (k === 'finDuelo') { duelo(7, '0:12'); cerrarDueloFinal(); return; }
       if (k === 'ronda') await ronda(es2021() ? 8 : 9);
       else if (k === 'piramide') { modo = 'piramide'; pinta(); camaraPantalla(); }
       else if (k === 'duelo' || k === 'dueloAmbiente') {
