@@ -32,10 +32,14 @@
     } catch (x) { }
   }
 
-  function lower(txt) {
+  function lower(txt, sub) {
+    if (es2021() && W.__faldon162 && W.__faldon162.mostrar) {
+      W.__faldon162.mostrar(txt, sub || '');
+      return;
+    }
     const el = document.getElementById('lower3');
     if (!el) return;
-    el.textContent = txt;
+    el.textContent = sub ? (txt + ' · ' + sub) : txt;
     el.classList.remove('hidden');
     setTimeout(() => el.classList.add('hidden'), 3200);
   }
@@ -91,7 +95,7 @@
     const e = engOf(c);
     try { e && e.setAudienceVisible && e.setAudienceVisible(true); } catch (x) { }
     publico('ovacion', 5.5);
-    lower('ARTURO VALLS · ¡AHORA CAIGO!');
+    lower(es2021() ? 'Arturo Valls' : 'ARTURO VALLS · ¡AHORA CAIGO!', es2021() ? 'PRESENTADOR' : '');
     camHost(c);
     await di(c, 'Gracias, gracias, gracias, gracias. Muy bien. Así me gusta.', 'Arturo Valls', 2800);
     publico('aplauso', 2.2);
@@ -116,6 +120,11 @@
     camHost(c);
     await di(c, 'Ahora sí, amigos… que pasen nuestros concursantes. ¡Vamos!', 'Arturo Valls', 2800);
     publico('aplauso', 2.6);
+    try { W.__mosca162 && W.__mosca162.pulso(); } catch (x) { }
+    await di(c, '¡Perri! ¿Nos echas una patita con la cámara? Saluda al público.', 'Arturo Valls', 2600);
+    try { W.__plato162 && W.__plato162.saluda(true); } catch (x) { }
+    publico('risas', 1.6);
+    await wait(900);
   }
 
   async function entrevista(c, sess) {
@@ -126,6 +135,8 @@
     camHost(c);
     publico('aplauso', 2);
     await di(c, 'Mireia, cuando quieras. Preséntanos al concursante del centro.', 'Arturo Valls', 2600);
+    lower('Mireia', es2021() ? 'COPRESENTADORA' : '');
+    if (central && central !== 'el concursante central') lower(central, es2021() ? 'CONCURSANTE CENTRAL' : '');
     if (es2021()) {
       let hist = { programas: 1, dinero: 0 };
       try { hist = JSON.parse(localStorage.getItem('ac_central_2021') || '{}') || hist; } catch (x) { }
@@ -184,7 +195,9 @@
     if (mOp && visto.oponente !== mOp[1] + txt.slice(0, 20)) {
       visto.oponente = mOp[1] + txt.slice(0, 20);
       publico('aplauso', 2.8);
-      lower('OPONENTE NÚMERO ' + mOp[1]);
+      let nomOp = '';
+      try { nomOp = (api() && api().Pe && api().Pe.rival) ? api().Pe.rival(+mOp[1]) : ''; } catch (x) { }
+      lower(nomOp || ('Oponente ' + mOp[1]), es2021() ? ('OPONENTE N.º ' + mOp[1]) : '');
     }
     if (/un aplauso para/i.test(all)) publico('aplauso', 2.4);
     if (/palabra gallina|palmira/i.test(all)) publico('ovacion', 4);
@@ -231,7 +244,7 @@
   // Si el menú ya está, marca la versión en el pie cuando aparezca.
   const marca = () => {
     document.querySelectorAll('#menu, #credits, .mtag, title').forEach(() => { });
-    if (document.title && /Ahora Caigo/i.test(document.title) && !/1\.61/.test(document.title)) document.title = '¡Ahora Caigo! 1.61';
+    if (document.title && /Ahora Caigo/i.test(document.title) && !/1\.62/.test(document.title)) document.title = '¡Ahora Caigo! 1.62';
   };
   setInterval(marca, 2000);
 })();

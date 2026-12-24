@@ -22280,7 +22280,7 @@ async function ny(a) {
     const d = new V(new ut(0.22, 0.015, 0.16), l);
     d.position.set(0, 0.98, 0.28), d.rotation.x = -0.5, h.root.add(d), c.push(d);
   }
-  const u = Ke.__elec = { tiempos: [], ganador: -1, fase: "intro" };
+  const u = Ke.__elec = window.__elec162 = { tiempos: [], ganador: -1, fase: "intro", nombres: s, bots: [], pregunta: "", respuesta: "", t: 0 };
   e.startOrbit(Mo(0, 0, 0), 9.5, 4.6, 0, 0.05, 1.1);
   try {
     let h = false;
@@ -22288,30 +22288,39 @@ async function ny(a) {
       h = true;
     }), He(e.host, "habla", 3), await i.until(() => h), document.getElementById("hud").appendChild(o);
     const [d, f] = tl(Uv, el.cen), p = Ke.__elecQ = ey("cen-" + f, d[0], d[1]);
-    n.showBg(false), n.showClock(false), n.setQuestion(p), F.play("SomPalavra@Gcpgt1"), F.playMusic("SuspenseDuelo", true, 0.5), u.fase = "pregunta";
+    n.showBg(false), n.showClock(false), n.setQuestion(p), F.play("SomPalavra@Gcpgt1"), F.playMusic("SuspenseDuelo", true, 0.5), u.fase = "pregunta", u.pregunta = d[0], u.respuesta = d[1];
     const v = Ke.__elecLim || 20, g = s.map((E, R) => R === 0 || Ke.__elecBots === "lento" ? null : Math.random() < 0.72 ? +Ui(Ke.__elecBots === "rapido" ? 1.2 : 4, 16).toFixed(2) : null);
+    u.bots = g;
     let m = 1 / 0, x = null, y = false;
     n.ask().then((E) => {
-      E && !y && (x = +Math.max(0.05, (performance.now() - m) / 1e3).toFixed(2), y = true);
+      E && !y && (x = +Math.max(0.05, (performance.now() - m) / 1e3).toFixed(2), y = true, u.tiempoJugador = x);
     });
     {
       const E = Zt.leer(d[0], { delay: 300 });
-      u.leida = true, o.querySelector("#ec").textContent = zi(v), await i.until(() => y || !E.leyendo), Zt.stop();
+      u.leida = true, o.querySelector("#ec").textContent = zi(0), await i.until(() => y || !E.leyendo), Zt.stop();
     }
     m = performance.now(), u.t0 = m, await i.until(() => {
       const E = (performance.now() - m) / 1e3;
-      return o.querySelector("#ec").textContent = zi(v - E), E >= v && (y = true), y;
+      u.t = E;
+      // El grafismo de antena cuenta hacia arriba y se para en el primer acierto.
+      o.querySelector("#ec").textContent = zi(E);
+      if (!y && g.some((tBot) => tBot != null && E >= tBot)) y = true;
+      return E >= v && (y = true), y;
     }), n.stopInput(), await n.reveal().catch(() => {
     });
     const b = [x, ...g.slice(1)];
-    u.tiempos = b, u.fase = "resultado", o.querySelector("#ec").style.display = "none", F.stopMusic(0.5);
+    u.tiempos = b, u.fase = "resultado", F.stopMusic(0.5);
     const A = b.map((E, R) => [E, R]).filter((E) => E[0] != null).sort((E, R) => E[0] - R[0]), _ = A.length ? A[0][1] : -1;
     u.ganador = _;
+    if (_ >= 0) {
+      u.t = b[_];
+      o.querySelector("#ec").textContent = zi(b[_]);
+    }
     for (let E = 0; E < 11; E++) {
       const R = o.querySelector(`.ecard[data-i="${E}"] em`), w = b[E];
       R.textContent = w == null ? "✘" : w.toFixed(2).replace(".", ",") + " s", R.parentElement.classList.add(w == null ? "fail" : "okk"), F.play("saltar", 0.4), await i.w(110);
     }
-    return _ >= 0 && o.querySelector(`.ecard[data-i="${_}"]`).classList.add("win"), await i.w(800), n.hideAll(300), He(e.host, "habla", 3), _ === 0 ? (ze.vitores(3), F.play("QuemFicaEmPé-Acerto"), h = false, t.say(aa.tu, 3e3).then(() => {
+    return _ >= 0 && o.querySelector(`.ecard[data-i="${_}"]`).classList.add("win"), await i.w(1800), n.hideAll(300), He(e.host, "habla", 3), _ === 0 ? (ze.vitores(3), F.play("QuemFicaEmPé-Acerto"), h = false, t.say(aa.tu, 3e3).then(() => {
       h = true;
     })) : _ > 0 ? (ze.risas(), setTimeout(() => ze.aplauso(3, 0.7), 800), h = false, t.say(aa.bot[0].replace("{nombre}", s[_]), 3500, e.host.head, me.presentador, { audio: [aa.bot[1]] }).then(() => {
       h = true;
@@ -22488,7 +22497,7 @@ class sy {
     var r, l;
     const { eng: e, hud: t, s: n } = this.c;
     const ET = etapa(), ND = ET.duelos || 8; this.vidas = cmdIni(ET.comodines ?? 2), this.cifrasT = cifrasTrampillas(), mec("etapa " + ETAPA + " · " + ND + " duelos · moneda " + ET.moneda + " · final " + ET.final), clasicaPremiosEnPlato(e, ET.moneda === "fija"), ET.moneda === "fija" && (PANT.actualiza({ usadas: [], comodines: this.vidas, placar: 0, bote: ET.bote || 0, quedan: ND }), PANT.mostrar("bote"));
-    e.resetPositions(), e.opps.forEach((c) => c.root.visible = true), (r = e.lights) == null || r.event("intro"), (verdeOn144() ? await verde144("inicio", e, t) : (self.CI && CI.modo() !== "no") ? await CI.juega({ eng: e, hud: t }) : cabV136() === "siempre" ? await cabSiempre136(e, t, n) : ((espSting(e.theme && e.theme.id), (window.MC3D && await MC3D.introPrograma({ eng: e, hud: t, sess: n })) || await cabVideoPrograma(t, n, e.theme)) || (await aperturaPrograma(t, n, e.theme)) || (it.cabecera === "cab3d" ? !window.__noCab3d && (estrenoPendiente() ? await promoEstreno(t, n) : await cab3D(t, n, e.theme)) : To.video && RC.videoUrl() && !window.__noCabVideo && await oA(t, n)))) || await nA(e, t, n, !!e.theme.festivo), t.hashtag(e.theme.hashtag || "#AhoraCaigo"), F.musicTime(ps) >= 0 && F.stopMusic(F.musicTime(ps) < 26.5 ? 0.8 : 2);
+    e.resetPositions(), e.opps.forEach((c) => c.root.visible = true), (r = e.lights) == null || r.event("intro"), (verdeOn144() ? await verde144("inicio", e, t) : (self.CI && CI.modo() !== "no") ? await CI.juega({ eng: e, hud: t }) : cabV136() === "siempre" ? await cabSiempre136(e, t, n) : ((espSting(e.theme && e.theme.id), ((!window.__noCab3d && window.__cabecera162 && await window.__cabecera162.play(t, e)) || (window.MC3D && await MC3D.introPrograma({ eng: e, hud: t, sess: n }))) || await cabVideoPrograma(t, n, e.theme)) || (await aperturaPrograma(t, n, e.theme)) || (it.cabecera === "cab3d" ? !window.__noCab3d && (estrenoPendiente() ? await promoEstreno(t, n) : await (window.__cabecera162 && window.__cabecera162.play ? window.__cabecera162.play(t, e) : cab3D(t, n, e.theme))) : To.video && RC.videoUrl() && !window.__noCabVideo && await oA(t, n)))) || await nA(e, t, n, !!e.theme.festivo), t.hashtag(e.theme.hashtag || "#AhoraCaigo"), F.musicTime(ps) >= 0 && F.stopMusic(F.musicTime(ps) < 26.5 ? 0.8 : 2);
     {
       const c = e.host.root.position;
       e.cut($t(c.x + 0.9, Ae + 1.7, c.z + 3.2), $t(c.x, Ae + 1.3, c.z)), e.face(e.host, $t(c.x + 1.2, 0, c.z + 6));
