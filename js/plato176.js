@@ -160,5 +160,5 @@
   }
   const iv = setInterval(() => { try { const X = I(); if (X && X.so && X.so.oculta && X.zx && X.Oe && X.Oe.studio && window.__x159) { clearInterval(iv); setTimeout(boot, 300); } } catch (e) { } }, 250);
 })();
-;(function(){function f(){document.querySelectorAll('.mver').forEach(function(e){if(e.textContent!=='v1.89')e.textContent='v1.89';});}
+;(function(){function f(){document.querySelectorAll('.mver').forEach(function(e){if(e.textContent!=='v1.90')e.textContent='v1.90';});}
 try{new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}f();})();

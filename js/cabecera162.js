@@ -8,7 +8,6 @@
     ['trampilla_plato', 'Completa 3D: caída + barrido de plató'],
     ['clasica_plana', 'Clásica TV 2011–2018'],
     ['neon_cenital', 'Moderna 2019–2021: túnel rojo + caída'],
-    ['acierta_abismo', 'Especial ¡Acierta o Abismo!']
   ];
   const DUR = {
     trampilla_plato: 12,

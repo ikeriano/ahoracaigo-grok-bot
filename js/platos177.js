@@ -76,7 +76,7 @@
     injectRow();
     /* version badge — do not observe the whole document (that retriggered
        on every HUD write and fought the menu renderer). */
-    const badge = () => document.querySelectorAll('.mver').forEach(e => { if (e.textContent !== 'v1.89') e.textContent = 'v1.89'; });
+    const badge = () => document.querySelectorAll('.mver').forEach(e => { if (e.textContent !== 'v1.90') e.textContent = 'v1.90'; });
     badge();
   }
   const iv = setInterval(() => {

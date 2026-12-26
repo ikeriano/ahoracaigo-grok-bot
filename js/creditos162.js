@@ -9,7 +9,6 @@
   const ESTILOS = [
     ['mezcla', 'Mezcla TV + Homenaje'],
     ['antena3', 'Original Antena 3'],
-    ['acierta_abismo', 'Estilo Acierta o Abismo']
   ];
 
   const DEFECTO = {

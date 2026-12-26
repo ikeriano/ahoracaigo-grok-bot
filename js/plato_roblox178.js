@@ -2281,7 +2281,7 @@
 
   function badge() {
     document.querySelectorAll('.mver').forEach(e => {
-      if (e.textContent !== 'v1.89') e.textContent = 'v1.89';
+      if (e.textContent !== 'v1.90') e.textContent = 'v1.90';
     });
   }
 

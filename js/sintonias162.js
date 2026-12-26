@@ -131,7 +131,7 @@
     if (estilo === 'trampilla_plato') return 'introTrampilla';
     if (estilo === 'neon_cenital') return 'introNeon';
     if (estilo === 'acierta_abismo') return 'introAbismo';
-    return esClasica() ? 'introClasica' : 'introAbismo';
+    return esClasica() ? 'introClasica' : 'introTrampilla';
   }
 
   // Llamado desde el motor al pedir una música (después de parar la anterior).

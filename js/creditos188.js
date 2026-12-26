@@ -78,6 +78,7 @@
 
   // v1.89: «¡Acierta o Abismo!» solo en la era 2025 (Adrián Vega / Showtime TV España), nunca con Arturo ni en especiales.
   const abismo = () => {
+    if (true) return false; // v1.90
     if (!es2021()) return false;
     try { const v = localStorage.getItem('ac_host162'); if (!(v === 'adrian' || v === 'adrianvega')) return false; } catch (e) { return false; }
     try { const a = W.__ac159 && W.__ac159(); const t = a && a.Oe && a.Oe.theme; if (t && t.id && t.id !== 'normal') return false; } catch (e) { }
@@ -88,7 +89,7 @@
   }
 
   function tituloEra() {
-    return es2021() ? '¡Acierta o Abismo!' : '¡Ahora Caigo!';
+    return '¡Ahora Caigo!';
   }
 
   function premioActual() {
@@ -305,7 +306,7 @@ body.creditos188-split #c3d{right:auto!important;width:65%!important}
     if (!momentos.length) momentos.push('Las mejores caídas de esta partida');
     const premio = partida.premio || premioActual() || 'Sin premio anotado';
     const bloques = es2021() ? [
-      ['PROGRAMA', '¡Acierta o Abismo!'],
+      ['PROGRAMA', '¡Ahora Caigo!'],
       ['PRESENTADOR', 'Adrián Vega'],
       ['EMISIÓN', 'YouTube', 'Showtime TV España'],
       ['CONCURSANTES'].concat(concursantesAhora()),

@@ -4,6 +4,8 @@
    rojo/naranja y rótulo metálico sobre anillos. */
 (function () {
   const W = window;
+  // v1.90: la pantalla del plató vuelve a ser la de antes (logo oficial ¡AHORA CAIGO! como en la v1.87).
+  const RESTAURA_PANTALLAS_190 = true;
   const api = () => { try { return W.__ac159 ? W.__ac159() : null; } catch (e) { return null; } };
   const eng = () => { const a = api(); return (a && a.Oe) || W.Xe || null; };
   const etapaId = () => { try { return localStorage.getItem('ac_etapa') || '2021'; } catch (e) { return '2021'; } };
@@ -258,7 +260,7 @@
   // v1.89: «¡Acierta o Abismo!» solo en la era 2025 (Adrián Vega / Showtime TV España).
   const esAdrian = () => { try { const v = localStorage.getItem('ac_host162'); return v === 'adrian' || v === 'adrianvega'; } catch (e) { return false; } };
   const temaEspecial = () => { try { const e = eng(); const t = e && e.theme; return !!(t && t.id && t.id !== 'normal'); } catch (x) { return false; } };
-  const abismo = () => es2021() && esAdrian() && !temaEspecial();
+  const abismo = () => false; // v1.90
   function logoArchivo() {
     return abismo() ? 'logo_acierta_o_abismo.png' : 'logo.png';
   }
@@ -548,6 +550,7 @@
   }
 
   function fijaMapa(mat, destino) {
+    if (RESTAURA_PANTALLAS_190) return;
     if (!mat || !destino) return;
     if (enMenuAhora) return;
     mat.userData = mat.userData || {};
@@ -731,7 +734,9 @@
       const m = new T.Mesh(new T.PlaneGeometry(4.6, 2.7), mat);
       m.name = sx < 0 ? 'logoLateral188L' : 'logoLateral188R';
       m.userData.logoLateral188 = true;
-      m.position.set(sx * 7.15, 4.35, -7.55);
+      // v1.90: recolocadas arriba, por encima de las pantallas y de la pirámide de premios, sin tapar nada.
+      m.position.set(sx * 7.15, 7.55, -9.25);
+      m.scale.set(0.62, 0.62, 0.62);
       m.lookAt(sx * 2.2, 3.4, 2.5);
       root.add(m);
     });
@@ -1210,6 +1215,7 @@
 
   // El plató conserva su propio lienzo: copiamos el grafismo encima en cada frame.
   function vuelca() {
+    if (RESTAURA_PANTALLAS_190) return;
     const e = eng();
     if (!e || !e.studio) return;
     if (enMenuAhora) return;
